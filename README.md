@@ -1,0 +1,158 @@
+# 實況野球 2026-2027（Switch）繁體中文化＋中職 6 隊＋MLB 30 隊＋MLB 15 座 3D 球場製作教學
+
+> ⚠️ **法律與免責聲明**  
+> 本倉庫**僅包含**自行開發的 Python 工具腳本、技術文件、翻譯對照表、2026 名單整理 CSV 與開發預覽圖，**不包含任何遊戲本體（NSP/XCI/RDB/RDI/CHK/BIN）、任天堂金鑰、官方音檔（MP3/WEM）或第三方付費素材**。請自行使用合法擁有的原版遊戲檔案進行研究與本機學習。
+
+---
+
+## 目錄
+1. [專案成果預覽](#專案成果預覽)
+2. [環境需求](#環境需求)
+3. [目錄結構](#目錄結構)
+4. [完整製作步驟](#完整製作步驟)
+   - [Step 1：遊戲解包與字型／繁體中文化](#step-1遊戲解包與字型繁體中文化)
+   - [Step 2：中職 6 隊＋MLB 30 隊 2026 名單與戰力分級](#step-2中職-6-隊mlb-30-隊-2026-名單與戰力分級)
+   - [Step 3：36 隊實寫 3D 球衣、胸前隊名與球帽隊徽](#step-336-隊實寫-3d-球衣胸前隊名與球帽隊徽)
+   - [Step 4：15 座 MLB 3D 球場重建與選場 UI](#step-415-座-mlb-3d-球場重建與選場-ui)
+   - [Step 5：白天藍天白雲＋外野城市天際線＋統一淺暖紅土](#step-5白天藍天白雲外野城市天際線統一淺暖紅土)
+   - [Step 6：應援曲系統與常見 Bug 修復](#step-6應援曲系統與常見-bug-修復)
+5. [關鍵技術發現與踩雷紀錄](#關鍵技術發現與踩雷紀錄)
+
+---
+
+## 專案成果預覽
+
+### 1. 實機驗證畫面（芬威球場 `KOBE` 槽）
+關閉會導致 S2Arm GPU 出現巨大灰色拉伸三角與彩虹天空的 `shadow_obj` 寫入、隱藏舊草皮字樣後，實機打擊與特寫畫面乾淨無破圖：
+
+| 芬威球場打擊視角（無大三角／無白霧） | 芬威球場特寫視角（無斜向半邊白霧） |
+|---|---|
+| ![芬威打擊視角](previews/fenway_live_bat.jpg) | ![芬威特寫視角](previews/fenway_live_closeup.jpg) |
+
+### 2. 選場介面 UI 替換（`VERSUS_ST.CHK`＋`ORG_STD.CHK`＋`ST_NAME_*.CHK`）
+直接替換對戰選場頁面的縮圖與繁體中文球場名稱：
+
+| 選場 UI：芬威球場 | 選場 UI：道奇球場 |
+|---|---|
+| ![選場UI芬威](previews/ui_select_fenway.jpg) | ![選場UI道奇](previews/ui_select_dodger.jpg) |
+
+### 3. MLB 30 隊官方主客場球衣參考圖（共 60 張棚拍原圖規格）
+
+| MLB (1/3) 美聯東區 & 中區 | MLB (2/3) 美聯西區 & 國聯東區 | MLB (3/3) 國聯中區 & 西區 |
+|---|---|---|
+| ![MLB球衣1](previews/mlb_jerseys_1.png) | ![MLB球衣2](previews/mlb_jerseys_2.png) | ![MLB球衣3](previews/mlb_jerseys_3.png) |
+
+### 4. 中華職棒 CPBL 6 隊官方主客場球衣參考圖
+![CPBL 6隊主客場球衣](previews/cpbl_jerseys.png)
+
+### 5. 36 隊實寫 3D 球衣貼圖總覽（`PU_D_*.CHK`）
+將官方棚拍主客場布料／條紋／滾邊套入 `512×256` BC7 UV，並 1:1 對齊 Konami 原版 `PU_D_01516_08`（BlueWave）比例放大球帽隊徽與水平雙色描邊胸前隊名（完成 35/36 隊；樂天桃猿 `PU_D_03034.CHK` 因基底 `flag 0x60` 加密暫時略過）：
+![36隊3D球衣貼圖總覽](previews/uniforms_3d_uv_sheet.png)
+
+### 6. 球場草皮 & 紅土配色選擇表（`G1～G6`／`D1～D6`）
+本壘打者圈 `00_bbox.geo`＋投手丘 `08_mound_pawa.geo`＋內野弧 `00_soil.geo` 全部統一指向同一張紅土貼圖，並針對 15 座球場隨機套用淺色 **`G1～G3` 草皮 ＋ `D1／D2／D4` 紅土**：
+![草皮與紅土配色選擇表](previews/turf_dirt_picker.png)
+
+### 7. 白天藍天白雲＋清晰抬高城市天際線（`skybox.py`）
+修正原本白天模式建築偏低被綠色怪物與外野看台遮蔽、且被遊戲 `×2.1` 日光沖白的問題（抬高天際線至 `y=340..852`、白天建築對比 `BLD_GAIN=0.30`、保留 OOTP 原始真實白雲）：
+![芬威白天藍天白雲城市景預覽](previews/fenway_day_skybox.png)
+
+---
+
+## 環境需求
+- **macOS**（Apple Silicon 建議，已實測於 S2Arm 模擬器）
+- **Python 3.10+**（建議獨立 venv，安裝 `numpy`、`Pillow`、`scipy`）
+- **BC7 壓縮工具**（見 `scripts/core/cpbl_assets.py`、`txlib.py`）
+- **Blender**（離線 1:1 `.CHK` 4 視角驗證 `offline_chk_verify.py` 使用）
+- **Xcode Command Line Tools**（`xcrun objdump` 反組譯檢查 ARM64 路由器使用）
+- **合法自備的 Switch 原版遊戲檔案**（`RES00.RDI`、`RES10.RDB`、`exefs/main`）
+
+---
+
+## 目錄結構
+```text
+.
+├── README.md
+├── docs/                       # 技術交接、討論紀錄與完整 MLB 球場製作流程
+│   ├── MLB球場製作流程.txt
+│   ├── 球場_技術交接_Claude.md
+│   ├── 球場_討論回覆_Claude_01.md
+│   ├── 球場_交接給其他AI_1220.txt
+│   └── ai.md
+├── data/
+│   └── 2026_cpbl_mlb_rosters.csv   # 2026 MLB 30 隊 + 中職 6 隊最新名單 (1,534 筆，含 SP/RP/CP 定位)
+├── translations/               # 已翻譯完成的 UI / 棒球術語 JSON 對照表
+├── scripts/
+│   ├── core/                   # RDI/RDB/CHK/BC7 工具、繁中翻譯、字型擴充、名單與球衣、應援曲腳本
+│   └── stadium_v2/             # 3D 球場注入、天空盒、9,580 席觀眾、ATARI 碰撞最佳化、選場 UI、壓縮校驗
+└── previews/                   # 實機與離線預覽圖（本 README 所引用全部圖片）
+```
+
+---
+
+## 完整製作步驟
+
+### Step 1：遊戲解包與字型／繁體中文化
+1. 使用 `scripts/core/rdblib.py`、`chklib.py`、`txlib.py` 解析 Switch 版 `RES00.RDI`／`RES10.RDB` 加密容器與 Tegra X1 Swizzled BC7 貼圖。
+2. 利用 `translations/` 內已整理好的繁體中文翻譯對照表與下列腳本進行文字與介面中文化：
+   - `batch_translate_all.py` / `local_translate_all.py`
+   - `translate_modes_ui.py` / `translate_modeselect.py`
+   - `gtrans_remaining_baseball.py` / `gtrans_sweep_zero_kana.py`
+3. 使用 `font_donor.py`、`font_expand.py`、`font_patch.py` 補齊繁體中文缺字（寫入 `COMMON_FONT.CHK`、`G2D_FONT.CHK`）。
+
+### Step 2：中職 6 隊＋MLB 30 隊 2026 名單與戰力分級
+將 `data/2026_cpbl_mlb_rosters.csv`（1,534 筆，含背號、守位、`投手定位(先發/後援)`、投打習慣、國籍與真實球種）透過 `scripts/core/apply_2026_csv_rosters.py` 寫入 `SEN_SCS.CHK`、`SEN_OB.CHK`、`SEN_JPN.CHK`：
+- **MLB 30 隊（870 個槽位）**：整體比日職強 1～2 級，替補與先發相近（投手均速 `161.7 km/h`／最低 `158`、控球均 `79.4`、巧打均 `80.6`、力量均 `80.7`）。
+- **中職 6 隊（179 個槽位）**：整體對齊日職水準，大幅拉高替補能力地板（投手均速 `149.7 km/h`、控球均 `57.9`、巧打均 `64.2`、力量均 `62.2`）。
+- **杜絕 `NoKind` 球種**：嚴格遵守 Konami 原版方向槽（`0x154` 滑球系、`0x156` 曲球系、`0x158` 指叉／變速系、`0x15A` 伸卡系、`0x160` 第二直球／卡特、`0x162` 雙球種），**空槽一律填 `(27, 0)` 而非 `0`**。
+
+```bash
+python3 scripts/core/apply_2026_csv_rosters.py
+```
+
+### Step 3：36 隊實寫 3D 球衣、胸前隊名與球帽隊徽
+1. 依 `scripts/core/pro_uniforms.py` 與 `scripts/core/build_photo_uniforms.py` 將官方棚拍主客場球衣貼圖寫入各隊 `PU_D_*.CHK`：
+   - `UNIFORM_uni_*.tsr`（`512×256` BC7）：官方主場球衣真實布料、條紋與滾邊。
+   - `UNIFORM_jersey_*.tsr`（`512×256` BC7）：若該槽支援客場貼圖（富邦／統一／兄弟／味全／台鋼／勇士），同步套用官方客場布料。
+   - `UNIFORM_logo_*.tsr`（`128×128` BC7）：上半為放大 `86%` 寬度的官方隊徽（球帽／頭盔正面），下半為水平置中粗雙色描邊隊名（胸前字樣）。
+   - `UNIFORM_cap_*.tsr`／`UNIFORM_catcher_*.tsr`（`256×256` BC7）：保留原版光影皺褶並轉染球隊主色。
+2. **特別提醒**：記得將 **全部 35 隊 `PU_D_*.CHK`**（尤其是常漏掉的紅襪 `PU_D_03112.CHK`）打包進 mod 的 `RES00.RDI`／`RES10.RDB`。
+
+```bash
+python3 scripts/core/build_photo_uniforms.py
+```
+
+### Step 4：15 座 MLB 3D 球場重建與選場 UI
+1. 保留 **15 座熱門 MLB 3D 球場＋內建馬林魚球場（共 16 座）**，不影響日職 12 座主場（僅 `KOBE` 備用槽放芬威球場）。
+2. 使用 `scripts/stadium_v2/inject_v2.py` 進行轉模與注入（詳細步驟見 `docs/MLB球場製作流程.txt`）：
+   - **觀眾滿座**：統一升級至全遊戲原生最大範本 `SPECTTK.CHK`（**9,580 席／818 區塊**）。
+   - **本後／兩側護網**：`KEEP` 保留 `backnet`、`backfence`、`kanaami0_1st_long_pawa`、`kanaami0_3rd_long_pawa`。
+   - **停用 `shadow_obj`**：預設關閉（`USE_SHADOW=1` 才啟用），徹底消除 S2Arm GPU 巨大灰色拉伸三角形與彩虹天空破圖。
+3. 使用 `scripts/stadium_v2/optimize_all_atari.py` 反向解析 14 座可編輯 `C<STEM>.CHK`（`ATARI` 碰撞檔，`0-byte` 精準誤差），依真實 OBJ `-45°～+45°` 外野牆距離與高度等比例最佳化全壘打牆判定。
+4. 使用 `scripts/stadium_v2/patch_stadium_ui.py` 與 `patch_versus_st.py` 替換 `ORG_STD.CHK`、`CMP_BG_ST/SN*.CHK`、`ST_NAME_*.CHK` 與對戰選場頁 **`VERSUS_ST.CHK`**。
+5. 使用 `scripts/stadium_v2/offline_chk_verify.py` 可直接在 Blender EEVEE 離線 1:1 渲染 4 視角檢查，不用每次重開遊戲。
+
+```bash
+cd scripts/stadium_v2
+STADIUM=fenway python3 inject_v2.py build
+STADIUM=fenway python3 inject_v2.py install
+python3 optimize_all_atari.py
+python3 compact_rdb.py   # 壓縮並校驗 RES10.RDB，確保 bad 0
+```
+
+### Step 5：白天藍天白雲＋外野城市天際線＋統一淺暖紅土
+- `scripts/stadium_v2/skybox.py`：動態貼合各球場真實外野半徑 `R`，白天畫出漸層 MLB 藍天＋OOTP 原始真實白雲＋抬高對比的城市天際線（`y=340..852`、`BLD_GAIN=0.30`），防止白天日光沖白。
+- `scripts/stadium_v2/unify_turf_dirt.py`：將本壘打者圈 `00_bbox.geo`、內野弧 `00_soil.geo`、投手丘 `08_mound_pawa.geo` 全部統一指向同一張紅土貼圖，並針對各球場隨機套用 **`G1～G3` 草皮＋`D1／D2／D4` 紅土**（日夜成對同色）。
+
+### Step 6：應援曲系統與常見 Bug 修復
+- `scripts/core/build_cheers_v2.py`、`expand_table_b.py`：將 `TABLE_B` 擴充為 24 欄（7 隊各自獨立情境曲表）並實作 ARM64 路由器。
+- **藍寅倫（藍88）誤播修復**：早期透過 `clone_hirc_e1_events_for_extra_players()` 複製的 `TABLE_A_EXT[94..114]`（`0x7100001B..0x71000237`，最後一筆即為藍寅倫 `pid=40166`）會導致中信兄弟 8 名主力誤播藍寅倫應援曲。將 `[94..114]` 的 `e1` 替換回各隊原本驗證過的有效 `E1` 事件即可完全解決。
+
+---
+
+## 關鍵技術發現與踩雷紀錄
+- **不要再寫入 `shadow_obj`**：實機證實寫入 `shadow_obj` 會讓 S2Arm GPU 產生巨大灰色拉伸三角形、彩虹黑天與斜切白霧。
+- **隱藏舊場地地面字樣**：務必將 `ad_soil`、`gohanbench` 加入排除清單，才能消除 `Hotto Motto Field KOBE` 等舊字樣。
+- **對戰選場 UI 真正讀取的是 `VERSUS_ST.CHK`**：只改 `ORG_STD.CHK` 不會影響對戰模式選場按鈕。
+- **`RES10.RDB` 容量控制**：每次批次安裝後記得執行 `compact_rdb.py` 壓縮舊覆寫區塊並驗證 `verify bad 0`。
+- **更新模組前先關閉模擬器**：寫入 `RES00.RDI`／`RES10.RDB` 前務必 `pkill -f s2arm-host`，並絕不觸碰 `SaveData/`。

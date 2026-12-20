@@ -1,0 +1,641 @@
+{
+  "rogers": {
+    "stem": "AQUA",
+    "spect": "SPECTAQ",
+    "dir": "Rogers",
+    "obj": "rogers_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Rogers_Centre/Rogers_Centre_2016_v1_4",
+    "tex": "Rogers_Centre_2016_Textures",
+    "hd_tex": "hd_tex_rogers",
+    "solid": {
+      "default_material": [
+        20,
+        55,
+        120
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.997
+  },
+  "dodger": {
+    "stem": "MATSUYAMA",
+    "spect": "SPECTMT",
+    "dir": "Dodger",
+    "obj": "dodger_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Dodger_Stadium/v27_Dodger_Stadium_1962-2013",
+    "tex": "Dodger_Stadium_1962_Textures",
+    "hd_tex": "hd_tex_dodger",
+    "solid": {
+      "default_material": [
+        30,
+        60,
+        120
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.993,
+    "sky_src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998",
+    "no_skyline": true,
+    "green_turf": true
+  },
+  "angel": {
+    "stem": "BLUE",
+    "spect": "SPECTBL",
+    "dir": "Angel",
+    "obj": "angel_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998",
+    "tex": "Angel_Stadium_of_Anaheim_1998_Textures",
+    "hd_tex": "hd_tex_angel",
+    "solid": {
+      "default_material": [
+        34,
+        58,
+        92
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.94,
+    "no_skyline": false
+  },
+  "camden": {
+    "stem": "SHIMIN",
+    "spect": "SPECTSH",
+    "dir": "Camden",
+    "obj": "camden_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011",
+    "tex": "Oriole_Park_at_Camden_Yards_1992_Textures",
+    "hd_tex": "hd_tex_camden",
+    "solid": {
+      "default_material": [
+        32,
+        72,
+        52
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 1.0,
+    "green_turf": true
+  },
+  "petco": {
+    "stem": "KASENJIKI",
+    "spect": "SPECTKS",
+    "dir": "Petco",
+    "obj": "petco_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Petco_Park/v27_Petco_Park_2004-2014",
+    "tex": "Petco_Park_2004_Textures",
+    "hd_tex": "hd_tex_petco",
+    "solid": {
+      "default_material": [
+        30,
+        48,
+        82
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 1.001,
+    "no_skyline": false,
+    "green_outfield": true
+  },
+  "citi": {
+    "stem": "SCHOOL",
+    "spect": "SPECTSL",
+    "dir": "Citi",
+    "obj": "citi_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Citi_Field/Citi_Field_2015",
+    "tex": "Citi_Field_2015_Textures",
+    "hd_tex": "hd_tex_citi",
+    "solid": {
+      "default_material": [
+        28,
+        34,
+        52
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 1.0,
+    "green_outfield": true
+  },
+  "oakland": {
+    "stem": "MIYAGI",
+    "spect": "SPECTMY",
+    "dir": "Oakland",
+    "obj": "oakland_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Oakland_Coliseum/Oakland_Coliseum_1996",
+    "tex": "Oakland_Coliseum_1996_Textures",
+    "hd_tex": "hd_tex_oakland",
+    "solid": {
+      "default_material": [
+        40,
+        72,
+        52
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.988,
+    "no_skyline": true
+  },
+  "pittsburgh": {
+    "stem": "SEIBU",
+    "spect": "SPECTSB",
+    "dir": "Pittsburgh",
+    "obj": "pittsburgh_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Three_Rivers_Stadium/Three_Rivers_Stadium_1975-2000_v1_4",
+    "tex": "three_Rivers_Stadium_1975_Textures",
+    "hd_tex": "hd_tex_pittsburgh",
+    "solid": {
+      "default_material": [
+        36,
+        60,
+        96
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.973
+  },
+  "cincinnati": {
+    "stem": "CHIBA",
+    "spect": "SPECTCB",
+    "dir": "Cincinnati",
+    "obj": "cincinnati_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Cinergy_Field/Cinergy_Field_2001-2002_v1_4",
+    "tex": "Cinergy_Field_2001_Textures",
+    "hd_tex": "hd_tex_cincinnati",
+    "solid": {
+      "default_material": [
+        34,
+        52,
+        100
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 1.0,
+    "no_skyline": true,
+    "offset_env": "-249,146,44.37"
+  },
+  "wrigley": {
+    "stem": "IRIS",
+    "spect": "SPECTIR",
+    "dir": "Wrigley",
+    "obj": "wrigley_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Wrigley_Field/v27_Wrigley_Field_1979-2005",
+    "tex": "Wrigley_Field_1979_Textures",
+    "hd_tex": "hd_tex_wrigley",
+    "solid": {
+      "default_material": [
+        28,
+        74,
+        44
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 1.0,
+    "green_turf": true
+  },
+  "oracle": {
+    "stem": "UNIV",
+    "spect": "SPECTUN",
+    "dir": "Oracle",
+    "obj": "oracle_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Oracle_Park/Oracle_Park_2020",
+    "tex": "Oracle_Park_2020_Textures",
+    "hd_tex": "hd_tex_oracle",
+    "solid": {
+      "default_material": [
+        30,
+        60,
+        48
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ],
+      "darkseagreen": [
+        32,
+        56,
+        46
+      ]
+    },
+    "wall_ads": false,
+    "scale": 1.006,
+    "no_skyline": false,
+    "green_outfield": true,
+    "force_hero": [
+      "Material7"
+    ]
+  },
+  "globelife": {
+    "stem": "SALVIA",
+    "spect": "SPECTSV",
+    "dir": "Globelife",
+    "obj": "globelife_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Globe_Life_Park/Globe_Life_Park_2012",
+    "tex": "Globe_Life_Park_2012_Textures",
+    "hd_tex": "hd_tex_globelife",
+    "solid": {
+      "default_material": [
+        30,
+        52,
+        90
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.996
+  },
+  "amfam": {
+    "stem": "NISHINOMIYA",
+    "spect": "SPECTNN",
+    "dir": "Amfam",
+    "obj": "amfam_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/American_Family_Field/Miller_Park_2020",
+    "tex": "Miller_Park_2020_Textures",
+    "hd_tex": "hd_tex_amfam",
+    "solid": {
+      "default_material": [
+        30,
+        44,
+        80
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.944
+  },
+  "nationals": {
+    "stem": "OSAKA",
+    "spect": "SPECTOS",
+    "dir": "Nationals",
+    "obj": "nationals_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Nationals_Park/Nationals_Park_2020",
+    "tex": "Nationals_Park_2020_Textures",
+    "hd_tex": "hd_tex_nationals",
+    "solid": {
+      "default_material": [
+        28,
+        40,
+        72
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.978
+  },
+  "busch": {
+    "stem": "CROWN",
+    "spect": "SPECTCW",
+    "dir": "Busch",
+    "obj": "busch_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Busch_Stadium/Busch_Stadium_1997-2005_v1_4",
+    "tex": "Busch_Stadium_1997_Textures",
+    "hd_tex": "hd_tex_busch",
+    "solid": {
+      "default_material": [
+        30,
+        60,
+        40
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.975
+  },
+  "tmobile": {
+    "stem": "DECK",
+    "spect": "SPECTDK",
+    "dir": "Tmobile",
+    "obj": "tmobile_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/TMobile_Park/T-Mobile_Park_2013",
+    "tex": "T-Mobile_Park_2013_Textures",
+    "hd_tex": "hd_tex_tmobile",
+    "solid": {
+      "default_material": [
+        28,
+        64,
+        60
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.994
+  },
+  "minutemaid": {
+    "stem": "MALL",
+    "spect": "SPECTML",
+    "dir": "Minutemaid",
+    "obj": "minutemaid_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Minute_Maid_Park/v27_Minute_Maid_Park_2000-2016",
+    "tex": "Minute_Maid_Park_2000-2016_Textures",
+    "hd_tex": "hd_tex_minutemaid",
+    "solid": {
+      "default_material": [
+        40,
+        60,
+        40
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.968
+  },
+  "truist": {
+    "stem": "PFONE1",
+    "spect": "SPECTP1",
+    "dir": "Truist",
+    "obj": "truist_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Truist_Park/Suntrust_Park_2017",
+    "tex": "Suntrust_Park_2017_Textures",
+    "hd_tex": "hd_tex_truist",
+    "solid": {
+      "default_material": [
+        28,
+        48,
+        84
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.984,
+    "green_turf": true
+  },
+  "citizens": {
+    "stem": "PFONE2",
+    "spect": "SPECTP2",
+    "dir": "Citizens",
+    "obj": "citizens_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Citizens_Bank_Park/Citizens_Bank_Park_2006",
+    "tex": "Citizens_Bank_Park_2006_Textures",
+    "hd_tex": "hd_tex_citizens",
+    "solid": {
+      "default_material": [
+        30,
+        56,
+        46
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.995,
+    "y_offset": 0.0,
+    "green_turf": true
+  },
+  "target": {
+    "stem": "PFONE3",
+    "spect": "SPECTP3",
+    "dir": "Target",
+    "obj": "target_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Target_Field/Target_Field_2010",
+    "tex": "Target_Field_2010_Textures",
+    "hd_tex": "hd_tex_target",
+    "solid": {
+      "default_material": [
+        30,
+        44,
+        76
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.984
+  },
+  "chase": {
+    "stem": "PFONE4",
+    "spect": "SPECTP4",
+    "dir": "Chase",
+    "obj": "chase_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Chase_Field/Chase_Field_2020",
+    "tex": "Chase_Field_2020_Textures",
+    "hd_tex": "hd_tex_chase",
+    "solid": {
+      "default_material": [
+        36,
+        50,
+        64
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.935,
+    "no_skyline": false,
+    "green_turf": true
+  },
+  "kauffman": {
+    "stem": "NUTMEG",
+    "spect": "SPECTNM",
+    "dir": "Kauffman",
+    "obj": "kauffman_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Kauffman_Stadium/Kauffman_Stadium_1995-2008_v1_4",
+    "tex": "Kauffman_Stadium_1995_Textures",
+    "hd_tex": "hd_tex_kauffman",
+    "solid": {
+      "default_material": [
+        30,
+        52,
+        92
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.948,
+    "no_skyline": true,
+    "bg_color": [
+      98,
+      185,
+      235
+    ]
+  },
+  "progressive": {
+    "stem": "ERICA",
+    "spect": "SPECTER",
+    "dir": "Progressive",
+    "obj": "progressive_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Progressive_Field/Progressive_Field_2015",
+    "tex": "Progressive_Field_2015_Textures",
+    "hd_tex": "hd_tex_progressive",
+    "solid": {
+      "default_material": [
+        30,
+        44,
+        72
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.998,
+    "no_skyline": true,
+    "bg_color": [
+      98,
+      185,
+      235
+    ]
+  },
+  "tropicana": {
+    "stem": "HEATH",
+    "spect": "SPECTHT",
+    "dir": "Tropicana",
+    "obj": "tropicana_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Tropicana_Field/Tropicana_Field_2020",
+    "tex": "Tropicana_Field_2020_Textures",
+    "hd_tex": "hd_tex_tropicana",
+    "solid": {
+      "default_material": [
+        36,
+        56,
+        92
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 1.016,
+    "no_skyline": true
+  },
+  "guaranteed": {
+    "stem": "KENAF",
+    "spect": "SPECTKN",
+    "dir": "Guaranteed",
+    "obj": "guaranteed_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Guaranteed_Rate_Field/Guaranteed_Rate_Field_2001",
+    "tex": "Guaranteed_Rate_Field_2001_Textures",
+    "hd_tex": "hd_tex_guaranteed",
+    "solid": {
+      "default_material": [
+        28,
+        32,
+        40
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.986,
+    "no_skyline": true
+  },
+  "comerica": {
+    "stem": "PENDING",
+    "spect": "SPECTYM",
+    "dir": "Comerica",
+    "obj": "comerica_game.obj",
+    "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Comerica_Park/Comerica_Park_2000-2013_v1_4",
+    "tex": "comerica_Park_2000_Textures",
+    "hd_tex": "hd_tex_comerica",
+    "solid": {
+      "default_material": [
+        28,
+        44,
+        62
+      ],
+      "color_e01": [
+        235,
+        205,
+        40
+      ]
+    },
+    "wall_ads": false,
+    "scale": 0.979
+  }
+}

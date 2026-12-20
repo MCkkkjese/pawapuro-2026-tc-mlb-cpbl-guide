@@ -1,0 +1,25 @@
+{
+ "rogers": {
+  "stem": "AQUA",
+  "spect": "SPECTAQ",
+  "dir": "Rogers",
+  "obj": "rogers_game.obj",
+  "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Rogers_Centre/Rogers_Centre_2016_v1_4",
+  "tex": "Rogers_Centre_2016_Textures",
+  "hd_tex": "hd_tex_rogers",
+  "solid": {
+   "default_material": [
+    20,
+    55,
+    120
+   ],
+   "color_e01": [
+    235,
+    205,
+    40
+   ]
+  },
+  "wall_ads": false,
+  "scale": 0.997
+ }
+}

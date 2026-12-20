@@ -1,0 +1,4907 @@
+{
+ "checked": 14107,
+ "files_with_text": 396,
+ "total_strings": 11900,
+ "total_bytes": 471403,
+ "files": [
+  {
+   "name": "SEN_FRGN.CHK",
+   "size": 291664,
+   "has_string_chunk": false,
+   "count": 2160,
+   "bytes": 27303,
+   "sample": [
+    "ハースト",
+    "ジョニー",
+    "マーティン",
+    "バイロン",
+    "ハインリッヒ"
+   ]
+  },
+  {
+   "name": "SEN_TEXT.CHK",
+   "size": 552064,
+   "has_string_chunk": false,
+   "count": 2160,
+   "bytes": 303047,
+   "sample": [
+    "一時は登録を抹消されるも、蓋を開ければ自己最多の投球回。若くして得た投球術に、エースの威厳が漂う。",
+    "調子の波にさらされながら、２完封と好調時には無双の働き。将来的な夢に向かい、初の２桁勝利を通過点に。",
+    "初完投を挙げるなど、前半戦だけで自己最多を更新する８勝。バテない体力を身につけ、シーズンを走り切る。",
+    "加入初年度から１１勝を挙げ、先発ローテーションをけん引。無尽蔵のスタミナで、イニングを食い尽くす。",
+    "ナックルカーブとツーシームの２つを決め球に、多くの奪三振。勝ち方を覚えれば、２桁勝利がぐっと近づく。"
+   ]
+  },
+  {
+   "name": "SEN_WBC.CHK",
+   "size": 519344,
+   "has_string_chunk": false,
+   "count": 1448,
+   "bytes": 18912,
+   "sample": [
+    "キム・ヘソン",
+    "ヘソン",
+    "キム",
+    "イ・ジョンフ",
+    "ジョンフ"
+   ]
+  },
+  {
+   "name": "TEXT_HSIMSCH.CHK",
+   "size": 111632,
+   "has_string_chunk": true,
+   "count": 1022,
+   "bytes": 10842,
+   "sample": [
+    "ニセコ",
+    "おいらせ",
+    "ねぶた",
+    "みちのく",
+    "浄土ヶ浜"
+   ]
+  },
+  {
+   "name": "SEN_SCS.CHK",
+   "size": 565984,
+   "has_string_chunk": false,
+   "count": 460,
+   "bytes": 6301,
+   "sample": [
+    "パワプロ１",
+    "パワプロ１",
+    "パワプロ２",
+    "パワプロ２",
+    "パワプロ３"
+   ]
+  },
+  {
+   "name": "NAME_DIC.CHK",
+   "size": 469360,
+   "has_string_chunk": false,
+   "count": 373,
+   "bytes": 3375,
+   "sample": [
+    "あい子",
+    "アイ子",
+    "あき子",
+    "アキ子",
+    "あきる野"
+   ]
+  },
+  {
+   "name": "CHALLENGE.CHK",
+   "size": 2769680,
+   "has_string_chunk": false,
+   "count": 171,
+   "bytes": 3525,
+   "sample": [
+    "モード名",
+    "モード名",
+    "何度でもチャレンジ可能",
+    "１度しかチャレンジできない",
+    "ロックされた状態"
+   ]
+  },
+  {
+   "name": "SEN_MAIN.CHK",
+   "size": 251584,
+   "has_string_chunk": false,
+   "count": 100,
+   "bytes": 1248,
+   "sample": [
+    "スペンサー",
+    "ハワード",
+    "Ｒ．マルティネス",
+    "ライデル",
+    "マルティネス"
+   ]
+  },
+  {
+   "name": "ORG_MAIN.CHK",
+   "size": 3293440,
+   "has_string_chunk": false,
+   "count": 96,
+   "bytes": 1219,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "プロ",
+    "サクセス",
+    "アレンジ"
+   ]
+  },
+  {
+   "name": "ARR_UNION.CHK",
+   "size": 1481600,
+   "has_string_chunk": false,
+   "count": 95,
+   "bytes": 1654,
+   "sample": [
+    "中継ぎ",
+    "抑え",
+    "中継ぎ",
+    "抑え",
+    "中継ぎ"
+   ]
+  },
+  {
+   "name": "ORDER.CHK",
+   "size": 1452208,
+   "has_string_chunk": false,
+   "count": 74,
+   "bytes": 1394,
+   "sample": [
+    "ＤＨあり・ベスト",
+    "ＤＨあり・対左　",
+    "ＤＨなし・ベスト",
+    "ＤＨなし・対左　",
+    "コピー"
+   ]
+  },
+  {
+   "name": "SEN_OB.CHK",
+   "size": 278848,
+   "has_string_chunk": false,
+   "count": 55,
+   "bytes": 703,
+   "sample": [
+    "サブロー",
+    "ダルビッシュ",
+    "スイーパー",
+    "カミソリシュート",
+    "Tー岡田"
+   ]
+  },
+  {
+   "name": "SEN_SUB.CHK",
+   "size": 163040,
+   "has_string_chunk": false,
+   "count": 54,
+   "bytes": 708,
+   "sample": [
+    "フォレスト",
+    "ウィットリー",
+    "エルビス",
+    "ルシアーノ",
+    "ブライアン"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE.CHK",
+   "size": 1632,
+   "has_string_chunk": true,
+   "count": 54,
+   "bytes": 980,
+   "sample": [
+    "ナイバッチー！",
+    "今日調子いいね",
+    "ナイスゥ！",
+    "おお！",
+    "うおおおおおおお！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCEREACTION.CHK",
+   "size": 1600,
+   "has_string_chunk": true,
+   "count": 54,
+   "bytes": 962,
+   "sample": [
+    "ナイバッチー！",
+    "今日調子いいね",
+    "ナイスゥ！",
+    "おお！",
+    "うおおおおおおお！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCE_FINEPLAY.CHK",
+   "size": 2128,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1457,
+   "sample": [
+    "うっま",
+    "%sさん、今のすげー！",
+    "フューチャーズ最高！",
+    "ナイスー！",
+    "さすが%sさん！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCE_HITSALLOW.CHK",
+   "size": 2192,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1512,
+   "sample": [
+    "どんまいどんまい",
+    "むむ・・・まだまだ！",
+    "切り替えて次行こう",
+    "次は打たせて取ろう！",
+    "落ち着いて対応しよう"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCE_HRALLOW.CHK",
+   "size": 2160,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1485,
+   "sample": [
+    "うわあああああ！",
+    "でけえええええ",
+    "ド、ドンマイ・・・！",
+    "ぎゃあああ！！",
+    "やばすぎ！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCE_PUTOUT.CHK",
+   "size": 2048,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1380,
+   "sample": [
+    "いいぞー！",
+    "よっしゃ",
+    "ナイスゥ！",
+    "よしよし！",
+    "おお、素晴らしいです！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCE_RUNALLOW.CHK",
+   "size": 2160,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1491,
+   "sample": [
+    "あちゃー",
+    "どんまいどんまい",
+    "引きずらないように",
+    "まだまだ！",
+    "切り替えましょう"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCE_STRIKEOUT.CHK",
+   "size": 2112,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1435,
+   "sample": [
+    "さえてるー！",
+    "三振一丁あがりー！",
+    "さすがはプロの球！",
+    "素晴らしい投球",
+    "%sさん、お見事！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCEBEHIND.CHK",
+   "size": 2336,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1668,
+   "sample": [
+    "がんばれフューチャーズ！",
+    "声出して！",
+    "がんばれー！",
+    "反撃に備えよう！",
+    "ここ大事だよー"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCELASTEVEN.CHK",
+   "size": 2400,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1728,
+   "sample": [
+    "がんばれー",
+    "ここは抑える！",
+    "頼んだよ！フューチャーズ！",
+    "しまっていこう！",
+    "さあ、来るなら来い！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCELASTLEAD.CHK",
+   "size": 2416,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1737,
+   "sample": [
+    "がんばれー",
+    "リードを守り切ろう！",
+    "絶対に追いつかせるなー！",
+    "しまっていこう！",
+    "しっかり守って勝とう！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCELASTPINCH.CHK",
+   "size": 2352,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1685,
+   "sample": [
+    "苦しいけどしっかり！",
+    "さあ、気合を入れよう！",
+    "頼む！抑えて！",
+    "ここが踏ん張りどころ",
+    "１点もあげられない・・・！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCENORMAL.CHK",
+   "size": 2368,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1689,
+   "sample": [
+    "がんばれー",
+    "相手の攻撃を抑え込もう！",
+    "守備を見せていけー！",
+    "しまっていこう！",
+    "さあいくぞー！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCEPINCH.CHK",
+   "size": 2288,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1616,
+   "sample": [
+    "苦しいけどしっかり！",
+    "さあ、気合を入れよう！",
+    "頼む！抑えて！",
+    "ここが踏ん張りどころ",
+    "いつも通りいこう！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_BUNT.CHK",
+   "size": 2112,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1436,
+   "sample": [
+    "バント！？",
+    "うますぎ",
+    "シブいねぇ、%sさん！",
+    "いいねぇ",
+    "%sさん、上手いなぁ"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_HBP.CHK",
+   "size": 2176,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1500,
+   "sample": [
+    "あ！",
+    "大丈夫かな？",
+    "いった～",
+    "ＶＲだから問題ナシ！？",
+    "やっぱ怖いよなあ"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_HITS.CHK",
+   "size": 2144,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1475,
+   "sample": [
+    "よしよし、ナイスー！",
+    "%sさん、最高！",
+    "%sさん調子いいね",
+    "ナイスゥ！",
+    "どんどん打って行こう！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_HR.CHK",
+   "size": 2208,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1538,
+   "sample": [
+    "うおおおおおおお！",
+    "いけええええええ！",
+    "やばいやばい！！！",
+    "%sさんやばすぎ！",
+    "力強い打球だー！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_K.CHK",
+   "size": 2192,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1512,
+   "sample": [
+    "おしい！",
+    "あー！",
+    "ドンマイ！",
+    "むむ、ドンマイですー！",
+    "つぎつぎ！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_OUT.CHK",
+   "size": 2224,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1542,
+   "sample": [
+    "うわー！",
+    "相手うまいね",
+    "しょうがない",
+    "相手もやるなあ",
+    "おしい"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_SACFLY.CHK",
+   "size": 2048,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1380,
+   "sample": [
+    "ナイスー",
+    "仕事してるよー！",
+    "よく飛んでるなー",
+    "タッチアップ成功！",
+    "たっか！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_SCORED.CHK",
+   "size": 2128,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1449,
+   "sample": [
+    "もう１点取ろう！",
+    "いい調子！",
+    "オッケー！",
+    "よーし！",
+    "ナイスラン！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_STEAL.CHK",
+   "size": 2112,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1445,
+   "sample": [
+    "%sさん、速すぎ！",
+    "さすが俊足",
+    "ナイス盗塁！",
+    "安定感ある～",
+    "ヒャッホー！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_WALK.CHK",
+   "size": 2128,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1446,
+   "sample": [
+    "ナイッセン！",
+    "ボール見えてるよー！",
+    "打者のねばり勝ちだね",
+    "いいぞぉ！",
+    "ナイス出塁！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCEBEHIND.CHK",
+   "size": 2208,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1539,
+   "sample": [
+    "打てるよー！",
+    "がんばれー",
+    "一発頼む！",
+    "気合入れろー！",
+    "追いつけ！追い越せー！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCECHANCE.CHK",
+   "size": 2336,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1655,
+   "sample": [
+    "ここが腕の見せどころ！",
+    "くるか？",
+    "いい夢見させてー♪",
+    "ここまで飛ばしてー！",
+    "ゆっめ～をおいかけて～♪"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCELASTBEHIND.CHK",
+   "size": 2288,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1614,
+   "sample": [
+    "打てるよー！",
+    "がんばれー",
+    "一発頼む！",
+    "気合入れろー！",
+    "まずは１点、取っていこう！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCELASTCHANCE.CHK",
+   "size": 2368,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1694,
+   "sample": [
+    "%sさん、ヒーローになろう！",
+    "%sさんなら打てる！",
+    "いい夢見させてー♪",
+    "ここまで飛ばしてー！",
+    "ゆっめ～をおいかけて～♪"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCELASTEVEN.CHK",
+   "size": 2432,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1751,
+   "sample": [
+    "いけるよー！",
+    "レッツゴー！フューチャーズ！",
+    "流れをひきよせろー！",
+    "チャンス作っていけー！",
+    "積極的に取りに行こう！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCENORMAL.CHK",
+   "size": 2400,
+   "has_string_chunk": true,
+   "count": 50,
+   "bytes": 1721,
+   "sample": [
+    "いけるよー！",
+    "レッツゴー！フューチャーズ！",
+    "流れをひきよせろー！",
+    "チャンス作っていけー！",
+    "試合をリードしていこう！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCE_ERROR.CHK",
+   "size": 2096,
+   "has_string_chunk": true,
+   "count": 49,
+   "bytes": 1410,
+   "sample": [
+    "おおっ！？",
+    "助かった！",
+    "セーフ！",
+    "よしよし",
+    "セフセフ"
+   ]
+  },
+  {
+   "name": "UTL_SUB1.CHK",
+   "size": 1710224,
+   "has_string_chunk": false,
+   "count": 43,
+   "bytes": 707,
+   "sample": [
+    "バット",
+    "グラブ",
+    "左リストバンド",
+    "右リストバンド",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "PEN_ORD.CHK",
+   "size": 448784,
+   "has_string_chunk": false,
+   "count": 42,
+   "bytes": 730,
+   "sample": [
+    "スタッフ情報",
+    "トレード",
+    "ドラフト選手発掘",
+    "オリジナル選手参加",
+    "トレード"
+   ]
+  },
+  {
+   "name": "PEN_ORDER_NEW.CHK",
+   "size": 377888,
+   "has_string_chunk": false,
+   "count": 39,
+   "bytes": 688,
+   "sample": [
+    "スタッフ情報",
+    "トレード",
+    "ドラフト選手発掘",
+    "オリジナル選手参加",
+    "トレード"
+   ]
+  },
+  {
+   "name": "GAME_RESULT.CHK",
+   "size": 2211280,
+   "has_string_chunk": false,
+   "count": 38,
+   "bytes": 636,
+   "sample": [
+    "すべて",
+    "バント",
+    "フライ",
+    "ゴロ",
+    "ミート打"
+   ]
+  },
+  {
+   "name": "CHEER_MAKE.CHK",
+   "size": 3347760,
+   "has_string_chunk": false,
+   "count": 37,
+   "bytes": 570,
+   "sample": [
+    "かけ声のパターンを選んでください",
+    "戻る",
+    "セーブ",
+    "おまかせ",
+    "サンプル"
+   ]
+  },
+  {
+   "name": "REC_SUB_MN.CHK",
+   "size": 614064,
+   "has_string_chunk": false,
+   "count": 30,
+   "bytes": 684,
+   "sample": [
+    "投手ランキング",
+    "野手ランキング",
+    "守備ランキング",
+    "個人タイトル",
+    "オールスターファン投票"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE.CHK",
+   "size": 1280,
+   "has_string_chunk": true,
+   "count": 30,
+   "bytes": 597,
+   "sample": [
+    "さえてるー！",
+    "三振一丁あがりー！",
+    "ナイピッチ！",
+    "調子いいね",
+    "はっや"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCE.CHK",
+   "size": 1008,
+   "has_string_chunk": true,
+   "count": 30,
+   "bytes": 597,
+   "sample": [
+    "さえてるー！",
+    "三振一丁あがりー！",
+    "ナイピッチ！",
+    "調子いいね",
+    "はっや"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCEREACTION.CHK",
+   "size": 960,
+   "has_string_chunk": true,
+   "count": 30,
+   "bytes": 582,
+   "sample": [
+    "さえてるー！",
+    "三振一丁あがりー！",
+    "ナイピッチ！",
+    "調子いいね",
+    "はっや"
+   ]
+  },
+  {
+   "name": "ARR_STAGE.CHK",
+   "size": 382368,
+   "has_string_chunk": false,
+   "count": 26,
+   "bytes": 605,
+   "sample": [
+    "変更する",
+    "チームからはずす",
+    "2軍選手をはずす",
+    "キャンセル",
+    "操作ヘルプ"
+   ]
+  },
+  {
+   "name": "HSIM_DT_MAIN.CHK",
+   "size": 1926752,
+   "has_string_chunk": false,
+   "count": 26,
+   "bytes": 596,
+   "sample": [
+    "メインマネージャーを選択してください",
+    "オーダー&試合メンバー設定",
+    "チーム方針",
+    "担当マネージャー変更",
+    "チーム頭文字"
+   ]
+  },
+  {
+   "name": "UTL_SUB2.CHK",
+   "size": 546112,
+   "has_string_chunk": false,
+   "count": 25,
+   "bytes": 479,
+   "sample": [
+    "消す",
+    "データやりとり",
+    "サンプル曲",
+    "設定する",
+    "応援曲をはずす"
+   ]
+  },
+  {
+   "name": "VS_TIME.CHK",
+   "size": 256032,
+   "has_string_chunk": false,
+   "count": 25,
+   "bytes": 315,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "オーダー",
+    "ベンチ",
+    "変更する"
+   ]
+  },
+  {
+   "name": "LIFE_ANALY.CHK",
+   "size": 1913504,
+   "has_string_chunk": false,
+   "count": 24,
+   "bytes": 372,
+   "sample": [
+    "カウント別",
+    "コース別",
+    "ストレート系",
+    "スライダー系",
+    "カーブ系"
+   ]
+  },
+  {
+   "name": "HSIM_DT_TEAM.CHK",
+   "size": 885968,
+   "has_string_chunk": false,
+   "count": 21,
+   "bytes": 519,
+   "sample": [
+    "チーム情報",
+    "最近の試合結果",
+    "現在の評価",
+    "バランス重視",
+    "世間の注目"
+   ]
+  },
+  {
+   "name": "PEN_SCL.CHK",
+   "size": 3311184,
+   "has_string_chunk": false,
+   "count": 21,
+   "bytes": 528,
+   "sample": [
+    "オールスターゲーム開幕までスキップ中",
+    "クライマックス　セ",
+    "第８ステージ",
+    "東京ドーム",
+    "クライマックス　セ"
+   ]
+  },
+  {
+   "name": "SCS_SYSSET.CHK",
+   "size": 7600,
+   "has_string_chunk": false,
+   "count": 21,
+   "bytes": 351,
+   "sample": [
+    "サクセス設定",
+    "オプション設定",
+    "なりきり設定",
+    "ヘルプ",
+    "あきらめる"
+   ]
+  },
+  {
+   "name": "SCS_TM_DATA.CHK",
+   "size": 1948624,
+   "has_string_chunk": false,
+   "count": 21,
+   "bytes": 436,
+   "sample": [
+    "チームメイト",
+    "選手スキル",
+    "チームメイト",
+    "選手スキル",
+    "応援スキル"
+   ]
+  },
+  {
+   "name": "ATL_MYTEAM.CHK",
+   "size": 1279888,
+   "has_string_chunk": false,
+   "count": 20,
+   "bytes": 513,
+   "sample": [
+    "（あと５日）",
+    "チーム名",
+    "毎週月曜日はランク算出日となります。",
+    "現在リーグの成績を集計中です。",
+    "今週の成績"
+   ]
+  },
+  {
+   "name": "LSN_PLAYER_EDITOR.CHK",
+   "size": 296128,
+   "has_string_chunk": false,
+   "count": 20,
+   "bytes": 411,
+   "sample": [
+    "プロ年数",
+    "変更する",
+    "キャンセル",
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "UTL_PROF.CHK",
+   "size": 2247856,
+   "has_string_chunk": false,
+   "count": 20,
+   "bytes": 375,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "よろしくお願いします",
+    "ありがとうございました！",
+    "やられた～！"
+   ]
+  },
+  {
+   "name": "LSN_MAKE_BASIC_MENU.CHK",
+   "size": 754336,
+   "has_string_chunk": false,
+   "count": 19,
+   "bytes": 292,
+   "sample": [
+    "ホーム",
+    "ビジター",
+    "ふつう",
+    "イニング",
+    "アウトカウント"
+   ]
+  },
+  {
+   "name": "UTL_MAIN.CHK",
+   "size": 1735264,
+   "has_string_chunk": false,
+   "count": 19,
+   "bytes": 540,
+   "sample": [
+    "守備・起用",
+    "プロフィール",
+    "守備・起用",
+    "プロフィール",
+    "守備・起用"
+   ]
+  },
+  {
+   "name": "ATL_TOP.CHK",
+   "size": 3204000,
+   "has_string_chunk": false,
+   "count": 18,
+   "bytes": 492,
+   "sample": [
+    "昨日よりも",
+    "アップ",
+    "しました。",
+    "昨日と順位の変動はありません。",
+    "今週のリーグが始まりました。"
+   ]
+  },
+  {
+   "name": "ETC_TURN.CHK",
+   "size": 7472,
+   "has_string_chunk": false,
+   "count": 18,
+   "bytes": 297,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "する",
+    "イニングに注目",
+    "試合が"
+   ]
+  },
+  {
+   "name": "HSIM_MAKE.CHK",
+   "size": 4214880,
+   "has_string_chunk": false,
+   "count": 18,
+   "bytes": 546,
+   "sample": [
+    "遊びたい年代を設定してください",
+    "現代以降のプレイでは、",
+    "特別な選手（ＯＢ選手、プロ野球選手）が",
+    "野球部の選手としてランダムで登場します。",
+    "過去の年代のプレイでは、"
+   ]
+  },
+  {
+   "name": "MLT_PLAY_NUM.CHK",
+   "size": 272528,
+   "has_string_chunk": false,
+   "count": 18,
+   "bytes": 323,
+   "sample": [
+    "ひとりで",
+    "ふたりで",
+    "さんにんで",
+    "よにんで",
+    "ふたりで"
+   ]
+  },
+  {
+   "name": "PAWADICT_MAIN.CHK",
+   "size": 533984,
+   "has_string_chunk": false,
+   "count": 18,
+   "bytes": 215,
+   "sample": [
+    "タイトルは左詰め１２もじ",
+    "AーZ",
+    "たいとるは左詰め１２もじ",
+    "頭文字ジャンプ",
+    "あ行"
+   ]
+  },
+  {
+   "name": "PEN_NF.CHK",
+   "size": 2342640,
+   "has_string_chunk": false,
+   "count": 18,
+   "bytes": 286,
+   "sample": [
+    "依頼を出す",
+    "契約する",
+    "依頼をやめる",
+    "依頼を出す",
+    "利き腕"
+   ]
+  },
+  {
+   "name": "ETC_SAVEDATA.CHK",
+   "size": 1119216,
+   "has_string_chunk": false,
+   "count": 17,
+   "bytes": 291,
+   "sample": [
+    "セーブ",
+    "セーブするファイルを選んでください",
+    "セーブ日：",
+    "戻る",
+    "ロック"
+   ]
+  },
+  {
+   "name": "SCS_MAKEC00.CHK",
+   "size": 3220144,
+   "has_string_chunk": false,
+   "count": 17,
+   "bytes": 336,
+   "sample": [
+    "利き腕",
+    "フォーム",
+    "ゲームレベル",
+    "打撃：ミートカーソル",
+    "投球：ナゲルダケ"
+   ]
+  },
+  {
+   "name": "CMP_RECORD_TOP.CHK",
+   "size": 537568,
+   "has_string_chunk": false,
+   "count": 16,
+   "bytes": 338,
+   "sample": [
+    "トーナメントデータ",
+    "トーナメント表",
+    "リーグデータ",
+    "リーグ対戦表",
+    "リーグ順位表"
+   ]
+  },
+  {
+   "name": "CMP_TEAM_ENTRY.CHK",
+   "size": 176864,
+   "has_string_chunk": false,
+   "count": 16,
+   "bytes": 222,
+   "sample": [
+    "変更する",
+    "おまかせ",
+    "キャンセル",
+    "大会参加チーム",
+    "大会参加チーム"
+   ]
+  },
+  {
+   "name": "PEN_MATCH_UNI_SEL.CHK",
+   "size": 565280,
+   "has_string_chunk": false,
+   "count": 16,
+   "bytes": 299,
+   "sample": [
+    "先攻とか",
+    "DHとか",
+    "ユニフォーム選択",
+    "ホーム",
+    "ビジター"
+   ]
+  },
+  {
+   "name": "PEN_TRADE.CHK",
+   "size": 1512880,
+   "has_string_chunk": false,
+   "count": 15,
+   "bytes": 375,
+   "sample": [
+    "西武ライオンズ",
+    "西武ライオンズ",
+    "西武ライオンズ",
+    "西武ライオンズ",
+    "西武ライオンズ"
+   ]
+  },
+  {
+   "name": "TEXT_CHAL_STR.CHK",
+   "size": 896,
+   "has_string_chunk": true,
+   "count": 15,
+   "bytes": 520,
+   "sample": [
+    "プロフィール",
+    "アップロードしたオリジナル選手を確認します。",
+    "アップロードしたアレンジチームを確認します。",
+    "サクセス育成履歴",
+    "サクセスでの育成履歴です。"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCESITUATION.CHK",
+   "size": 624,
+   "has_string_chunk": true,
+   "count": 15,
+   "bytes": 354,
+   "sample": [
+    "ここが腕の見せどころ・・・！",
+    "くるか？",
+    "ざわ･･･ざわ・・・",
+    "ここまで飛ばしてー！",
+    "いけるいける"
+   ]
+  },
+  {
+   "name": "CMP_MATCH_SETTING.CHK",
+   "size": 1587136,
+   "has_string_chunk": false,
+   "count": 14,
+   "bytes": 300,
+   "sample": [
+    "ユニフォーム選択",
+    "ユニフォーム１",
+    "ユニフォーム２",
+    "ユニフォーム選択",
+    "ユニフォーム１"
+   ]
+  },
+  {
+   "name": "ORG_STD.CHK",
+   "size": 2721344,
+   "has_string_chunk": false,
+   "count": 14,
+   "bytes": 168,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "フィールド",
+    "センター",
+    "レフト"
+   ]
+  },
+  {
+   "name": "PEN_MEMBER_DR.CHK",
+   "size": 388256,
+   "has_string_chunk": false,
+   "count": 14,
+   "bytes": 294,
+   "sample": [
+    "右打ち野手",
+    "左打ち野手",
+    "両打ち野手",
+    "守備位置別の割合",
+    "１位指名の守備位置別割合"
+   ]
+  },
+  {
+   "name": "PEN_SPDAY.CHK",
+   "size": 2439920,
+   "has_string_chunk": false,
+   "count": 14,
+   "bytes": 318,
+   "sample": [
+    "スペシャルデー",
+    "特別ユニフォーム",
+    "こどもまつり",
+    "花火ナイト",
+    "セ・パ交流戦"
+   ]
+  },
+  {
+   "name": "PEN_UPDATE.CHK",
+   "size": 13168,
+   "has_string_chunk": false,
+   "count": 14,
+   "bytes": 714,
+   "sample": [
+    "選手データが最新版にアップデートされました！",
+    "このペナントつづきデータの選手データに反映させたいものにチェックをつけてください。",
+    "※データが反映されるのは実在選手のみです。",
+    "※能力データの更新では最新データで上書きされ、モード内の成長分はクリアされます。",
+    "※能力データを更新する場合、練習設定が「おまかせ」になることがあります。"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCESITUATION.CHK",
+   "size": 736,
+   "has_string_chunk": true,
+   "count": 14,
+   "bytes": 354,
+   "sample": [
+    "苦しいけどしっかり！",
+    "頼む！抑えて！",
+    "ここが踏ん張りどころ",
+    "いつも通りいこう",
+    "しっかり守ってこー！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_MANNAME.CHK",
+   "size": 640,
+   "has_string_chunk": true,
+   "count": 14,
+   "bytes": 297,
+   "sample": [
+    "ＶＲファン少年",
+    "野球オタク",
+    "クォーツマニア",
+    "†漆黒の炎†",
+    "もんすたー"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_WOMANNAME.CHK",
+   "size": 640,
+   "has_string_chunk": true,
+   "count": 14,
+   "bytes": 294,
+   "sample": [
+    "フューチャー女子",
+    "同担歓迎☆未来さん",
+    "ファンアート師匠",
+    "アオくん大好き",
+    "えーだ"
+   ]
+  },
+  {
+   "name": "ATL_MEMBER.CHK",
+   "size": 743184,
+   "has_string_chunk": false,
+   "count": 13,
+   "bytes": 307,
+   "sample": [
+    "選手データ",
+    "キャンセル",
+    "野手おまかせ",
+    "対左オーダーとか",
+    "スターティングオーダー"
+   ]
+  },
+  {
+   "name": "LIFE_SYSTEM.CHK",
+   "size": 207040,
+   "has_string_chunk": false,
+   "count": 13,
+   "bytes": 216,
+   "sample": [
+    "チーム方針",
+    "チーム名",
+    "セーブ",
+    "マイライフ設定",
+    "オプション設定"
+   ]
+  },
+  {
+   "name": "PEN_DEBUG.CHK",
+   "size": 3008,
+   "has_string_chunk": false,
+   "count": 13,
+   "bytes": 463,
+   "sample": [
+    "モーションテスト",
+    "背景テスト",
+    "メイン画面背景テスト",
+    "モデル顔テスト",
+    "エンディングテスト"
+   ]
+  },
+  {
+   "name": "FES_HEAD_HUNTING.CHK",
+   "size": 873664,
+   "has_string_chunk": false,
+   "count": 12,
+   "bytes": 336,
+   "sample": [
+    "コツ条件１行目",
+    "コツ条件２行目",
+    "コツ条件３行目",
+    "アシスト効果１個目\nアシスト効果１個目",
+    "アシスト効果２個目\nアシスト効果２個目"
+   ]
+  },
+  {
+   "name": "LIFE_DT_TOP.CHK",
+   "size": 3568,
+   "has_string_chunk": false,
+   "count": 12,
+   "bytes": 210,
+   "sample": [
+    "プロフィール",
+    "交友リスト",
+    "彼女ファイル",
+    "調子バイオリズム",
+    "アイテム"
+   ]
+  },
+  {
+   "name": "LSN_MAKE_MISSION.CHK",
+   "size": 1846224,
+   "has_string_chunk": false,
+   "count": 12,
+   "bytes": 204,
+   "sample": [
+    "代打を許可する",
+    "代打を許可しない",
+    "ミッション範囲",
+    "イニング終了まで",
+    "試合終了まで"
+   ]
+  },
+  {
+   "name": "NM_INPUT.CHK",
+   "size": 91216,
+   "has_string_chunk": false,
+   "count": 12,
+   "bytes": 243,
+   "sample": [
+    "ニックネーム",
+    "登録名タイプ",
+    "キャンセル",
+    "ニックネーム",
+    "登録名タイプ"
+   ]
+  },
+  {
+   "name": "SCS_SC3_MEMBER_SELECT.CHK",
+   "size": 2219360,
+   "has_string_chunk": false,
+   "count": 12,
+   "bytes": 264,
+   "sample": [
+    "確認・設定",
+    "キャンセル",
+    "スキル",
+    "スキル",
+    "ザコプロ"
+   ]
+  },
+  {
+   "name": "PEN_R_DRAFT.CHK",
+   "size": 1327360,
+   "has_string_chunk": false,
+   "count": 11,
+   "bytes": 527,
+   "sample": [
+    "指名はありませんでした",
+    "投票結果など",
+    "東北楽天ゴールデンイーグルス",
+    "東北楽天ゴールデンイーグルス",
+    "東北楽天ゴールデンイーグルス"
+   ]
+  },
+  {
+   "name": "CHAMP_FREE.CHK",
+   "size": 1914992,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 207,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "通常対戦ロビー",
+    "監督対戦ロビー",
+    "通常対戦ロビー1"
+   ]
+  },
+  {
+   "name": "FES_DT_TEAM.CHK",
+   "size": 41136,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 174,
+   "sample": [
+    "すべて",
+    "マイオーダー",
+    "自分のデータ",
+    "チームメイト",
+    "マネージャー"
+   ]
+  },
+  {
+   "name": "HATK_SA_RANKING.CHK",
+   "size": 144544,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 173,
+   "sample": [
+    "マツダ スタジアム",
+    "ああああああああ",
+    "マツダ スタジアム",
+    "ヒット",
+    "スコア"
+   ]
+  },
+  {
+   "name": "HSIM_GM_MAIN.CHK",
+   "size": 4063120,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 227,
+   "sample": [
+    "今日のハリキリ選手",
+    "直前の進行アイコン選択からの選手成長",
+    "パラメータ内容",
+    "になった",
+    "になった"
+   ]
+  },
+  {
+   "name": "LIFE_MAIN.CHK",
+   "size": 46534832,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 138,
+   "sample": [
+    "テキスト",
+    "テキスト",
+    "テキスト",
+    "テキスト",
+    "テキスト"
+   ]
+  },
+  {
+   "name": "MLT_DEF_HANDLE.CHK",
+   "size": 1386288,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 327,
+   "sample": [
+    "外野ぜんぶ",
+    "内野ぜんぶ",
+    "変更する",
+    "おまかせ",
+    "バッテリーモードについて"
+   ]
+  },
+  {
+   "name": "OPTION.CHK",
+   "size": 341472,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 162,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "変更する",
+    "フレッシュ設定",
+    "ルーキー設定"
+   ]
+  },
+  {
+   "name": "PEN_ENDING.CHK",
+   "size": 1057360,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 140,
+   "sample": [
+    "タイトル01",
+    "タイトル02",
+    "タイトル03",
+    "タイトル04",
+    "タイトル05"
+   ]
+  },
+  {
+   "name": "PEN_FA.CHK",
+   "size": 2133440,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 132,
+   "sample": [
+    "交渉する",
+    "キャンセル",
+    "交渉する",
+    "キャンセル",
+    "変更する"
+   ]
+  },
+  {
+   "name": "SCS_ENDSET.CHK",
+   "size": 3687808,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 240,
+   "sample": [
+    "アイコン名",
+    "アイコン名",
+    "アイコン名",
+    "アイコン名",
+    "（プロ○○年目）"
+   ]
+  },
+  {
+   "name": "SCS_MAKEC01.CHK",
+   "size": 2102288,
+   "has_string_chunk": false,
+   "count": 10,
+   "bytes": 186,
+   "sample": [
+    "利き腕",
+    "フォーム",
+    "ゲームレベル",
+    "打撃：ミートカーソル",
+    "投球：ナゲルダケ"
+   ]
+  },
+  {
+   "name": "TEXT_COMMON.CHK",
+   "size": 640,
+   "has_string_chunk": true,
+   "count": 10,
+   "bytes": 380,
+   "sample": [
+    "テスト文字列１",
+    "テスト文字列２",
+    "テスト文字列３",
+    "テスト文字列４",
+    "テスト文字列５"
+   ]
+  },
+  {
+   "name": "HSIM_3YEAR_ENDING.CHK",
+   "size": 2124320,
+   "has_string_chunk": false,
+   "count": 9,
+   "bytes": 298,
+   "sample": [
+    "0000年00月00日(木)　ドラフト会議",
+    "~プロ入り：0人~",
+    "選手名（ポジション）　順位",
+    "0000年～0000年（3年プレイ）　通算成績",
+    "春の甲子園大会"
+   ]
+  },
+  {
+   "name": "HSIM_DT_MANE.CHK",
+   "size": 71648,
+   "has_string_chunk": false,
+   "count": 9,
+   "bytes": 352,
+   "sample": [
+    "マネージャー説明文１行目",
+    "マネージャー説明文２行目",
+    "アイテム説明\n二行目",
+    "アイテムを所持していません。",
+    "※全セーブデータ共通で使用可能なアイテムです"
+   ]
+  },
+  {
+   "name": "HSIM_DT_PLAYER.CHK",
+   "size": 2631072,
+   "has_string_chunk": false,
+   "count": 9,
+   "bytes": 253,
+   "sample": [
+    "プロフィール",
+    "1　（レギュラー）　★キャプテン★",
+    "ナニワのドクターＫ",
+    "ごくふつう",
+    "ノリノリ"
+   ]
+  },
+  {
+   "name": "LIFE_KIYO.CHK",
+   "size": 1804384,
+   "has_string_chunk": false,
+   "count": 9,
+   "bytes": 193,
+   "sample": [
+    "テキスト",
+    "テキスト",
+    "先発ローテ―ション",
+    "プレイングコーチ",
+    "→1軍まであと〇〇歩"
+   ]
+  },
+  {
+   "name": "SEN_EKN.CHK",
+   "size": 102272,
+   "has_string_chunk": false,
+   "count": 9,
+   "bytes": 129,
+   "sample": [
+    "イチロー",
+    "ダルビッシュ",
+    "イチロー",
+    "スイーパー",
+    "ダルビッシュ"
+   ]
+  },
+  {
+   "name": "SEN_JPN.CHK",
+   "size": 102272,
+   "has_string_chunk": false,
+   "count": 9,
+   "bytes": 129,
+   "sample": [
+    "イチロー",
+    "ダルビッシュ",
+    "イチロー",
+    "スイーパー",
+    "ダルビッシュ"
+   ]
+  },
+  {
+   "name": "TAKEOVER.CHK",
+   "size": 105344,
+   "has_string_chunk": false,
+   "count": 9,
+   "bytes": 223,
+   "sample": [
+    "コピー",
+    "キャンセル",
+    "パワプロ2024（2025年度）",
+    "パワプロ2024（2024年度）",
+    "パワプロ2026（2026年度）"
+   ]
+  },
+  {
+   "name": "FES_SHOP_DATA.CHK",
+   "size": 751616,
+   "has_string_chunk": false,
+   "count": 8,
+   "bytes": 123,
+   "sample": [
+    "すべて",
+    "その他",
+    "キャンセル",
+    "・アイテム名１個目",
+    "・アイテム名２個目"
+   ]
+  },
+  {
+   "name": "HSIM_TITLE.CHK",
+   "size": 4343840,
+   "has_string_chunk": false,
+   "count": 8,
+   "bytes": 204,
+   "sample": [
+    "セーブ日時：２０１３年　１２月　２４日　１８時３０分",
+    "現在の日付",
+    "プレイ年月",
+    "学校の評判",
+    "○年○ヶ月"
+   ]
+  },
+  {
+   "name": "LIFE_LINK_PRAC.CHK",
+   "size": 681168,
+   "has_string_chunk": false,
+   "count": 8,
+   "bytes": 96,
+   "sample": [
+    "コントロール",
+    "スタミナ",
+    "コントロール",
+    "スタミナ",
+    "ミート"
+   ]
+  },
+  {
+   "name": "LIFE_LIST.CHK",
+   "size": 2976,
+   "has_string_chunk": false,
+   "count": 8,
+   "bytes": 135,
+   "sample": [
+    "プロフィール",
+    "マイ記録",
+    "自分のデータ",
+    "ヒストリー",
+    "ミッションリスト"
+   ]
+  },
+  {
+   "name": "PEN_EVAL.CHK",
+   "size": 45232,
+   "has_string_chunk": false,
+   "count": 8,
+   "bytes": 213,
+   "sample": [
+    "シーズンMVP評価設定",
+    "日本シリーズMVP評価設定",
+    "シーズンMVP評価設定",
+    "日本シリーズMVP評価設定",
+    "ベストナイン評価設定"
+   ]
+  },
+  {
+   "name": "PEN_REN.CHK",
+   "size": 1027184,
+   "has_string_chunk": false,
+   "count": 8,
+   "bytes": 108,
+   "sample": [
+    "現在の能力",
+    "練習の効果",
+    "ミート",
+    "パワー",
+    "現在の能力"
+   ]
+  },
+  {
+   "name": "PEN_TM_ENT.CHK",
+   "size": 9328,
+   "has_string_chunk": false,
+   "count": 8,
+   "bytes": 108,
+   "sample": [
+    "変更する",
+    "消す",
+    "キャンセル",
+    "アレンジチーム",
+    "プロ球団"
+   ]
+  },
+  {
+   "name": "SCS_SPS_26AS_STMOVE_MOVIE.CHK",
+   "size": 4886576,
+   "has_string_chunk": false,
+   "count": 8,
+   "bytes": 156,
+   "sample": [
+    "ガブリエッラ",
+    "ガブリエッラ_1",
+    "ガブリエッラ_2",
+    "ガブリエッラ_3",
+    "ガブリエッラ"
+   ]
+  },
+  {
+   "name": "CMP_RECORD_GAME_TOP.CHK",
+   "size": 267184,
+   "has_string_chunk": false,
+   "count": 7,
+   "bytes": 144,
+   "sample": [
+    "リーグ記録",
+    "Aリーグ記録",
+    "グループA",
+    "グループB",
+    "投手ランキング"
+   ]
+  },
+  {
+   "name": "HATK_SA_TOP.CHK",
+   "size": 147488,
+   "has_string_chunk": false,
+   "count": 7,
+   "bytes": 97,
+   "sample": [
+    "マツダ スタジアム",
+    "はじめる",
+    "アナログ",
+    "ランキング",
+    "ハイスコア"
+   ]
+  },
+  {
+   "name": "HSIM_DT_SCHEDULE.CHK",
+   "size": 6453168,
+   "has_string_chunk": false,
+   "count": 7,
+   "bytes": 156,
+   "sample": [
+    "主な出来事",
+    "合宿期間が始まった。",
+    "タイトル",
+    "メモ内容記入",
+    "メモ本文"
+   ]
+  },
+  {
+   "name": "LIFE_ITEM.CHK",
+   "size": 17150880,
+   "has_string_chunk": false,
+   "count": 7,
+   "bytes": 123,
+   "sample": [
+    "使えるもの",
+    "クリスタル",
+    "特殊能力アイテム",
+    "その他",
+    "クリスタル一覧"
+   ]
+  },
+  {
+   "name": "LIFE_SAFILE.CHK",
+   "size": 16608080,
+   "has_string_chunk": false,
+   "count": 7,
+   "bytes": 150,
+   "sample": [
+    "タイトルは左詰め１２もじ",
+    "表題テキスト",
+    "内容テキスト",
+    "内容テキスト",
+    "内容テキスト"
+   ]
+  },
+  {
+   "name": "LSN_RECORD.CHK",
+   "size": 1041968,
+   "has_string_chunk": false,
+   "count": 7,
+   "bytes": 139,
+   "sample": [
+    "１Dａｙの記録",
+    "１試合の記録",
+    "月間の記録",
+    "最多プレイチーム",
+    "チーム名を表示"
+   ]
+  },
+  {
+   "name": "NARIKIRI.CHK",
+   "size": 41792,
+   "has_string_chunk": false,
+   "count": 7,
+   "bytes": 173,
+   "sample": [
+    "ヘルプの文字はここに出ます。最大40文字です。",
+    "スターティングオーダー",
+    "変更する",
+    "キャンセル",
+    "なりきり選手"
+   ]
+  },
+  {
+   "name": "PEN_COM.CHK",
+   "size": 475024,
+   "has_string_chunk": false,
+   "count": 7,
+   "bytes": 117,
+   "sample": [
+    "キャンセル",
+    "利き腕",
+    "選手タイプ",
+    "投球タイプ",
+    "キャリア"
+   ]
+  },
+  {
+   "name": "PEN_SYS_MN.CHK",
+   "size": 5504,
+   "has_string_chunk": false,
+   "count": 7,
+   "bytes": 105,
+   "sample": [
+    "セーブ",
+    "ペナント設定",
+    "オプション設定",
+    "なりきり設定",
+    "プレイ記録"
+   ]
+  },
+  {
+   "name": "CMP_SELECT_WIN_POP.CHK",
+   "size": 3808,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 196,
+   "sample": [
+    "この試合を不戦勝とする場合は勝利チームを選択ください。",
+    "キャンセル",
+    "選択したチームを勝利チームとします。 ",
+    "よろしいでしょうか？",
+    "はい"
+   ]
+  },
+  {
+   "name": "D2D_START.CHK",
+   "size": 2380848,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 81,
+   "sample": [
+    "最近５試合の評価",
+    "ポイント",
+    "勝ち",
+    "負け",
+    "引き分け"
+   ]
+  },
+  {
+   "name": "FES_HAPPYEND.CHK",
+   "size": 2704,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 146,
+   "sample": [
+    "結成時からチームに参加。",
+    "結成時からチームに参加。",
+    "Lv.1からLv.2にレベルアップ。",
+    "何回戦か",
+    "チーム名"
+   ]
+  },
+  {
+   "name": "FES_ITEM_MENU.CHK",
+   "size": 216416,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 111,
+   "sample": [
+    "アイテム名",
+    "すべて",
+    "その他",
+    "持ち込む",
+    "全て戻す"
+   ]
+  },
+  {
+   "name": "G2D_FES.CHK",
+   "size": 992896,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 135,
+   "sample": [
+    "セリフセリフセリフセリフ",
+    "セリフセリフセリフセリフ",
+    "セリフセリフセリフセリフ",
+    "セリフ",
+    "セリフ"
+   ]
+  },
+  {
+   "name": "HSIM_PLAY_RECORD.CHK",
+   "size": 141280,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 189,
+   "sample": [
+    "プレイ記録（レギュレーション",
+    "春／夏の甲子園大会出場",
+    "通算プロ入り人数",
+    "稼いだ戦績ポイント合計",
+    "最終グラウンドレベル"
+   ]
+  },
+  {
+   "name": "HSIM_PLAYSTYLE.CHK",
+   "size": 530464,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 138,
+   "sample": [
+    "アクション操作",
+    "プレイスタイルを選択してください",
+    "軽めの説明1行",
+    "軽めの説明1行",
+    "軽めの説明1行"
+   ]
+  },
+  {
+   "name": "OLC_RANKING.CHK",
+   "size": 143872,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 162,
+   "sample": [
+    "ランキングを選んでください",
+    "１００位送り",
+    "対象チーム切替　現在の設定：△△△",
+    "パワランク",
+    "ユーザー名"
+   ]
+  },
+  {
+   "name": "PEN_AC_REP.CHK",
+   "size": 1062768,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 147,
+   "sample": [
+    "現在のファン人数",
+    "今オフの推定ファン人数",
+    "所属選手の総年俸",
+    "コーチの総年俸",
+    "スカウトの総年俸"
+   ]
+  },
+  {
+   "name": "PEN_MEMBER.CHK",
+   "size": 115120,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 169,
+   "sample": [
+    "データがありません",
+    "ベストナイン",
+    "シーズンＭＶＰ",
+    "オールスター選出",
+    "ゴールデングラブ"
+   ]
+  },
+  {
+   "name": "PEN_MUSEUM.CHK",
+   "size": 8174208,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 84,
+   "sample": [
+    "年殿堂入り",
+    "年殿堂入り",
+    "プロフィール",
+    "プロフィール",
+    "UUUDbオUU"
+   ]
+  },
+  {
+   "name": "PEN_TIF.CHK",
+   "size": 75408,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 60,
+   "sample": [
+    "ムード",
+    "チーム人数",
+    "ムード",
+    "ムード",
+    "ムード"
+   ]
+  },
+  {
+   "name": "SCS_26WB_MEMBER.CHK",
+   "size": 2142768,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 144,
+   "sample": [
+    "変更する",
+    "メンバーからはずす",
+    "プリセット選択",
+    "キャンセル",
+    "操作ヘルプ"
+   ]
+  },
+  {
+   "name": "SCS_KEISHO_DECK.CHK",
+   "size": 399856,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 98,
+   "sample": [
+    "キャンセル",
+    "マイ選手",
+    "栄冠クロス",
+    "栄冠クロス",
+    "ポジション"
+   ]
+  },
+  {
+   "name": "SCS_SKILL.CHK",
+   "size": 440096,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 114,
+   "sample": [
+    "選手スキル",
+    "スキルと解放レベル",
+    "スキル名",
+    "スキル",
+    "所持キャラ"
+   ]
+  },
+  {
+   "name": "SOU_EDIT.CHK",
+   "size": 131504,
+   "has_string_chunk": false,
+   "count": 6,
+   "bytes": 78,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "モード名",
+    "試合のみ",
+    "変更する"
+   ]
+  },
+  {
+   "name": "CMP_OPTION_TOP.CHK",
+   "size": 37072,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 114,
+   "sample": [
+    "オプション設定",
+    "COMの強さ",
+    "プリセット",
+    "選択中チーム名表示",
+    "全てのチームをまとめて設定"
+   ]
+  },
+  {
+   "name": "FES_END.CHK",
+   "size": 3154096,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 84,
+   "sample": [
+    "アイコン名",
+    "アイコン名",
+    "アイコン名",
+    "アイコン名",
+    "（プロ○○年目）"
+   ]
+  },
+  {
+   "name": "HATK_HB_SELECT.CHK",
+   "size": 1230928,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 150,
+   "sample": [
+    "デジタル",
+    "デジタル",
+    "東北楽天ゴールデンイーグルス",
+    "東北楽天ゴールデンイーグルス",
+    "東北楽天ゴールデンイーグルス"
+   ]
+  },
+  {
+   "name": "HSIM_ACTION_TIMEMENU.CHK",
+   "size": 134368,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 57,
+   "sample": [
+    "プレイ",
+    "リプレイ",
+    "スコア",
+    "サウンド",
+    "オプション"
+   ]
+  },
+  {
+   "name": "HSIM_CONTINUE_SELECT.CHK",
+   "size": 529536,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 339,
+   "sample": [
+    "移籍先の評判を選択してください",
+    "そこそこ",
+    "チームデータの継続について決定してください",
+    "現在のデータをすべて継続した\n状態で所属都道府県を変更します",
+    "移籍先で新監督としてプレイします\n現在のチームは他校の１つとして\n登場する可能性があります"
+   ]
+  },
+  {
+   "name": "HSIM_REP.CHK",
+   "size": 6944,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 247,
+   "sample": [
+    "現在の評判：",
+    "そこそこ",
+    "そこそこ",
+    "評判「強豪」の解放条件：春または夏の甲子園大会で優勝する",
+    "評判「中堅」の解放条件：夏の県大会で決勝まで勝ち進む\nまたは秋の地区大会で１勝する"
+   ]
+  },
+  {
+   "name": "HSIM_SYSTEM.CHK",
+   "size": 21680,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 84,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "アクション試合",
+    "サポートメッセージ",
+    "あ　り"
+   ]
+  },
+  {
+   "name": "LEG_COMMON_MENU.CHK",
+   "size": 1568,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 78,
+   "sample": [
+    "ルーキー",
+    "ノーマル",
+    "エキスパート",
+    "次の対決へ",
+    "セーブして中断"
+   ]
+  },
+  {
+   "name": "LEG_MAKING_CARRY.CHK",
+   "size": 202656,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 70,
+   "sample": [
+    "持ち込む",
+    "全て戻す",
+    "アイテム名前",
+    "ペナント",
+    "ヘルプ1行目"
+   ]
+  },
+  {
+   "name": "LIFE_BIORYTHM.CHK",
+   "size": 4285008,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 87,
+   "sample": [
+    "調子変化まで",
+    "残り",
+    "残り",
+    "次の調子継続",
+    "テキスト枠\n二行分最大18文字"
+   ]
+  },
+  {
+   "name": "LIFE_MAPLIST.CHK",
+   "size": 13201744,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 95,
+   "sample": [
+    "ラジコンサーキッド",
+    "テキスト１行目",
+    "テキスト２行目",
+    "テキスト３行目",
+    "ヾ#\r"
+   ]
+  },
+  {
+   "name": "LSN_MAKE_GAME_RULE.CHK",
+   "size": 68832,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 90,
+   "sample": [
+    "試合ルールＡ",
+    "試合ルールＢ",
+    "試合ルールＣ",
+    "試合ルールＤ",
+    "試合ルールＥ"
+   ]
+  },
+  {
+   "name": "LSN_PLAY_TEAM_SEL.CHK",
+   "size": 1188416,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 63,
+   "sample": [
+    "チーム名",
+    "チーム名",
+    "シナリオ名",
+    "タグ",
+    "パワナンバー"
+   ]
+  },
+  {
+   "name": "OLC_PROTEST.CHK",
+   "size": 4823008,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 78,
+   "sample": [
+    "タイトル",
+    "スコア詳細",
+    "ランキング確認",
+    "オンライン",
+    "オンライン"
+   ]
+  },
+  {
+   "name": "PEN_ALBUM.CHK",
+   "size": 3563120,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 99,
+   "sample": [
+    "xx/xx ページ",
+    "テキストサンプル",
+    "xx/xx ページ",
+    "テキストサンプル",
+    "チーム記録100％"
+   ]
+  },
+  {
+   "name": "PEN_DR_SEL.CHK",
+   "size": 154576,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 54,
+   "sample": [
+    "チーム",
+    "チーム",
+    "チーム",
+    "指名する",
+    "指名しない"
+   ]
+  },
+  {
+   "name": "PEN_END_RLT.CHK",
+   "size": 6608,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 75,
+   "sample": [
+    "プレイ記録",
+    "アレンジチーム書き出し",
+    "セーブ",
+    "書き出す",
+    "消す"
+   ]
+  },
+  {
+   "name": "REC_MN.CHK",
+   "size": 4354448,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 93,
+   "sample": [
+    "今シーズン",
+    "メモリアル",
+    "球団名を入れてください",
+    "今シーズン",
+    "メモリアル"
+   ]
+  },
+  {
+   "name": "SSC_BASE_CS.CHK",
+   "size": 5131392,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 156,
+   "sample": [
+    "エントリーする",
+    "エントリーしない",
+    "【西日本】にエントリーする",
+    "【東日本】にエントリーする",
+    "エントリーせずにプレイ"
+   ]
+  },
+  {
+   "name": "TAKASETEST.CHK",
+   "size": 2880,
+   "has_string_chunk": false,
+   "count": 5,
+   "bytes": 117,
+   "sample": [
+    "モーションテスト",
+    "背景テスト",
+    "メイン画面背景テスト",
+    "モデル顔テスト",
+    "エンディングテスト"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_DEFENCECHANC.CHK",
+   "size": 288,
+   "has_string_chunk": true,
+   "count": 5,
+   "bytes": 141,
+   "sample": [
+    "がんばれー",
+    "相手強いけどがんばれ",
+    "フューチャーズの守備見せていけー！",
+    "しまっていこう！",
+    "さあいくぞー！"
+   ]
+  },
+  {
+   "name": "TEXT_SC1_CHATTABLE_OFFENCEPINCH.CHK",
+   "size": 560,
+   "has_string_chunk": true,
+   "count": 5,
+   "bytes": 135,
+   "sample": [
+    "いけるよー！",
+    "レッツゴー！フューチャーズ！",
+    "わくわく",
+    "応援してるよー",
+    "今日楽しみにしてたんだよねー"
+   ]
+  },
+  {
+   "name": "ATL_RESULT.CHK",
+   "size": 607920,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 60,
+   "sample": [
+    "チーム名",
+    "スコア",
+    "（あと５日）",
+    "オンラインＩＤ"
+   ]
+  },
+  {
+   "name": "CMP_RECORD_GAME_TABLE.CHK",
+   "size": 338432,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 57,
+   "sample": [
+    "リーグ記録",
+    "Aリーグ記録",
+    "グループA",
+    "グループB"
+   ]
+  },
+  {
+   "name": "CMP_RECORD_TEAM_TOP.CHK",
+   "size": 530032,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 108,
+   "sample": [
+    "広島東洋カープ",
+    "投手ランキング",
+    "野手ランキング（攻撃）",
+    "野手ランキング（守備）"
+   ]
+  },
+  {
+   "name": "CMP_SYSTEM.CHK",
+   "size": 1808,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 51,
+   "sample": [
+    "セーブ",
+    "COMの強さ",
+    "オプション設定",
+    "ヘルプ"
+   ]
+  },
+  {
+   "name": "D2D_HATK_HB_BTL_RESULT.CHK",
+   "size": 3135536,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 45,
+   "sample": [
+    "プレイヤー",
+    "ヒット",
+    "スコア",
+    "ボーナス"
+   ]
+  },
+  {
+   "name": "ETC_PRESET.CHK",
+   "size": 46352,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 81,
+   "sample": [
+    "プリセット名",
+    "オプション設定",
+    "キャンセル",
+    "お気に入りルール１"
+   ]
+  },
+  {
+   "name": "FES_JOB.CHK",
+   "size": 1338880,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 105,
+   "sample": [
+    "プレイヤー名",
+    "試合の評価基準",
+    "熱盛のステータスアップ",
+    "則出のステータスアップ"
+   ]
+  },
+  {
+   "name": "FES_JOBSELECT.CHK",
+   "size": 1054240,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 405,
+   "sample": [
+    "【熱況タイム】【激熱ビート】によって\n選手の能力がすごくあがり、試合に勝ち\nやすくなります。",
+    "散策や試合でもらえる経験点が多くなり\nます。",
+    "【コツコツリンク】【取れ高ターゲット】\nにより、特殊能力を多く持った選手を育成\nできます。",
+    "散策や試合でもらえる特殊能力のコツが\n多くなります。"
+   ]
+  },
+  {
+   "name": "FES_JOBSELECT_DATA.CHK",
+   "size": 1054240,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 405,
+   "sample": [
+    "【熱況タイム】【激熱ビート】によって\n選手の能力がすごくあがり、試合に勝ち\nやすくなります。",
+    "散策や試合でもらえる経験点が多くなり\nます。",
+    "【コツコツリンク】【撮れ高ターゲット】\nにより、特殊能力を多く持った選手を育成\nできます。",
+    "散策や試合でもらえる特殊能力のコツが\n多くなります。"
+   ]
+  },
+  {
+   "name": "FES_LEVEL.CHK",
+   "size": 3504,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 57,
+   "sample": [
+    "ルーキー",
+    "ノーマル",
+    "エキスパート",
+    "試合の操作"
+   ]
+  },
+  {
+   "name": "FES_MAP.CHK",
+   "size": 6056400,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 178,
+   "sample": [
+    "部費を消費して散策しますか？",
+    "選手入れ替えが発生する場合の注意テキスト\n選手入れ替えが発生する場合の注意テキスト",
+    "はい",
+    "いいえ"
+   ]
+  },
+  {
+   "name": "HSIM_DIFFICULTY.CHK",
+   "size": 1392,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 69,
+   "sample": [
+    "難易度を選択してください",
+    "イージー",
+    "ノーマル",
+    "ハード"
+   ]
+  },
+  {
+   "name": "HSIM_GAMERESULT.CHK",
+   "size": 1121120,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 60,
+   "sample": [
+    "試合した球場名",
+    "成績を見る",
+    "次　へ",
+    "成績を見る"
+   ]
+  },
+  {
+   "name": "KEYBOARD.CHK",
+   "size": 574352,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 439,
+   "sample": [
+    "ご注意",
+    "ご設定頂いた文字は、ゲーム内で公開されます。\nまた、当社または当社の許諾を受けた第三者が閲覧可能な箇所や、\n第三者が投稿する画像やプレイ動画内に表示され、\nSNSなど当社が許諾するサイトで公開される場合もございます。\n個人が特定できるもの、個人への接触、連絡その",
+    "確認しました",
+    "次回から確認を省略する"
+   ]
+  },
+  {
+   "name": "LEG_ABILITYUP.CHK",
+   "size": 4816608,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 60,
+   "sample": [
+    "になった。",
+    "になった。",
+    "になった。",
+    "になった。"
+   ]
+  },
+  {
+   "name": "LEG_LEVEL_SELECT.CHK",
+   "size": 2256,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 51,
+   "sample": [
+    "試合の操作",
+    "ロックオン",
+    "ノーマル",
+    "オート"
+   ]
+  },
+  {
+   "name": "LIFE_EXP.CHK",
+   "size": 183408,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 84,
+   "sample": [
+    "経験値アップ条件",
+    "経験値ダウン条件",
+    "あるいは",
+    "特殊能力ファイル"
+   ]
+  },
+  {
+   "name": "LIFE_ROUND.CHK",
+   "size": 1045072,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 63,
+   "sample": [
+    "お気に入り",
+    "スタッフ",
+    "その他",
+    "データがありません"
+   ]
+  },
+  {
+   "name": "LSN_COMMON.CHK",
+   "size": 5032352,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 54,
+   "sample": [
+    "ハイスコア",
+    "クリアボール",
+    "なし",
+    "ハイスコア"
+   ]
+  },
+  {
+   "name": "LSN_MAKE_TOP.CHK",
+   "size": 179200,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 54,
+   "sample": [
+    "作　る",
+    "消　す",
+    "コピー",
+    "シナリオを作れます"
+   ]
+  },
+  {
+   "name": "LSN_MISSION.CHK",
+   "size": 2463024,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 36,
+   "sample": [
+    "セーブ",
+    "次へ",
+    "ホーム",
+    "ビジター"
+   ]
+  },
+  {
+   "name": "OLC_CUP.CHK",
+   "size": 2818800,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 72,
+   "sample": [
+    "チーム名",
+    "エントリーをやめる",
+    "エントリー人数",
+    "チーム名"
+   ]
+  },
+  {
+   "name": "PEN_FL_REG.CHK",
+   "size": 6416,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 57,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "あと",
+    "日で一軍登録可能"
+   ]
+  },
+  {
+   "name": "PEN_OPT_TM.CHK",
+   "size": 77024,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 87,
+   "sample": [
+    "セ・リーグ",
+    "パ・リーグ",
+    "COMチームをまとめて設定",
+    "読売ジャイアンツ"
+   ]
+  },
+  {
+   "name": "PEN_TM_SA_DISP.CHK",
+   "size": 411168,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 119,
+   "sample": [
+    "あいうえお\nあいうえお",
+    "あいうえお",
+    "現在の記録を表示",
+    "現在の記録を表示\n現在の記録を表示"
+   ]
+  },
+  {
+   "name": "PEN_TSA_DISP.CHK",
+   "size": 245920,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 119,
+   "sample": [
+    "あいうえお",
+    "あいうえお\nあいうえお",
+    "現在の記録を表示",
+    "現在の記録を表示\n現在の記録を表示"
+   ]
+  },
+  {
+   "name": "PS_D_12016.CHK",
+   "size": 444388,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 20,
+   "sample": [
+    "\nhめ",
+    "\nhめ",
+    "\nhめ",
+    "\nhめ"
+   ]
+  },
+  {
+   "name": "REC_RNK_TM.CHK",
+   "size": 805792,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 51,
+   "sample": [
+    "プレーオフ",
+    "ゲーム差",
+    "残ゲーム",
+    "テキスト"
+   ]
+  },
+  {
+   "name": "SCN_29NC.CHK",
+   "size": 4352192,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 24,
+   "sample": [
+    "%ぺ+\t",
+    "%ぺ+\t",
+    "%ぺ+\t",
+    "%ぺ+\t"
+   ]
+  },
+  {
+   "name": "SCN_29NF.CHK",
+   "size": 4357120,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 24,
+   "sample": [
+    "%ぺ+\t",
+    "%ぺ+\t",
+    "%ぺ+\t",
+    "%ぺ+\t"
+   ]
+  },
+  {
+   "name": "SEN_OBAS.CHK",
+   "size": 87424,
+   "has_string_chunk": false,
+   "count": 4,
+   "bytes": 69,
+   "sample": [
+    "ヨネボール",
+    "カミソリシュート",
+    "ダルビッシュ",
+    "イチロー"
+   ]
+  },
+  {
+   "name": "CMP_SWITCH_TEAM_POS.CHK",
+   "size": 528336,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 39,
+   "sample": [
+    "変更する",
+    "おまかせ",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "D2D_COMMON.CHK",
+   "size": 1242048,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 103,
+   "sample": [
+    "選手紹介テキスト１行目\n２行目",
+    "選手プロフィールテキスト",
+    "選手紹介テキスト"
+   ]
+  },
+  {
+   "name": "D2D_HATK_SCOATK_RESULT.CHK",
+   "size": 2106448,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 33,
+   "sample": [
+    "ヒット",
+    "スコア",
+    "ハイスコア"
+   ]
+  },
+  {
+   "name": "ETC_AMIIBO.CHK",
+   "size": 7888240,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 133,
+   "sample": [
+    "キミにこれをあげよう。(仮)\n楽しげなテキストー\n3段表示？",
+    "プレゼント amiibo",
+    "今日あと　回もらえる!"
+   ]
+  },
+  {
+   "name": "FES_CHART.CHK",
+   "size": 486576,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 60,
+   "sample": [
+    "レベルなど",
+    "キャラ獲得条件",
+    "コンボ対象キャラ"
+   ]
+  },
+  {
+   "name": "FES_MEMBER_CHANGE.CHK",
+   "size": 138224,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 82,
+   "sample": [
+    "コツ条件\nコツ条件\nコツ条件",
+    "コツ条件\nコツ条件\nコツ条件",
+    "なし"
+   ]
+  },
+  {
+   "name": "FES_PROF.CHK",
+   "size": 3939264,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 45,
+   "sample": [
+    "利き腕",
+    "フォーム",
+    "アピールポイント"
+   ]
+  },
+  {
+   "name": "FES_SYS.CHK",
+   "size": 1840,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 57,
+   "sample": [
+    "オプション設定",
+    "あきらめる",
+    "セーブして終了"
+   ]
+  },
+  {
+   "name": "G2D_FES_TIMEMENU.CHK",
+   "size": 282032,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 90,
+   "sample": [
+    "条件テキスト　１行目",
+    "条件テキスト　２行目",
+    "条件テキスト　３行目"
+   ]
+  },
+  {
+   "name": "G2D_HATK_HRBTL_SD.CHK",
+   "size": 420544,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 129,
+   "sample": [
+    "あいうえおかきくけこさしす",
+    "あいうえおかきくけこさしす",
+    "あいうえおかきくけこいろはにほへと"
+   ]
+  },
+  {
+   "name": "HSIM_DESIGN.CHK",
+   "size": 3422624,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 42,
+   "sample": [
+    "○○リスト",
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "HSIM_DT_ORDER.CHK",
+   "size": 136400,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 39,
+   "sample": [
+    "変更する",
+    "おまかせ",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "HSIM_ONLINE.CHK",
+   "size": 5286608,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 59,
+   "sample": [
+    "ユニフォーム設定",
+    "名前・音声設定",
+    "27文字まで"
+   ]
+  },
+  {
+   "name": "LEG_MAKING.CHK",
+   "size": 2168576,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 42,
+   "sample": [
+    "利き腕",
+    "フォーム",
+    "そつなくこなす"
+   ]
+  },
+  {
+   "name": "LEG_MATCH_RESULT_OBT.CHK",
+   "size": 264304,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 123,
+   "sample": [
+    "以下の報酬が手に入りました",
+    "ロックオンバット",
+    "ロックオンレベルが一時的にアップしますよ"
+   ]
+  },
+  {
+   "name": "LIFE_FAMILY_DETAIL.CHK",
+   "size": 203264,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 36,
+   "sample": [
+    "生まれ",
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "LIFE_FRIEND_DETAIL.CHK",
+   "size": 42112,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 39,
+   "sample": [
+    "プロ年数",
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "LIFE_HIST.CHK",
+   "size": 135072,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 42,
+   "sample": [
+    "全て",
+    "その他",
+    "データがありません"
+   ]
+  },
+  {
+   "name": "LIFE_MAKE.CHK",
+   "size": 2138272,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 42,
+   "sample": [
+    "これでいいですか？",
+    "はい",
+    "いいえ"
+   ]
+  },
+  {
+   "name": "LIFE_TITLE.CHK",
+   "size": 5527808,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 39,
+   "sample": [
+    "はじめから",
+    "つづきから",
+    "ヘルプ"
+   ]
+  },
+  {
+   "name": "LIFE_TM_ENT.CHK",
+   "size": 9104,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 33,
+   "sample": [
+    "変更する",
+    "消す",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "LIFE_TRANSFER.CHK",
+   "size": 3056,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 36,
+   "sample": [
+    "テキスト",
+    "テキスト",
+    "テキスト"
+   ]
+  },
+  {
+   "name": "LSN_OPTION.CHK",
+   "size": 376944,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 42,
+   "sample": [
+    "プレイ開始",
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "LSN_PLAY_MY_LIST.CHK",
+   "size": 254320,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 131,
+   "sample": [
+    "20YY年MM月DD日　更新　みたいな情報を表示する場合に使用してください",
+    "ミッション内容",
+    "ユーザー名"
+   ]
+  },
+  {
+   "name": "LSN_PLAY_TOP_MENU.CHK",
+   "size": 1188672,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 51,
+   "sample": [
+    "ミッション内容",
+    "ユーザー名",
+    "ユーザー名"
+   ]
+  },
+  {
+   "name": "LSN_TEAMCALENDAR.CHK",
+   "size": 1556400,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 81,
+   "sample": [
+    "試合情報の切り替え",
+    "ミッション内容（３０文字）",
+    "ハイスコア"
+   ]
+  },
+  {
+   "name": "LSN_VS.CHK",
+   "size": 928400,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 87,
+   "sample": [
+    "選べる対戦カードがありません",
+    "レギュラーシーズンへ",
+    "ランキング"
+   ]
+  },
+  {
+   "name": "MLT_PLAYTYPE.CHK",
+   "size": 68192,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 45,
+   "sample": [
+    "プレイタイプ",
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "PEN_CO_BAR.CHK",
+   "size": 120720,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 18,
+   "sample": [
+    "あり",
+    "あり",
+    "なし"
+   ]
+  },
+  {
+   "name": "PEN_DR_ORI.CHK",
+   "size": 17008,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 69,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "選択する選手が存在しません。"
+   ]
+  },
+  {
+   "name": "PEN_GROWTH.CHK",
+   "size": 245360,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 39,
+   "sample": [
+    "データがありません",
+    "あり",
+    "なし"
+   ]
+  },
+  {
+   "name": "PEN_NEGO.CHK",
+   "size": 87168,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 27,
+   "sample": [
+    "チーム",
+    "チーム",
+    "チーム"
+   ]
+  },
+  {
+   "name": "PEN_PLAYER_EXPORT.CHK",
+   "size": 8048,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 69,
+   "sample": [
+    "選択する選手が存在しません。",
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "PEN_POTENTIAL_PLATE.CHK",
+   "size": 649104,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 93,
+   "sample": [
+    "シーズン三塁打5回達成",
+    "シーズン三塁打5回達成",
+    "シーズン三塁打5回達成"
+   ]
+  },
+  {
+   "name": "PEN_RENEW.CHK",
+   "size": 1234256,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 72,
+   "sample": [
+    "ＦＡ権取得まで○年／ＦＡ権あり",
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "PEN_SHOP.CHK",
+   "size": 706192,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 60,
+   "sample": [
+    "確認する",
+    "アイテムの説明をします",
+    "アイテム名"
+   ]
+  },
+  {
+   "name": "PEN_TAB.CHK",
+   "size": 71600,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 92,
+   "sample": [
+    "変更する",
+    "キャンセル",
+    "ヘルプの文字はここに出ます。最大40文字です。"
+   ]
+  },
+  {
+   "name": "PLAY_RECORD.CHK",
+   "size": 205216,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 66,
+   "sample": [
+    "3/4ページ",
+    "ペナントプレイ年数",
+    "ペナントプレイ年数"
+   ]
+  },
+  {
+   "name": "REC_AS_FAN.CHK",
+   "size": 1193376,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 57,
+   "sample": [
+    "データがありません",
+    "該当者なし",
+    "該当者なし"
+   ]
+  },
+  {
+   "name": "REC_INT_MN.CHK",
+   "size": 535200,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 60,
+   "sample": [
+    "個人タイトル",
+    "ベストナイン",
+    "日本代表メンバー"
+   ]
+  },
+  {
+   "name": "REC_INT_YSN.CHK",
+   "size": 4598112,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 51,
+   "sample": [
+    "汎用フォント",
+    "国・地域名",
+    "国名など記入"
+   ]
+  },
+  {
+   "name": "REC_KEGA.CHK",
+   "size": 140016,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 57,
+   "sample": [
+    "データがありません",
+    "からトレード",
+    "復帰まで"
+   ]
+  },
+  {
+   "name": "REC_PL_DIR.CHK",
+   "size": 417808,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 36,
+   "sample": [
+    "ポジション",
+    "セーブ",
+    "タイトル"
+   ]
+  },
+  {
+   "name": "REC_TOP30.CHK",
+   "size": 1098720,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 42,
+   "sample": [
+    "ホールドポイント",
+    "あり",
+    "残り　年"
+   ]
+  },
+  {
+   "name": "REC_YOUNGEST.CHK",
+   "size": 6131648,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 30,
+   "sample": [
+    "テキスト",
+    "ヵ月",
+    "テキスト"
+   ]
+  },
+  {
+   "name": "SCS_ABIUP.CHK",
+   "size": 2055168,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 39,
+   "sample": [
+    "能力アップ",
+    "キャンセル",
+    "その他"
+   ]
+  },
+  {
+   "name": "SCS_MAIN16DK.CHK",
+   "size": 6426016,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 39,
+   "sample": [
+    "センス",
+    "サボリぐせ",
+    "世渡り上手"
+   ]
+  },
+  {
+   "name": "SSC_BASE17.CHK",
+   "size": 2669888,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 83,
+   "sample": [
+    "テキスト表示（２４文字×１４行）",
+    "ゲームセンター",
+    "体力ー２０"
+   ]
+  },
+  {
+   "name": "TAKEOVER_ADD.CHK",
+   "size": 37056,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 60,
+   "sample": [
+    "選手引き継ぎ",
+    "応援曲引き継ぎ",
+    "チーム引き継ぎ"
+   ]
+  },
+  {
+   "name": "UTL_BALL_TOP.CHK",
+   "size": 35968,
+   "has_string_chunk": false,
+   "count": 3,
+   "bytes": 45,
+   "sample": [
+    "やり直す",
+    "パワプロショップ",
+    "ヘルプ"
+   ]
+  },
+  {
+   "name": "BTS_244.CHK",
+   "size": 198128,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 8,
+   "sample": [
+    "#ザ",
+    "#ザ"
+   ]
+  },
+  {
+   "name": "CMP_COMMON.CHK",
+   "size": 824432,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 57,
+   "sample": [
+    "ノックアウトステージへ進む",
+    "データを見る"
+   ]
+  },
+  {
+   "name": "CMP_PROGRESS_FOOTER.CHK",
+   "size": 201248,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 24,
+   "sample": [
+    "チーム名",
+    "チーム名"
+   ]
+  },
+  {
+   "name": "CMP_RANKING_TABLE_BLOCK.CHK",
+   "size": 401136,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 36,
+   "sample": [
+    "チーム自責点率",
+    "チーム打率"
+   ]
+  },
+  {
+   "name": "D2D_APPEAL.CHK",
+   "size": 264512,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 33,
+   "sample": [
+    "降板しますか？",
+    "降板する"
+   ]
+  },
+  {
+   "name": "D2D_HATK_HB_SD_RESULT.CHK",
+   "size": 698832,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "プレイヤー",
+    "お題クリア"
+   ]
+  },
+  {
+   "name": "FES_COMMON_LIST.CHK",
+   "size": 1603680,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "スキル効果を表示",
+    "次へ"
+   ]
+  },
+  {
+   "name": "FES_ITEM_EXP.CHK",
+   "size": 1153136,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 15,
+   "sample": [
+    "はい",
+    "いいえ"
+   ]
+  },
+  {
+   "name": "FES_TM.CHK",
+   "size": 2921216,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 45,
+   "sample": [
+    "マネージャーのコメント",
+    "アイテム"
+   ]
+  },
+  {
+   "name": "FES_TOP.CHK",
+   "size": 2842272,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 99,
+   "sample": [
+    "プレイ人数：〇人",
+    "セーブ日時：２０１１年　　２月１５日　１３時１７分"
+   ]
+  },
+  {
+   "name": "G2D_CHAMP.CHK",
+   "size": 136496,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 18,
+   "sample": [
+    "なまえ",
+    "なまえ"
+   ]
+  },
+  {
+   "name": "G2D_FES_CUTIN.CHK",
+   "size": 301472,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 66,
+   "sample": [
+    "評価ポイントを獲得しました！",
+    "達成条件テキスト"
+   ]
+  },
+  {
+   "name": "G2D_HATK_ITEM_LIST.CHK",
+   "size": 594448,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 24,
+   "sample": [
+    "アイテム名",
+    "バトル"
+   ]
+  },
+  {
+   "name": "G2D_MGR.CHK",
+   "size": 7257472,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 12,
+   "sample": [
+    "残り",
+    "次へ"
+   ]
+  },
+  {
+   "name": "G2D_SCENARIO.CHK",
+   "size": 1334064,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 138,
+   "sample": [
+    "ＭＩＳＳＩＯＮにリトライしますか？",
+    "リトライを選択するとターニングポイントの開始地点に戻ります"
+   ]
+  },
+  {
+   "name": "HSIM_ARRANGE.CHK",
+   "size": 1376,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 33,
+   "sample": [
+    "勝利の方程式",
+    "チーム方針"
+   ]
+  },
+  {
+   "name": "HSIM_EVENT.CHK",
+   "size": 679952,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 62,
+   "sample": [
+    "選手データ",
+    "テキスト表示（２４文字×１４行）"
+   ]
+  },
+  {
+   "name": "HSIM_NEW_MEM.CHK",
+   "size": 704768,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 39,
+   "sample": [
+    "新入部員リスト",
+    "マネージャー"
+   ]
+  },
+  {
+   "name": "HSIM_SCOUT.CHK",
+   "size": 347872,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 27,
+   "sample": [
+    "スカウトする",
+    "見送る"
+   ]
+  },
+  {
+   "name": "HSIM_TOUROKU.CHK",
+   "size": 136944,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 51,
+   "sample": [
+    "登録切り替え",
+    "ドラフト合格選手リスト"
+   ]
+  },
+  {
+   "name": "HSIM_TOWN.CHK",
+   "size": 2102016,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 33,
+   "sample": [
+    "街の人々",
+    "テキストエリア"
+   ]
+  },
+  {
+   "name": "LEG_MATCH_OB_ACQ.CHK",
+   "size": 68240,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 144,
+   "sample": [
+    "OB選手の名前",
+    "選手紹介のテキストが入ります。\nサイズ４４で横１７文字最大１５\n×３行を想定しています。"
+   ]
+  },
+  {
+   "name": "LEG_MATCH_SC_PL.CHK",
+   "size": 962400,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 151,
+   "sample": [
+    "もうダメかと思ったそのとき、\nプロ入りカードがキラリと輝いた。",
+    "「カイザーライジングの本」を手に入れた。"
+   ]
+  },
+  {
+   "name": "LEG_MATCH_SELECT.CHK",
+   "size": 3090016,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 82,
+   "sample": [
+    "ロックオンバット",
+    "ロックオンレベルが一時的にアップ（Lv.1）"
+   ]
+  },
+  {
+   "name": "LIFE_CONTR.CHK",
+   "size": 14277968,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 60,
+   "sample": [
+    "ヘルプテキスト１行目",
+    "ヘルプテキスト２行目"
+   ]
+  },
+  {
+   "name": "LIFE_D_REC.CHK",
+   "size": 106416,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 48,
+   "sample": [
+    "１軍シーズン通算",
+    "１軍シーズン記録"
+   ]
+  },
+  {
+   "name": "LIFE_DT_TM.CHK",
+   "size": 195600,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "パ・リーグ",
+    "セ・リーグ"
+   ]
+  },
+  {
+   "name": "LIFE_FAMILY_TOP.CHK",
+   "size": 2752,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 27,
+   "sample": [
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "LIFE_GIRLSFILE_DETAIL.CHK",
+   "size": 48573584,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 57,
+   "sample": [
+    "好感度をMAXにする",
+    "〇年〇月〇日に出会った"
+   ]
+  },
+  {
+   "name": "LIFE_PLTYPE.CHK",
+   "size": 1088,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 57,
+   "sample": [
+    "新しくはじめる",
+    "オリジナル選手ではじめる"
+   ]
+  },
+  {
+   "name": "LIFE_SHOP.CHK",
+   "size": 10710048,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "現在の資産",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "LIFE_STRNG.CHK",
+   "size": 580064,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "現在の設定",
+    "何々タイプ"
+   ]
+  },
+  {
+   "name": "LIFE_TM_SEL.CHK",
+   "size": 3024,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "パ・リーグ",
+    "セ・リーグ"
+   ]
+  },
+  {
+   "name": "LIVE_COMM_V110.CHK",
+   "size": 77936,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 36,
+   "sample": [
+    "アイテム名前",
+    "アイテム名前"
+   ]
+  },
+  {
+   "name": "LSN_PLAY_SEARCH.CHK",
+   "size": 137152,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 27,
+   "sample": [
+    "変更する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "OLC_MATCH.CHK",
+   "size": 4176416,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 33,
+   "sample": [
+    "連勝ボーナス",
+    "ホームラン"
+   ]
+  },
+  {
+   "name": "OLC_REWARD.CHK",
+   "size": 801824,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 48,
+   "sample": [
+    "報酬の説明文",
+    "報酬名１５文字くらい"
+   ]
+  },
+  {
+   "name": "OLC_TMRANK.CHK",
+   "size": 21104,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 60,
+   "sample": [
+    "全プレイヤーの総計ランキングです",
+    "チーム名"
+   ]
+  },
+  {
+   "name": "PEN_EV_FAN.CHK",
+   "size": 967584,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 42,
+   "sample": [
+    "変動した人数",
+    "３ランホームラン"
+   ]
+  },
+  {
+   "name": "PEN_EV_GROW.CHK",
+   "size": 479040,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 36,
+   "sample": [
+    "ミートボール",
+    "ミートボール"
+   ]
+  },
+  {
+   "name": "PEN_EV_TTL.CHK",
+   "size": 529408,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "該当者なし",
+    "該当者なし"
+   ]
+  },
+  {
+   "name": "PEN_FEAT_ITEM.CHK",
+   "size": 135104,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "アイテム",
+    "初期アイテム"
+   ]
+  },
+  {
+   "name": "PEN_FREE.CHK",
+   "size": 1248,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 27,
+   "sample": [
+    "採用する",
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "PEN_MAIN_MENU.CHK",
+   "size": 16197728,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 39,
+   "sample": [
+    "試合に進みます",
+    "トレード情報"
+   ]
+  },
+  {
+   "name": "PEN_NEWS_2D.CHK",
+   "size": 134752,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 221,
+   "sample": [
+    "モーションの再生がある程度終わった後に\n画面の最前面に表示する感じで\nお願いたします。",
+    "◆◆試合結果　巨２－１広　西８－１日　◆（西）おかわりくんうめー"
+   ]
+  },
+  {
+   "name": "PEN_P_INFO.CHK",
+   "size": 500480,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 144,
+   "sample": [
+    "あいうえおあいうえおあいうえおあいうえおあいうえ",
+    "あいうえおあいうえおあいうえおあいうえおあいうえ"
+   ]
+  },
+  {
+   "name": "PEN_SP_TAB.CHK",
+   "size": 6144,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "アイテム",
+    "初期アイテム"
+   ]
+  },
+  {
+   "name": "PEN_STAFF.CHK",
+   "size": 693616,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "普通な指導",
+    "普通な指導"
+   ]
+  },
+  {
+   "name": "PEN_TM_COM.CHK",
+   "size": 13824,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "セ・リーグ",
+    "パ・リーグ"
+   ]
+  },
+  {
+   "name": "POSISET.CHK",
+   "size": 2419312,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 48,
+   "sample": [
+    "【アイテム名】",
+    "（※カテゴリ表示）"
+   ]
+  },
+  {
+   "name": "REC_CS.CHK",
+   "size": 1769488,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 54,
+   "sample": [
+    "ファーストステージ",
+    "ファイナルステージ"
+   ]
+  },
+  {
+   "name": "REC_SCORE.CHK",
+   "size": 11472,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 24,
+   "sample": [
+    "チーム名",
+    "チーム名"
+   ]
+  },
+  {
+   "name": "SCS_BUDDY_LIST.CHK",
+   "size": 1971120,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 42,
+   "sample": [
+    "バディリスト",
+    "バディポイント順"
+   ]
+  },
+  {
+   "name": "SCS_MAKE.CHK",
+   "size": 18960,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 48,
+   "sample": [
+    "【アイテム名】",
+    "（※カテゴリ表示）"
+   ]
+  },
+  {
+   "name": "SCS_PMAP.CHK",
+   "size": 472704,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 27,
+   "sample": [
+    "キャラ名",
+    "施設の名前"
+   ]
+  },
+  {
+   "name": "SCS_SPS_26AS_STMOVE_MOVIE_11.CHK",
+   "size": 3941056,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 24,
+   "sample": [
+    "パワプロ",
+    "パワプロ"
+   ]
+  },
+  {
+   "name": "UTL_BALL_EDIT.CHK",
+   "size": 627600,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 24,
+   "sample": [
+    "変更する",
+    "試し投げ"
+   ]
+  },
+  {
+   "name": "UTL_BALL_TYPE.CHK",
+   "size": 152976,
+   "has_string_chunk": false,
+   "count": 2,
+   "bytes": 30,
+   "sample": [
+    "球種を覚える",
+    "やり直す"
+   ]
+  },
+  {
+   "name": "BTOGASA.CHK",
+   "size": 14160,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "#ザ"
+   ]
+  },
+  {
+   "name": "BTS_715.CHK",
+   "size": 222864,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "す\""
+   ]
+  },
+  {
+   "name": "CHGLVTCHLL.CHK",
+   "size": 118000,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "#ザ"
+   ]
+  },
+  {
+   "name": "CHGLVTRL1.CHK",
+   "size": 118000,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "#ザ"
+   ]
+  },
+  {
+   "name": "CMP_FINAL_RESULT.CHK",
+   "size": 6307456,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "阪神タイガース"
+   ]
+  },
+  {
+   "name": "CMP_RECORD_PLAYER_TOP.CHK",
+   "size": 2080,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "選択中チーム名"
+   ]
+  },
+  {
+   "name": "CMP_SELECT_TEAM_NUM.CHK",
+   "size": 35152,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 24,
+   "sample": [
+    "４チームリーグ戦"
+   ]
+  },
+  {
+   "name": "COL_TOP.CHK",
+   "size": 265664,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 72,
+   "sample": [
+    "※コレクション内の著作権表記は発売当時のものです"
+   ]
+  },
+  {
+   "name": "D2D_DEBAN.CHK",
+   "size": 1810464,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "本日の守備機会"
+   ]
+  },
+  {
+   "name": "D2D_VICTORY.CHK",
+   "size": 5249312,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 34,
+   "sample": [
+    "９９年振り ９９回目優勝"
+   ]
+  },
+  {
+   "name": "FES_IC0048.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    " め"
+   ]
+  },
+  {
+   "name": "FES_IC0246.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "@ぁ"
+   ]
+  },
+  {
+   "name": "FES_IC0283.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "@チ"
+   ]
+  },
+  {
+   "name": "FES_IC0369.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 5,
+   "sample": [
+    "Xベ<"
+   ]
+  },
+  {
+   "name": "FES_IC1348.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "@ぁ"
+   ]
+  },
+  {
+   "name": "FES_INI_MEMBER.CHK",
+   "size": 464000,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 92,
+   "sample": [
+    "コツ獲得条件テキスト\nコツ獲得条件テキスト\nコツ獲得条件テキスト"
+   ]
+  },
+  {
+   "name": "FES_MAIN_MENU.CHK",
+   "size": 7376336,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 65,
+   "sample": [
+    "ヘルプの文字はここに出ます。最大22文字です。"
+   ]
+  },
+  {
+   "name": "FES_MGR_CHANGE.CHK",
+   "size": 134432,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 7,
+   "sample": [
+    "チa`^?"
+   ]
+  },
+  {
+   "name": "FES_MGR_CHANGE_WINDOW.CHK",
+   "size": 134192,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 7,
+   "sample": [
+    "チa`^?"
+   ]
+  },
+  {
+   "name": "FES_MINIGAME_BUNTDECUPIN.CHK",
+   "size": 270224,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "カップ位置確認"
+   ]
+  },
+  {
+   "name": "FES_MINIGAME_FLYCATCH.CHK",
+   "size": 222768,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 24,
+   "sample": [
+    "キャッチ位置固定"
+   ]
+  },
+  {
+   "name": "FES_PICKER_PANEL.CHK",
+   "size": 69216,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 92,
+   "sample": [
+    "コツ獲得条件テキスト\nコツ獲得条件テキスト\nコツ獲得条件テキスト"
+   ]
+  },
+  {
+   "name": "FES_TEAM_BONUS_SUM.CHK",
+   "size": 526944,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 36,
+   "sample": [
+    "チームメイトボーナス合計"
+   ]
+  },
+  {
+   "name": "HATK_COMMON.CHK",
+   "size": 593088,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 43,
+   "sample": [
+    "選手紹介テキスト１行目\n２行目"
+   ]
+  },
+  {
+   "name": "HRBEVCED.CHK",
+   "size": 592848,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "よ1"
+   ]
+  },
+  {
+   "name": "HRHGBY2.CHK",
+   "size": 374448,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "$ヶ"
+   ]
+  },
+  {
+   "name": "HSIM_DEMO_G.CHK",
+   "size": 7347472,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 26,
+   "sample": [
+    "(卒業生名前・通称)"
+   ]
+  },
+  {
+   "name": "HSIM_DT_DRAFT.CHK",
+   "size": 19152,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 18,
+   "sample": [
+    "ドラフト順位"
+   ]
+  },
+  {
+   "name": "HSIM_DT_RIVAL.CHK",
+   "size": 37456,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 12,
+   "sample": [
+    "オーダー"
+   ]
+  },
+  {
+   "name": "HSIM_GAMESETTING_TOP.CHK",
+   "size": 1216,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 15,
+   "sample": [
+    "ゲーム設定"
+   ]
+  },
+  {
+   "name": "HSIM_LOT_FRESHMAN.CHK",
+   "size": 1450688,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 12,
+   "sample": [
+    "お調子者"
+   ]
+  },
+  {
+   "name": "HSIM_P_LST.CHK",
+   "size": 1869920,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 15,
+   "sample": [
+    "楽チン指示"
+   ]
+  },
+  {
+   "name": "HSIM_UPLOAD.CHK",
+   "size": 141056,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 36,
+   "sample": [
+    "次週大会エントリーチーム"
+   ]
+  },
+  {
+   "name": "LEG_MATCH_RESULT_HISTORY.CHK",
+   "size": 726400,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "福岡PayPayドーム"
+   ]
+  },
+  {
+   "name": "LEG_RECORD_WIN_EXP.CHK",
+   "size": 3264,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 33,
+   "sample": [
+    "経験点を獲得しました。"
+   ]
+  },
+  {
+   "name": "LIFE_CHE_MENU.CHK",
+   "size": 1632,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 18,
+   "sample": [
+    "現在の打席曲"
+   ]
+  },
+  {
+   "name": "LIFE_GIRLSFILE.CHK",
+   "size": 20380576,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 33,
+   "sample": [
+    "〇年〇月〇日に出会った"
+   ]
+  },
+  {
+   "name": "LIFE_GIRLSFILE_EVENT.CHK",
+   "size": 880,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "〇〇をクリア！"
+   ]
+  },
+  {
+   "name": "LIFE_GROWTH.CHK",
+   "size": 264288,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 12,
+   "sample": [
+    "テキスト"
+   ]
+  },
+  {
+   "name": "LIFE_MISION.CHK",
+   "size": 695648,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 27,
+   "sample": [
+    "データがありません"
+   ]
+  },
+  {
+   "name": "LIFE_PFILE.CHK",
+   "size": 1572560,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 18,
+   "sample": [
+    "プロフィール"
+   ]
+  },
+  {
+   "name": "LIFE_REC.CHK",
+   "size": 345936,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 45,
+   "sample": [
+    "見出し（投手詳細、野手詳細用）"
+   ]
+  },
+  {
+   "name": "LSN_MAKE_EDIT_MENU.CHK",
+   "size": 633440,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 49,
+   "sample": [
+    "シナリオデータが\n編集されています"
+   ]
+  },
+  {
+   "name": "LSN_PICKUP.CHK",
+   "size": 1173920,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "ミッション内容"
+   ]
+  },
+  {
+   "name": "LSN_PLAY_REPORT.CHK",
+   "size": 68464,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 12,
+   "sample": [
+    "通報する"
+   ]
+  },
+  {
+   "name": "LSN_RANKING.CHK",
+   "size": 701904,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 39,
+   "sample": [
+    "ランキングを選んでください"
+   ]
+  },
+  {
+   "name": "LSN_SCORE.CHK",
+   "size": 2645360,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 15,
+   "sample": [
+    "スコア詳細"
+   ]
+  },
+  {
+   "name": "LSN_ST04.CHK",
+   "size": 5773248,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "もr"
+   ]
+  },
+  {
+   "name": "LSN_ST44.CHK",
+   "size": 5773248,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "っy"
+   ]
+  },
+  {
+   "name": "PBFFEAKTK.CHK",
+   "size": 1372764,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 8,
+   "sample": [
+    "+\u000b2\fギ*"
+   ]
+  },
+  {
+   "name": "PEN_DR_CON.CHK",
+   "size": 526080,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 9,
+   "sample": [
+    "トミー"
+   ]
+  },
+  {
+   "name": "PEN_DR_TV_P.CHK",
+   "size": 264336,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 9,
+   "sample": [
+    "トミー"
+   ]
+  },
+  {
+   "name": "PEN_ITEM.CHK",
+   "size": 3810080,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "いA"
+   ]
+  },
+  {
+   "name": "PEN_MAIN_MN.CHK",
+   "size": 134320,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "量産型しいたけ"
+   ]
+  },
+  {
+   "name": "PEN_NICK_NAME.CHK",
+   "size": 135440,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 9,
+   "sample": [
+    "流れ星"
+   ]
+  },
+  {
+   "name": "PEN_POSTLIST.CHK",
+   "size": 1056960,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 12,
+   "sample": [
+    "確認する"
+   ]
+  },
+  {
+   "name": "PEN_POTENTIAL_ITEM.CHK",
+   "size": 2904352,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 37,
+   "sample": [
+    "残り〇試合/オープン戦期間"
+   ]
+  },
+  {
+   "name": "PEN_RETIRED.CHK",
+   "size": 3457120,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 15,
+   "sample": [
+    "キャンセル"
+   ]
+  },
+  {
+   "name": "PEN_TM_SEL.CHK",
+   "size": 1056,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "参加チーム変更"
+   ]
+  },
+  {
+   "name": "PEN_TRANS.CHK",
+   "size": 36096,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 12,
+   "sample": [
+    "反映する"
+   ]
+  },
+  {
+   "name": "PEN_WORLD.CHK",
+   "size": 4213632,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 21,
+   "sample": [
+    "野生の王国だよ"
+   ]
+  },
+  {
+   "name": "PS_D_00145.CHK",
+   "size": 370768,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 5,
+   "sample": [
+    "\nhめ"
+   ]
+  },
+  {
+   "name": "PS_D_00153.CHK",
+   "size": 362860,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 35,
+   "sample": [
+    "jゑ9182E36A_KAGURAZAKA_Eye_bsm.tsr"
+   ]
+  },
+  {
+   "name": "PS_D_00550.CHK",
+   "size": 1065616,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 5,
+   "sample": [
+    "\nhめ"
+   ]
+  },
+  {
+   "name": "PT_P536.CHK",
+   "size": 1178336,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "む5"
+   ]
+  },
+  {
+   "name": "REC_INT_MEM.CHK",
+   "size": 3167664,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 12,
+   "sample": [
+    "スタッフ"
+   ]
+  },
+  {
+   "name": "REC_MATCH_TYPE.CHK",
+   "size": 466528,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 18,
+   "sample": [
+    "汎用フォント"
+   ]
+  },
+  {
+   "name": "REC_NS.CHK",
+   "size": 1653040,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 42,
+   "sample": [
+    "優勝チーム名最大１４文字表示"
+   ]
+  },
+  {
+   "name": "REC_OVERSEA.CHK",
+   "size": 28656,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 54,
+   "sample": [
+    "現在、海外移籍している選手はいません"
+   ]
+  },
+  {
+   "name": "REC_PL_ALB.CHK",
+   "size": 487280,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 9,
+   "sample": [
+    "すべて"
+   ]
+  },
+  {
+   "name": "REC_PL_REC.CHK",
+   "size": 268912,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 51,
+   "sample": [
+    "「連続無安打」とかをいれてください"
+   ]
+  },
+  {
+   "name": "REC_TEAM_TOP.CHK",
+   "size": 2401472,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 27,
+   "sample": [
+    "データがありません"
+   ]
+  },
+  {
+   "name": "SCS_ALBUM.CHK",
+   "size": 7565632,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 15,
+   "sample": [
+    "イベント名"
+   ]
+  },
+  {
+   "name": "SCS_BG230.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "や!"
+   ]
+  },
+  {
+   "name": "SCS_BG608.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 7,
+   "sample": [
+    "cロwCd"
+   ]
+  },
+  {
+   "name": "SCS_BG621.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "っy"
+   ]
+  },
+  {
+   "name": "SCS_BG652.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "ぢq"
+   ]
+  },
+  {
+   "name": "SCS_BG99.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "Uラ"
+   ]
+  },
+  {
+   "name": "SCS_LIVE_ITEM.CHK",
+   "size": 68192,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 33,
+   "sample": [
+    "アイテム名（１２文字）"
+   ]
+  },
+  {
+   "name": "SCS_RENI452.CHK",
+   "size": 1049168,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 4,
+   "sample": [
+    "F぀"
+   ]
+  },
+  {
+   "name": "SCS_RENSEL_26AS.CHK",
+   "size": 4343648,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 69,
+   "sample": [
+    "筋力トレーニングを行い敏捷・技術の経験点を獲得"
+   ]
+  },
+  {
+   "name": "SEN_DRFT.CHK",
+   "size": 643264,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 9,
+   "sample": [
+    "三ツ俣"
+   ]
+  },
+  {
+   "name": "SEN_KAN.CHK",
+   "size": 25216,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 12,
+   "sample": [
+    "サブロー"
+   ]
+  },
+  {
+   "name": "TH_WINDOW.CHK",
+   "size": 526848,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 22,
+   "sample": [
+    "モード名 ヘルプ"
+   ]
+  },
+  {
+   "name": "UTL_BALL_COMMON.CHK",
+   "size": 1372160,
+   "has_string_chunk": false,
+   "count": 1,
+   "bytes": 30,
+   "sample": [
+    "新球種が開発できます"
+   ]
+  }
+ ]
+}

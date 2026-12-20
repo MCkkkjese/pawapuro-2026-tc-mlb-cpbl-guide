@@ -1,0 +1,73 @@
+{
+ "rogers": {
+  "stem": "AQUA",
+  "spect": "SPECTAQ",
+  "dir": "Rogers",
+  "obj": "rogers_game.obj",
+  "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Rogers_Centre/Rogers_Centre_2016_v1_4",
+  "tex": "Rogers_Centre_2016_Textures",
+  "hd_tex": "hd_tex_rogers",
+  "solid": {
+   "default_material": [
+    20,
+    55,
+    120
+   ],
+   "color_e01": [
+    235,
+    205,
+    40
+   ]
+  },
+  "wall_ads": false,
+  "scale": 0.997
+ },
+ "dodger": {
+  "stem": "MATSUYAMA",
+  "spect": "SPECTMT",
+  "dir": "Dodger",
+  "obj": "dodger_game.obj",
+  "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Dodger_Stadium/Dodger_Stadium_1962-2013_v1_4",
+  "tex": "Dodger_Stadium_1962_Textures",
+  "hd_tex": "hd_tex_dodger",
+  "solid": {
+   "default_material": [
+    30,
+    60,
+    120
+   ],
+   "color_e01": [
+    235,
+    205,
+    40
+   ]
+  },
+  "wall_ads": false,
+  "scale": 0.993,
+  "sky_src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998"
+ },
+ "angel": {
+  "stem": "BLUE",
+  "spect": "SPECTBL",
+  "dir": "Angel",
+  "obj": "angel_game.obj",
+  "src": "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998",
+  "tex": "Angel_Stadium_of_Anaheim_1998_Textures",
+  "hd_tex": "hd_tex_angel",
+  "solid": {
+   "default_material": [
+    34,
+    58,
+    92
+   ],
+   "color_e01": [
+    235,
+    205,
+    40
+   ]
+  },
+  "wall_ads": false,
+  "scale": 0.94,
+  "no_skyline": true
+ }
+}

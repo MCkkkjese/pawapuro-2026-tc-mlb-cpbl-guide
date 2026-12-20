@@ -1,0 +1,675 @@
+#!/usr/bin/env python3
+"""
+inject_v2.py — 把 OOTP 球場模型正確地塞進實況野球球場 CHK（以 ほっと神戸 DKOBE/NKOBE 為底）。
+
+與舊版 (inject_fenway_26slot.py) 的差異：
+  1. 一個 OOTP 材質 = 一個遊戲網格槽位，貼圖用原圖（不合併圖集、不調亮、不加飽和）。
+  2. 透過改寫 SINF 材質表的貼圖索引，把每個槽位綁到自己專屬的貼圖（不再猜「網格前面那張」）。
+  3. 每個三角形的 UV 先減掉整數位移再存成 half float，避免 ±6000 的 UV 精度崩壞（綠牆/磚牆亂碼主因）。
+  4. 法線/高光貼圖是 BC5 格式：用正確的 BC5 常數區塊寫入（舊版把 BC7 資料寫進 BC5 → 光影雜訊）。
+  5. 有透明的貼圖（鐵絲網、網子）放進遊戲原本就支援透明的網子槽位。
+  6. 雙面：每個三角形同時輸出正反兩面（共用頂點），從看台後方看也不會消失。
+
+用法：
+  python3 inject_v2.py build   → 只產出 Fenway/out/*.CHK（不動 mod）
+  python3 inject_v2.py install → 備份後把 out/*.CHK 附加寫入 S2Arm_Stadium_Mod 的 RES10.RDB 並更新 RES00.RDI
+"""
+import os, sys, struct, math, json, zlib, shutil, time
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work"
+OLD = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具"
+for p in (HERE, WORK, OLD, os.path.join(OLD, "mlb_3d_models")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import chklib, txlib, cpbl_assets, build_cpbl_mod, rdblib
+import chkmodel, objload
+
+STAD = os.path.join(HERE, "Fenway")
+OBJ = os.path.join(STAD, "fenway_game.obj")
+MTL = os.path.join(STAD, "fenway_game.mtl")
+OUT = os.path.join(STAD, "out")
+MOD_CDVD = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
+
+KEEP = ("p01_ground", "sky", "kumo", "cloud", "sora", "bench", "dugout")   # bench/dugout：保留神戶原版休息區（芬威模型沒有）
+# 不帶貼圖的材質顏色（OOTP 參考圖取色）
+SOLID = {
+    "default_material": (92, 140, 112),   # 芬威綠（使用者要求淺一點）
+    "material8": (196, 196, 190),
+    "color_e01": (235, 205, 40),          # 黃色界外標竿
+}
+NRM_FLAT = (128, 128)
+SPE_CONST = (20, 20)     # 實驗 A：測試降低高光常數是否改善球場泛白（原為 (163, 243)）
+
+# 原生 BC7 方形貼圖樣板 (mips, blob, bh_log2, mip_offsets) — 取自原版 DKOBE
+TEX_TPL = {
+    64: (7, 7680, 1, (0, 4096, 5120, 5632, 6144, 6656, 7168)),
+    128: (8, 24064, 2, (0, 16384, 20480, 21504, 22016, 22528, 23040, 23552)),
+    256: (9, 89600, 3, (0, 65536, 81920, 86016, 87040, 87552, 88064, 88576, 89088)),
+    512: (10, 351744, 4, (0, 262144, 327680, 344064, 348160, 349184, 349696, 350208, 350720, 351232)),
+    1024: (11, 1400320, 4, (0, 1048576, 1310720, 1376256, 1392640, 1396736, 1397760, 1398272, 1398784, 1399296, 1399808)),
+}
+
+
+def is_ground(name, avg_up):
+    nl = name.lower()
+    if any(k in nl for k in ("groundcover_sand", "warning", "foul_pole")):
+        return False
+    if any(k in nl for k in ("grass", "turf", "dirt", "sand", "clay", "infield", "outfield_grass", "mound", "foul",
+                             "field_grass", "blacktop", "asphalt")):
+        return True
+    if avg_up < 0.28 and any(k in nl for k in ("material9", "groundcover", "soil", "earth", "quartz", "concrete")):
+        return True
+    return False
+
+
+HD_TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hd_tex")
+
+
+def resolve_tex(tex):
+    hd = os.path.join(HD_TEX, os.path.basename(tex) + ".png")   # 重繪的高解析度版本優先
+    if os.path.exists(hd):
+        return hd
+    if os.path.exists(tex):
+        return tex
+    remapped = tex.replace("/Users/wayne/Desktop/實況野球3D球場工具", OLD)
+    if os.path.exists(remapped):
+        return remapped
+    for sub in (
+        os.path.join(OLD, "mlb_3d_models", "Fenway_Park", "Fenway_Park_2003", "Fenway_Park_2003_Textures"),
+        os.path.join(OLD, "mlb_3d_models", "attendance"),
+    ):
+        cand = os.path.join(sub, os.path.basename(tex))
+        if os.path.exists(cand):
+            return cand
+    raise FileNotFoundError(tex)
+
+
+MONSTER_SB_TOP = 4.4
+
+
+def load_groups():
+    g = objload.load_obj_by_material(OBJ)
+    mt = objload.load_mtl(MTL)
+    groups = {}
+    for name, d in g.items():
+        avg_up = float(d["pos"][..., 1].mean())
+        if is_ground(name, avg_up):
+            print(f"  skip ground {name} ({len(d['pos'])} tris)")
+            continue
+        info = mt.get(name, {})
+        tex = info.get("map")
+        if name == "Photo_Texture1491":
+            # OOTP 把「綠色怪物內部」的照片貼在怪物牆下半 → 改成真實的手動計分板（怪物牆下半，高 0~4.4m）
+            tex = mt["score1"]["map"]
+            P = d["pos"].copy()
+            P[..., 1] = np.minimum(P[..., 1], MONSTER_SB_TOP)
+            A = np.array([-72.8, 0, -71.0]); B = np.array([-19.5, 0, -124.2])   # 從本壘看：左=左外野角落
+            t = (B - A) / np.linalg.norm(B - A)
+            u = ((P - A) @ t) / np.linalg.norm(B - A)
+            uv = np.stack([u, (MONSTER_SB_TOP - P[..., 1]) / MONSTER_SB_TOP], -1)
+            d = dict(d, pos=P, uv=uv)
+            name = "monster_scoreboard"
+        if tex:
+            import hashlib
+            tp = resolve_tex(tex)
+            key = hashlib.md5(open(tp, "rb").read()).hexdigest()[:8] + ("_msb" if name == "monster_scoreboard" else "")
+        else:
+            key = "solid:" + name.lower()
+        if key not in groups:
+            groups[key] = dict(names=[], tex=tex, pos=[], norm=[], uv=[])
+        G = groups[key]
+        G["names"].append(name)
+        G["pos"].append(d["pos"]); G["norm"].append(d["norm"]); G["uv"].append(d["uv"])
+    out = []
+    import fold
+    for key, G in groups.items():
+        img, alpha = make_texture(G)
+        pos = np.concatenate(G["pos"]); nor = np.concatenate(G["norm"]); uv = np.concatenate(G["uv"])
+        if G["tex"]:
+            src = Image.open(resolve_tex(G["tex"])).convert("RGBA")
+            asp = src.width / src.height
+            inside = ((uv[..., 0].min(1) > -0.02) & (uv[..., 0].max(1) < 1.02)).mean()
+            if asp >= 2.4 and inside > 0.3:
+                k = fold.k_for(asp)
+                if not alpha:
+                    a = np.array(src); a[..., 3] = 255; src = Image.fromarray(a)
+                img = fold.atlas(src, k)
+                pos, nor, uv = fold.fold_geometry(pos, nor, uv, k)
+                print(f"  fold {G['names'][:3]} aspect {asp:.1f} → {k} 列, {len(pos)} tris")
+        img = albedo_gain(img, pos, G["names"])
+        out.append(dict(key=key, names=G["names"], pos=pos, norm=nor, uv=uv, img=img, alpha=alpha))
+    # 內外野圍牆廣告看板（OOTP 模型沒有，自行生成）
+    import wall_ads
+    WG, nb = wall_ads.build_group(g)
+    if WG is not None:
+        img = albedo_gain(wall_ads.atlas(), WG["pos"], ["wallads"])
+        out.append(dict(key="wallads", names=["wallads"], pos=WG["pos"], norm=WG["norm"], uv=WG["uv"], img=img, alpha=False))
+        print(f"  wall ads: {nb} boards")
+    import skybox
+    out.extend(skybox.groups())
+    # 透明材質優先序：看板文字（Image*）最顯眼，其次依面數
+    out.sort(key=lambda x: (0 if (x["alpha"] and any("image" in n.lower() for n in x["names"])) else 1, -len(x["pos"])))
+    return out
+
+
+# 遊戲光照會把貼圖顏色乘上約 2~3 倍（朝上的面最亮，垂直牆較少）；黑色測試貼圖在畫面上仍接近黑 (23,37,72)，
+# 證明不是加白霧而是倍乘。OOTP 貼圖是「最終畫面色」，直接塞會整片泛白 → 依面朝向先壓暗。
+ALBEDO_GAIN_UP = 0.34     # 面法線大多朝上（看台、屋頂、走道）
+ALBEDO_GAIN_SIDE = 0.62   # 其餘（牆面、立面）
+NO_GAIN_KEYS = ("image", "scoreboard", "led", "logo", "sign", "ad_")
+
+
+def albedo_gain(img, pos, names):
+    nl = " ".join(names).lower()
+    if any(k in nl for k in NO_GAIN_KEYS):
+        return img
+    n = np.cross(pos[:, 1] - pos[:, 0], pos[:, 2] - pos[:, 0])
+    a = np.linalg.norm(n, axis=1)
+    up = float((np.abs(n[:, 1]) / np.maximum(a, 1e-9) * a).sum() / max(a.sum(), 1e-9))   # 面積加權 |ny|
+    g = ALBEDO_GAIN_UP if up > 0.6 else ALBEDO_GAIN_SIDE
+    if "score" in nl:
+        g = 0.85    # 計分板／大螢幕：重繪的新圖本身較暗，壓少一點
+    out = img.copy()
+    out[..., :3] = np.clip(img[..., :3].astype(np.float32) * g, 0, 255).astype(np.uint8)
+    return out
+
+
+def make_texture(G):
+    if G["tex"] is None:
+        col = SOLID.get(G["names"][0].lower(), (200, 200, 200))
+        a = np.empty((64, 64, 4), np.uint8); a[:] = (*col, 255)
+        for i in range(len(G["uv"])):
+            G["uv"][i] = np.full_like(G["uv"][i], 0.5)
+        return a, False
+    path = resolve_tex(G["tex"])
+    im = Image.open(path).convert("RGBA")
+    a = np.array(im)
+    alpha = (a[:, :, 3] < 128).mean() > 0.01
+    if not alpha:
+        a[:, :, 3] = 255
+    s = max(im.size)
+    size = 64
+    while size < s and size < 1024:
+        size *= 2
+    im = Image.fromarray(a).resize((size, size), Image.LANCZOS)
+    return np.array(im), alpha
+
+
+def tri_mesh(G):
+    """per-corner 三角形 → 頂點緩衝 (PN8A 60B) + 退化三角帶索引；回傳 (vbytes, ibytes, vc, ic, bbmin, bbmax)."""
+    pos = G["pos"].astype(np.float32)            # T,3,3
+    nor = G["norm"].astype(np.float32)
+    uv = G["uv"].astype(np.float64)
+    T = len(pos)
+    # 面法線補零法線
+    fn = np.cross(pos[:, 1] - pos[:, 0], pos[:, 2] - pos[:, 0])
+    fl = np.linalg.norm(fn, axis=1, keepdims=True)
+    fn = np.where(fl > 1e-9, fn / np.maximum(fl, 1e-9), np.array([0, 1, 0], np.float32))
+    nl = np.linalg.norm(nor, axis=2, keepdims=True)
+    nor = np.where(nl > 1e-6, nor / np.maximum(nl, 1e-6), fn[:, None, :])
+    # UV：每個三角形各自減掉整數位移（保證 half float 精度）
+    shift = np.floor(uv.min(axis=1, keepdims=True))
+    uv = uv - shift
+    span = uv.max(axis=(1, 2))
+    assert span.max() < 2000, f"UV span too large: {span.max()}"
+    P = pos.reshape(-1, 3); N = nor.reshape(-1, 3).astype(np.float32); U = uv.reshape(-1, 2).astype(np.float32)
+    vc = len(P)
+    assert vc < 65000, vc
+    up = np.where(np.abs(N[:, 1:2]) < 0.9, np.array([0, 1, 0], np.float32), np.array([1, 0, 0], np.float32))
+    tan = np.cross(up, N); tan /= np.maximum(np.linalg.norm(tan, axis=1, keepdims=True), 1e-6)
+    bit = np.cross(N, tan)
+    buf = np.zeros((vc, 60), np.uint8)
+    buf[:, 0:12] = P.astype("<f4").view(np.uint8).reshape(vc, 12)
+    buf[:, 12:24] = N.astype("<f4").view(np.uint8).reshape(vc, 12)
+    uv16 = U.astype("<f2").view(np.uint8).reshape(vc, 4)
+    lm = np.tile(np.array(G["lm_uv"], "<f2"), (vc, 1)).view(np.uint8).reshape(vc, 4)
+    buf[:, 24:28] = uv16
+    buf[:, 28:32] = lm
+    buf[:, 32:36] = uv16
+    buf[:, 36:48] = tan.astype("<f4").view(np.uint8).reshape(vc, 12)
+    buf[:, 48:60] = bit.astype("<f4").view(np.uint8).reshape(vc, 12)
+    base = np.arange(T, dtype=np.int64) * 3
+    front = np.stack([base, base + 1, base + 2], 1)
+    back = np.stack([base, base + 2, base + 1], 1)
+    tris = np.concatenate([front, back])
+    n = len(tris)
+    idx = np.empty((n, 6), np.int64)
+    idx[:, 0:3] = tris
+    idx[:, 3] = tris[:, 2]; idx[:, 4] = tris[:, 2]
+    idx[:-1, 5] = tris[1:, 0]; idx[-1, 5] = tris[-1, 2]
+    ib = idx.astype("<u2").tobytes()
+    return buf.tobytes(), ib, vc, n * 6, P.min(0), P.max(0)
+
+
+def bc5_const(blob_size, r, g):
+    blk = bytes([r, r, 0, 0, 0, 0, 0, 0, g, g, 0, 0, 0, 0, 0, 0])
+    return blk * (blob_size // 16)
+
+
+def pick_slots(M):
+    kept = [m for m in M["mats"] if m["mesh"] and any(k in m["mesh"]["name"].lower() for k in KEEP) and "ad_turf" not in m["mesh"]["name"].lower()]
+    kept_tex = {t for m in kept for s in m["subs"] for t in s}
+    def ok(m):
+        me = m["mesh"]
+        return me and m["nsub"] == 1 and me["stride"] == 60 and len(me["vtx_counts"]) == 1 and len(m["subs"][0]) >= 3
+    opaque = [m for m in M["mats"] if ok(m) and m["flags"] == 32
+              and not any(k in m["mesh"]["name"].lower() for k in KEEP + ("bench", "shadow"))]
+    pri = {"p02": 0, "p03": 1, "p06": 2, "p07": 3, "p00": 4}
+    opaque.sort(key=lambda m: (pri.get(m["mesh"]["name"].split("_")[1], 9), m["k"]))
+    alpha = [m for m in M["mats"] if ok(m) and m["flags"] in (176, 177, 128)]
+    alpha.sort(key=lambda m: (0 if m["flags"] in (176, 177) else 1, m["k"]))
+    return kept, kept_tex, opaque, alpha
+
+
+REGION_PARTS = {"out": ("p03", "p07", "p00"), "in": ("p02", "p06"), "sky": ("p00",)}
+# p00（場外背景）不寫深度、最先畫：只放天空盒；看板放進 p00 會被天空蓋掉（v10/v11 字牌消失的原因）
+# 打者視角實測（探針）：只畫 p00/p01/p03/p07；p02/p06 只在面向本壘的鏡頭畫。所以槽位要依「原本所在區」分配。
+
+
+# SINF 材質記錄 (0x2d8 bytes) 末端欄位是字串表偏移：
+#   +0x2c8 光照模式（outside / lightmap / led）  +0x2cc 材質類型  +0x2d0 著色器（lmap_basic_nrmuv / constant / ...）
+# p00_soto 全部是 "outside"（場外遠景光照，近景會整片泛白），其餘部件是 "lightmap"。
+LIGHT_OFF, SHADER_OFF = 0x2c8, 0x2d0
+
+
+def mat_field(raw, m, off):
+    return struct.unpack_from("<I", raw, m["off"] + off)[0]
+
+
+def std_light_values(raw, M):
+    """回傳 (lightmap 模式的值, lmap_basic_nrmuv 著色器的值)：取 p03 不透明材質的多數值。"""
+    import collections
+    ref = [m for m in M["mats"] if m["mesh"] and m["mesh"]["name"].split("_")[1] == "p03" and m["flags"] == 32]
+    lv = collections.Counter(mat_field(raw, m, LIGHT_OFF) for m in ref).most_common(1)[0][0]
+    sv = collections.Counter(mat_field(raw, m, SHADER_OFF) for m in ref).most_common(1)[0][0]
+    return lv, sv
+
+
+def pick_region_slots(M, raw=None):
+    kept = [m for m in M["mats"] if m["mesh"] and any(k in m["mesh"]["name"].lower() for k in KEEP) and "ad_turf" not in m["mesh"]["name"].lower()]
+    kept_tex = {t for m in kept for s in m["subs"] for t in s}
+    STD_LIGHT, STD_SHADER = std_light_values(raw, M) if raw is not None else (None, None)
+    def ok(m):
+        me = m["mesh"]
+        return (me and m["nsub"] == 1 and me["stride"] == 60 and len(me["vtx_counts"]) == 1 and len(m["subs"][0]) >= 3
+                and not any(k in me["name"].lower() for k in KEEP + ("bench", "shadow"))
+                and (raw is None or mat_field(raw, m, SHADER_OFF) == STD_SHADER))   # 排除 led / constant 著色器
+    R = {}
+    for reg, parts in REGION_PARTS.items():
+        L = [m for m in M["mats"] if ok(m) and m["mesh"]["name"].split("_")[1] in parts and m["flags"] in (32, 160, 128, 176, 177)]
+        R[reg] = dict(opaque=[m for m in L if m["flags"] == 32], alpha=[m for m in L if m["flags"] & 128])
+    return kept, kept_tex, R
+
+
+def split_regions(groups):
+    """每個三角形依重心相對本壘的角度分區：中外野方向 ±45° 內 = out，其餘 = in。"""
+    out = []
+    for g in groups:
+        if g["key"].startswith("sky_"):
+            out.append(dict(g, key=g["key"] + "@sky", region="sky"))
+            continue
+        c = g["pos"].mean(1)
+        th = np.degrees(np.arctan2(c[:, 0], -c[:, 2]))
+        r = np.hypot(c[:, 0], c[:, 2])
+        is_out = (np.abs(th) <= 45.0) & (r > 25.0)
+        for reg, msk in (("out", is_out), ("in", ~is_out)):
+            if msk.sum() == 0:
+                continue
+            out.append(dict(g, key=g["key"] + "@" + reg, region=reg, pos=g["pos"][msk], norm=g["norm"][msk], uv=g["uv"][msk]))
+    return out
+
+
+def assign_regions(groups, R, label):
+    assign = []
+    for reg in ("sky", "out", "in"):
+        gs = [g for g in groups if g["region"] == reg]
+        ag = sorted([g for g in gs if g["alpha"]], key=lambda g: -len(g["pos"]))
+        og = sorted([g for g in gs if not g["alpha"]], key=lambda g: -len(g["pos"]))
+        used = {id(m) for _, m in assign} | {m["off"] for _, m in assign}
+        A = [m for m in R[reg]["alpha"] if m["off"] not in used]
+        O = [m for m in R[reg]["opaque"] if m["off"] not in used]
+        # p00 排最後（只在 p03/p07 用完才借）
+        O.sort(key=lambda m: m["mesh"]["name"].split("_")[1] == "p00")
+        A.sort(key=lambda m: m["mesh"]["name"].split("_")[1] == "p00")
+        # 透明槽不夠 → 從不透明槽借，並把該槽旗標改成透明（alpha test），不再把透明物件硬塞成不透明
+        while len(A) < len(ag) and O:
+            m = O.pop(0); A.append(dict(m, force_flags=160))
+        if len(ag) > len(A):
+            raise SystemExit(f"[{label}] {reg} 透明群組 {len(ag)} > 可用槽 {len(A)}")
+        for g in ag:
+            assign.append((g, A.pop(0)))
+        pool = O + A
+        if len(og) > len(pool):
+            raise SystemExit(f"[{label}] {reg} 不透明群組 {len(og)} > 可用槽 {len(pool)}")
+        for g in og:
+            assign.append((g, pool.pop(0)))
+        print(f"  [{label}] {reg}: 群組 {len(gs)}（透明 {len(ag)}），剩餘槽 {len(pool)}")
+    return assign
+
+
+def build_chk(raw, groups, label, slot_filter=None):
+    M = chkmodel.parse(raw)
+    STD_LIGHT_VAL, _ = std_light_values(raw, M)
+    kept, kept_tex, opaque, alpha = pick_slots(M)
+    if slot_filter: opaque = slot_filter(opaque)
+    T = M["tex"]
+    used_tex = set(kept_tex)
+    # 「dmy」是比分板等執行期才填入的動態貼圖，覆寫會讓遊戲讀到垃圾貼圖控制碼而閃退/破圖
+    pool75 = [t for t in T if t["fmt"] == 75 and t["idx"] not in used_tex and "dmy" not in t["name"].lower()]
+    pool71 = [t for t in T if t["fmt"] == 71 and t["idx"] not in used_tex]
+    # 不要搶到任何「沒被隱藏」的材質會用到的貼圖：所有非保留材質都會被隱藏，所以只排除 kept_tex
+    nrm_t, spe_t = pool71[0], pool71[1]
+    pool75 = pool75[:]
+
+    P = M["P"]
+    sizes = list(P["sizes"]); start = P["start_off"]
+    gpu = []; cur = start
+    for s in sizes:
+        gpu.append(bytearray(raw[cur:cur + s])); cur += s
+    tail = raw[cur:]
+    hdr = bytearray(raw[:start])
+
+    # 共用的平坦法線 / 常數高光 (BC5)
+    gpu[nrm_t["slot"]] = bytearray(bc5_const(sizes[nrm_t["slot"]], *NRM_FLAT))
+    gpu[spe_t["slot"]] = bytearray(bc5_const(sizes[spe_t["slot"]], *SPE_CONST))
+
+    assign = []  # (group, mat, tex)
+    og = [g for g in groups if not g["alpha"]]
+    ag = [g for g in groups if g["alpha"]]
+    if len(ag) > len(alpha):
+        print(f"  [{label}] 透明材質 {len(ag)} > 透明槽 {len(alpha)}；多出來的改放不透明槽: {[g['key'] for g in ag[len(alpha):]]}")
+        og += ag[len(alpha):]; ag = ag[:len(alpha)]
+    if not (groups and "region" in groups[0]):
+        assert len(og) <= len(opaque), (len(og), len(opaque))
+    if groups and "region" in groups[0]:
+        _, _, R = pick_region_slots(M, raw)
+        pairs = assign_regions(groups, R, label)
+        ag = [g for g, m in pairs if m["flags"] & 128 and g["alpha"]]
+    else:
+        pairs = list(zip(ag, alpha)) + list(zip(og, opaque))
+    for g, m in pairs:
+        t = pool75.pop(0)
+        assign.append((g, m, t))
+
+    geo_new = {}
+    for g, m, t in assign:
+        me = m["mesh"]
+        # 光照貼圖 UV：取原網格的中位數，讓光照維持該區原本的亮度
+        v = np.frombuffer(raw, np.uint8, count=me["v_cnt"] * 60, offset=me["v_off"]).reshape(-1, 60)
+        lmuv = np.frombuffer(v[:, 28:32].tobytes(), "<f2").reshape(-1, 2).astype(np.float32)
+        g2 = dict(g, lm_uv=np.median(lmuv, 0))
+        vb, ib, vc, ic, mn, mx = tri_mesh(g2)
+        geo_new[me["slot_idx"]] = (me, vb, ib, vc, ic, mn, mx)
+        # 貼圖：改尺寸＋重新編碼 BC7
+        img = g["img"]; s = img.shape[0]
+        mips, blob, bh, offs = TEX_TPL[s]
+        c = t["chunk"]
+        struct.pack_into("<III", hdr, c + 0x40, s, s, mips)
+        struct.pack_into("<I", hdr, c + 0x70, blob)
+        struct.pack_into("<II", hdr, c + 0x7C, s, s)
+        struct.pack_into("<II", hdr, c + 0x90, mips, blob)
+        struct.pack_into(f"<{mips}I", hdr, c + 0x98, *offs)
+        for z in range(mips, 16):
+            if c + 0x98 + z * 4 < c + 0xDC:
+                struct.pack_into("<I", hdr, c + 0x98 + z * 4, 0)
+        struct.pack_into("<I", hdr, c + 0xDC, bh)
+        tn = dict(t, w=s, h=s, blob=blob, bh=bh)
+        enc = cpbl_assets.encode_bc7_swizzle(img, tn, orig_body=hdr)
+        assert len(enc) == blob
+        gpu[t["slot"]] = bytearray(enc); sizes[t["slot"]] = blob
+        # SINF：改綁貼圖 [bsm, nrm, spe]，lm/ls 保留
+        o = m["off"] + 12
+        struct.pack_into("<HHH", hdr, o, t["idx"], nrm_t["idx"], spe_t["idx"])
+        # 光照模式統一改成 lightmap（p00_soto 原本是 outside → 近景會泛白）
+        struct.pack_into("<I", hdr, m["off"] + LIGHT_OFF, STD_LIGHT_VAL)
+        if m.get("force_flags"):
+            struct.pack_into("<I", hdr, m["off"] + 4, m["force_flags"])
+
+    # 陰影投射：把芬威不透明幾何寫進神戶原本的 shadow_obj（位置-only, stride 12）網格，讓看台/綠色怪物真的投影
+    shadow_slots = sorted([me for me in M["meshes"] if "shadow_obj" in me["name"] and me["stride"] == 12
+                           and len(me["vtx_counts"]) == 1 and me["slot_idx"] not in geo_new], key=lambda me: -me["v_cnt"])
+    cast = [g["pos"] for g in groups if not g["alpha"] and g.get("region") != "sky" and g["pos"][:, :, 1].max() > 0.6]
+    cast = np.concatenate(cast).astype(np.float32) if cast else np.zeros((0, 3, 3), np.float32)
+    if os.environ.get("SHADOW_TEST"):
+        a, b, c, d = [-15, 25, 0], [15, 25, 0], [15, 25, -30], [-15, 25, -30]
+        slab = np.array([[a, b, c], [a, c, d]], np.float32)
+        cast = np.concatenate([slab, cast])
+    per = 20000
+    for k in range(0, len(cast), per):
+        if not shadow_slots:
+            print(f"  [{label}] 陰影槽不夠，剩 {len(cast) - k} 三角形未投影"); break
+        me = shadow_slots.pop(0)
+        P = cast[k:k + per].reshape(-1, 3)
+        T = len(P) // 3
+        base = np.arange(T, dtype=np.int64) * 3
+        tris = np.concatenate([np.stack([base, base + 1, base + 2], 1), np.stack([base, base + 2, base + 1], 1)])
+        n = len(tris); idx = np.empty((n, 6), np.int64)
+        idx[:, 0:3] = tris; idx[:, 3] = tris[:, 2]; idx[:, 4] = tris[:, 2]
+        idx[:-1, 5] = tris[1:, 0]; idx[-1, 5] = tris[-1, 2]
+        geo_new[me["slot_idx"]] = (me, P.astype("<f4").tobytes(), idx.astype("<u2").tobytes(), len(P), n * 6, P.min(0), P.max(0))
+        print(f"  [{label}] 陰影 → {me['name'][6:40]} {T} tris")
+
+    hidden = 0
+    for me in M["meshes"]:
+        si = me["slot_idx"]
+        if si in geo_new:
+            me, vb, ib, vc, ic, mn, mx = geo_new[si]
+            blob = vb + ib
+            blob += b"\0" * ((16 - len(blob) % 16) % 16)
+            gpu[si] = bytearray(blob); sizes[si] = len(blob)
+            cp = me["chunk_pos"]; ch = hdr[cp:cp + me["chunk_sz"]]
+            struct.pack_into("<6f", hdr, cp + 0x24, *map(float, mn), *map(float, mx))
+            ga = ch.find(b"GADR")
+            struct.pack_into("<I", hdr, cp + ga + 8, 0)
+            struct.pack_into("<I", hdr, cp + ga + 28, len(vb))
+            vo = ch.find(b"VTX0", ga); so = ch.find(b"STRP", vo)
+            struct.pack_into("<I", hdr, cp + vo + 8, vc)
+            struct.pack_into("<I", hdr, cp + so + 8, ic)
+            continue
+        nl = me["name"].lower()
+        # infield_dugout_*：神戶外野邊的設施（15m×11m 白色地面），位置剛好落在芬威界外區 → 不保留
+        if any(k in nl for k in KEEP) and "ad_turf" not in nl and "infield_dugout_" not in nl and "__04_border" not in nl:
+            continue
+        st, vc = me["stride"], me["v_cnt"]
+        if st >= 12 and vc > 0:
+            rel = me["v_off"] - me["gpu_off"]
+            a = np.frombuffer(gpu[si], np.uint8, count=vc * st, offset=rel).reshape(vc, st).copy()
+            z = np.zeros((vc, 3), "<f4"); z[:, 1] = -500.0
+            a[:, :12] = z.view(np.uint8).reshape(vc, 12)
+            gpu[si][rel:rel + vc * st] = a.tobytes()
+            # 包圍盒也一起沉到地底（觀眾可能依舊座椅網格的包圍盒生成）
+            struct.pack_into("<6f", hdr, me["chunk_pos"] + 0x24, -0.5, -500.5, -0.5, 0.5, -499.5, 0.5)
+            hidden += 1
+
+    for i, s in enumerate(sizes):
+        struct.pack_into("<I", hdr, 28 + i * 4, s)
+    out = bytearray(hdr)
+    for b in gpu:
+        out += b
+    out += tail
+    struct.pack_into("<I", out, 0x0C, len(out))
+    print(f"  [{label}] 槽位 {len(assign)}（透明 {len(ag)}）、隱藏舊網格 {hidden}、大小 {len(out)/1e6:.1f} MB")
+    report = [dict(group=g["key"] + ":" + "+".join(g["names"]), names=g["names"], tris=len(g["pos"]), alpha=bool(g["alpha"]), tex=int(g["img"].shape[0]),
+                   slot_mesh=m["mesh"]["name"], flags=m.get("force_flags", m["flags"]), tex_slot=t["name"]) for g, m, t in assign]
+    return bytes(out), report
+
+
+
+def gds_restore_fog(orig, patched):
+    """patch_gds_no_fog 會一併關霧；這裡把所有 F_FOG_* 行還原成神戶原值（等長替換）。"""
+    import re
+    a = bytes(x ^ 0x5F for x in orig[0x20:]); b = bytearray(x ^ 0x5F for x in patched[0x20:])
+    assert len(a) == len(b)
+    for m in re.finditer(rb"F_FOG_[A-Z_]+ [0-9.]+", a):
+        b[m.start():m.end()] = m.group(0)
+    return patched[:0x20] + bytes(x ^ 0x5F for x in b)
+
+
+def sink_crowd(raw):
+    """D/NKOBET 的 "000" 觀眾區塊：每筆記錄 = 4 個角點 (x, y, z, 0) + 8 個 UV float + id（0x64 bytes）。
+    只把 count 歸零沒用（實測觀眾還在），改成把區塊內所有角點 y 設 -500，讓觀眾生在地底。"""
+    b = bytearray(raw)
+    pos = b.find(b"000\x00\x00\x00\x00\x00\x20\xe5")
+    if pos < 0:
+        return bytes(b), 0
+    size = struct.unpack_from("<I", b, pos + 8)[0]
+    end = min(len(b), pos + size)
+    n = 0
+    for o in range(pos + 0x1c, end - 16, 4):
+        x, y, z, w = struct.unpack_from("<ffff", b, o)
+        if w == 0.0 and struct.unpack_from("<I", b, o + 12)[0] == 0 and -400 < x < 400 and -400 < z < 400 \
+                and -20 < y < 150 and (abs(x) > 1.5 or abs(z) > 1.5):
+            struct.pack_into("<f", b, o + 4, -500.0)
+            n += 1
+    return bytes(b), n
+
+
+
+KEEP_FOG = True   # 其他球場都有輕微大氣霧，關掉反而像假的
+AUDIENCESTAND = os.environ.get("AUD", "0").encode()   # 0 = 一般球場看台觀眾；2 = 河川敷；3 = 牛棚練習場（無觀眾）
+
+
+def gds_set_int(g, key, val):
+    """GDS 0x20 起為 XOR 0x5F 明文；等長替換 key 後面的數字（val 必須與原值同長度）。"""
+    b = bytearray(g)
+    k = bytes(c ^ 0x5F for c in (key + " ").encode())
+    i = b.find(k, 0x20)
+    assert i > 0, key
+    j = i + len(k)
+    old = bytes(c ^ 0x5F for c in b[j:j + len(val)])
+    assert old.isdigit(), (key, old)
+    b[j:j + len(val)] = bytes(c ^ 0x5F for c in val)
+    return bytes(b)
+
+
+def gds_set_float(g, key, val):
+    """等長替換浮點數值（例：'0.600000' → '0.450000'）。key 後必須緊接空白，避免 DIFFUSERATE 撞到 DIFFUSERATE_GROUND。"""
+    b = bytearray(g)
+    k = bytes(c ^ 0x5F for c in (key + " ").encode())
+    i = b.find(k, 0x20)
+    assert i > 0, key
+    j = i + len(k)
+    v = val.encode()
+    old = bytes(c ^ 0x5F for c in b[j:j + len(v)]).decode("latin1")
+    float(old)
+    assert len(old.split(".")[0]) == len(val.split(".")[0]), (key, old, val)
+    b[j:j + len(v)] = bytes(c ^ 0x5F for c in v)
+    return bytes(b)
+
+
+def build():
+    os.makedirs(OUT, exist_ok=True)
+    groups = split_regions(load_groups())
+    # 和神戶原版地面同高（y≈0）的平面會互相搶著畫（z-fighting 閃爍破圖，本壘後方最明顯）→ 芬威貼地平面壓低 8cm，神戶地面優先
+    nsunk = 0
+    for g in groups:
+        p = g["pos"]
+        if g["key"].startswith("sky_") or len(p) == 0: continue
+        n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]); a = np.linalg.norm(n, axis=1)
+        flat = (np.abs(n[:, 1]) > 0.9 * np.maximum(a, 1e-9)) & (p[..., 1].max(1) < 0.3)
+        if flat.any():
+            p = p.copy(); p[flat, :, 1] -= 0.08; g["pos"] = p; nsunk += int(flat.sum())
+    print(f"  貼地平面壓低 8cm：{nsunk} 個三角形")
+    if os.environ.get("LIFT_TEST"):
+        for g in groups:
+            g["pos"] = g["pos"] + np.array([0, float(os.environ["LIFT_TEST"]), 0], np.float32)
+    print(f"材質群組 {len(groups)}，三角形 {sum(len(g['pos']) for g in groups)}")
+    rdi = build_cpbl_mod.RepackRdiIndex()
+    reports = {}
+    import skybox
+    night_sky = {g["key"]: g["img"] for g in skybox.groups(night=True)}
+    for n in ("DKOBE.CHK", "NKOBE.CHK"):
+        _, raw = rdi.read_chk(n)
+        gs = groups
+        if n.startswith("N"):   # 夜間：天際線換成 OOTP 夜景版（亮燈的窗戶）
+            gs = [dict(g, img=night_sky[g["key"].split("@")[0]]) if g["key"].split("@")[0] in night_sky else g for g in groups]
+        body, rep = build_chk(raw, gs, n)
+        open(os.path.join(OUT, n), "wb").write(body)
+        reports[n] = rep
+    import inject_ultra_stadium, inject_fenway_perfect
+    _, g = rdi.read_chk("GDSKOBE.CHK")
+    g1 = inject_ultra_stadium.patch_gds_no_fog(g)
+    if KEEP_FOG:
+        g1 = gds_restore_fog(g, g1)
+    g1 = gds_set_int(g1, "I_STADIUMKIND_MAJOR", b"0")   # 全部 42 座原版球場都是 0；舊工具改成 1 是猜的
+    # 草皮／角色偏白：用遊戲本身的漫射係數調暗（原版球場地面 0.3~1.4 都有；神戶原值 地面0.6、角色1.0）
+    g1 = gds_set_float(g1, "F_SMDV_DIFFUSERATE_GROUND", os.environ.get("GROUND_DIFF", "0.450000"))
+    g1 = gds_set_float(g1, "F_SMDV_DIFFUSERATE", os.environ.get("CHAR_DIFF", "0.900000"))
+    g2 = gds_set_int(g1, "I_STADIUMKIND_AUDIENCESTAND", AUDIENCESTAND)
+    open(os.path.join(OUT, "GDSKOBE.CHK"), "wb").write(g2)
+    for n in ("DKOBET.CHK", "NKOBET.CHK"):
+        _, r = rdi.read_chk(n)
+        body, nc = sink_crowd(inject_fenway_perfect.hide_crowd_and_chairs_t_chk(r))
+        print(f"  [{n}] 觀眾角點沉到地底: {nc}")
+        open(os.path.join(OUT, n), "wb").write(body)
+    for n in ("DKOBEM.CHK", "NKOBEM.CHK"):
+        _, r = rdi.read_chk(n)
+        open(os.path.join(OUT, n), "wb").write(inject_fenway_perfect.hide_colortape_m_chk(r))
+    # 3D 觀眾：把神戶座位資料 SPECTKB 改成芬威看台座位（spect_seats.py）
+    import spect_seats
+    _, sp = rdi.read_chk("SPECTKB.CHK")
+    sp2, nseat = spect_seats.build(sp, load_groups())
+    assert len(sp2) == len(sp)
+    open(os.path.join(OUT, "SPECTKB.CHK"), "wb").write(sp2)
+    print(f"  [SPECTKB] 芬威看台座位 {nseat}")
+    json.dump(reports, open(os.path.join(OUT, "slots.json"), "w"), ensure_ascii=False, indent=1)
+    print("build OK →", OUT)
+
+
+def install():
+    rdi_p = os.path.join(MOD_CDVD, "RES00.RDI"); rdb_p = os.path.join(MOD_CDVD, "RES10.RDB")
+    bk = os.path.join(HERE, "backup_mod_" + time.strftime("%Y%m%d_%H%M%S"))
+    os.makedirs(bk)
+    shutil.copy2(rdi_p, bk)
+    print("RDI 備份 →", bk, "（RDB 只在尾端附加，舊內容不變；還原只要放回 RDI）")
+    dec = bytearray(rdblib.crypt_bytes(open(rdi_p, "rb").read(), rdblib.RDI_KEY))
+    flag3, fcnt = struct.unpack_from("<II", dec, 12)
+    t2 = struct.unpack_from("<I", dec, 36)[0]
+    noo = 48 + (16 if flag3 == 2 else 8)
+    no = struct.unpack_from(f"<{fcnt}I", dec, noo)
+    eo = noo + fcnt * 4
+    nb = eo + fcnt * 9 + t2 * 8
+    idx = {dec[nb + o:dec.index(b"\0", nb + o)].decode(): i for i, o in enumerate(no)}
+    names = ["DKOBE.CHK", "NKOBE.CHK", "GDSKOBE.CHK", "DKOBET.CHK", "NKOBET.CHK", "DKOBEM.CHK", "NKOBEM.CHK"] + [x for x in ("CKOBE.CHK", "SPECTKB.CHK") if os.path.exists(os.path.join(OUT, x))]
+    with open(rdb_p, "r+b") as f:
+        f.seek(0, os.SEEK_END)
+        for n in names:
+            body = open(os.path.join(OUT, n), "rb").read()
+            i = idx[n]; e = eo + i * 9
+            _, _, flg = struct.unpack_from("<IIB", dec, e)
+            cur = f.tell(); pad = (-cur) % 0x200
+            f.write(b"\0" * pad); cur += pad
+            ls = cur // 0x200
+            h = bytearray(32); nm = n.encode()[:23]; h[:len(nm)] = nm
+            comp = zlib.compress(body, 6) if flg == 0x20 else body
+            struct.pack_into("<II", h, 0x18, len(comp), ls)
+            slot = bytes(h) + comp
+            slot += b"\0" * ((-len(slot)) % 4)
+            enc = rdblib.crypt_bytes(slot, rdblib.RDI_KEY ^ rdblib.generate_key(n))
+            f.write(enc); f.write(b"\0" * ((-len(enc)) % 0x200))
+            struct.pack_into("<IIB", dec, e, rdblib.RES10_SECTOR_BASE + ls, (len(body) + 3) & ~3, flg)
+    open(rdi_p + ".tmp", "wb").write(rdblib.crypt_bytes(bytes(dec), rdblib.RDI_KEY))
+    os.replace(rdi_p + ".tmp", rdi_p)
+    # 回讀驗證
+    dec2 = rdblib.crypt_bytes(open(rdi_p, "rb").read(), rdblib.RDI_KEY)
+    with open(rdb_p, "rb") as f:
+        for n in names:
+            g, dsz, flg = struct.unpack_from("<IIB", dec2, eo + idx[n] * 9)
+            f.seek((g - rdblib.RES10_SECTOR_BASE) * 0x200)
+            k = rdblib.RDI_KEY ^ rdblib.generate_key(n)
+            csz = struct.unpack_from("<I", rdblib.crypt_bytes(f.read(32), k), 0x18)[0]
+            f.seek((g - rdblib.RES10_SECTOR_BASE) * 0x200)
+            tot = 32 + csz; tot += (-tot) % 4
+            s = rdblib.crypt_bytes(f.read(tot), k)[32:32 + csz]
+            body = zlib.decompress(s) if flg == 0x20 else s
+            assert body == open(os.path.join(OUT, n), "rb").read(), n
+            print("  回讀 OK", n, len(body))
+    print("install OK")
+
+
+if __name__ == "__main__":
+    {"build": build, "install": install}[sys.argv[1]]()

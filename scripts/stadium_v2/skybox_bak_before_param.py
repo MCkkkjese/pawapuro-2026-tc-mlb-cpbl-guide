@@ -1,0 +1,120 @@
+# -*- coding: utf-8 -*-
+"""芬威專用天空盒：遊戲的天空是全球場共用、偏白；改在球場模型裡放一個大盒子（四面＋頂），
+貼 OOTP 附的 sky_box_day（藍天＋波士頓天際線，只取地平線以上那半）。"""
+import os
+import numpy as np
+from PIL import Image
+
+SKY = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/sky_box_day"
+R = 330.0          # 盒子半徑（公尺）；球場最遠 178m
+HORIZON_V = 0.53   # 側面圖取到這個高度（0=頂, 0.5=地平線）
+Y_BOTTOM = -0.06 * R
+SKY_GAIN = 0.60
+CX, CZ = 0.0, -40.0   # 盒子中心放在內野中央附近，減少視差
+
+# OpenGL cubemap 慣例：(檔名, 朝外方向, 圖片 u 方向)
+SIDES = [("xp", (1, 0, 0), (0, 0, -1)), ("xn", (-1, 0, 0), (0, 0, 1)),
+         ("zp", (0, 0, 1), (1, 0, 0)), ("zn", (0, 0, -1), (-1, 0, 0))]
+
+
+def _quad(corners, uvs, n):
+    tris, tuv = [], []
+    for tri in ((0, 1, 2), (0, 2, 3)):
+        p = np.array([corners[i] for i in tri], np.float32)
+        if np.cross(p[1] - p[0], p[2] - p[0]) @ n < 0:
+            tri = (tri[0], tri[2], tri[1]); p = np.array([corners[i] for i in tri], np.float32)
+        tris.append(p); tuv.append([uvs[i] for i in tri])
+    return tris, tuv
+
+
+# 參考甲子園實機：天空渲染值約 (195,217,230)，遊戲大約把貼圖亮度 ×2.1 → 貼圖目標約 (93,103,110)
+HAZE_TOP = np.array([84, 100, 116], np.float32)     # 天頂稍藍
+HAZE_HOR = np.array([100, 107, 111], np.float32)    # 地平線偏白霧
+
+
+def hazy(a, name):
+    """把 OOTP 飽和的深藍天改成實況原版那種淡藍帶霧的天空；建築物只加一點大氣霧。"""
+    h = a.shape[0]
+    v = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+    if name == "yp":
+        v = np.full_like(v, 0.0)
+    haze = HAZE_TOP * (1 - v) + HAZE_HOR * v
+    sky = (a[..., 2] > a[..., 0] + 20)[..., None]          # 藍色為主 → 天空
+    src = a * SKY_GAIN
+    t_sky = 0.70 + 0.20 * v                                # 越靠近地平線越白
+    t_bld = 0.15 + 0.20 * v
+    t = np.where(sky, t_sky, t_bld)
+    return src * (1 - t) + haze * t
+
+
+SKY_N = SKY.replace("sky_box_day", "sky_box_night")
+
+
+def skyline_mask(a):
+    """每一欄從上往下掃，顏色突然跳動的地方就是建築物頂端；以下為不透明。回傳 0~1 遮罩。"""
+    h, w, _ = a.shape
+    m = np.zeros((h, w), np.float32)
+    sm = a.astype(np.float32)
+    for x in range(w):
+        col = sm[:, x]
+        ref = col[0].copy(); stop = h
+        for y in range(1, h):
+            if np.abs(col[y] - ref).max() > 16 and y > h * 0.5:
+                stop = y; break
+            ref = ref * 0.7 + col[y] * 0.3
+        m[stop:, x] = 1.0
+    # 去掉單欄雜訊：水平方向取 3 欄中位數，再往下縮 1 像素（避免天空色鑲邊）
+    m = np.median(np.stack([np.roll(m, -1, 1), m, np.roll(m, 1, 1)]), 0)
+    m = np.minimum(m, np.roll(m, 1, 0))
+    return m
+
+
+def groups(night=False):
+    """只保留四面的波士頓天際線（天空部分透明），天空本身交給遊戲共用的天空（和其他球場一樣，會跟著白天/夜晚變）。"""
+    res = []
+    c = np.array([CX, 0, CZ], np.float32)
+    up = np.array([0, 1, 0], np.float32)
+    for name, d, u in SIDES:
+        d = np.array(d, np.float32); u = np.array(u, np.float32)
+        day = Image.open(os.path.join(SKY, name + ".webp")).convert("RGB")
+        crop = lambda im: im.crop((0, int(im.height * 0.35), im.width, int(im.height * HORIZON_V))).resize((1024, 512), Image.LANCZOS)
+        dimg = np.array(crop(day)).astype(np.float32)
+        mask = skyline_mask(dimg)
+        if night:
+            src = np.array(crop(Image.open(os.path.join(SKY_N, name + ".webp")).convert("RGB"))).astype(np.float32) * SKY_GAIN
+        else:
+            src = hazy(dimg, name)
+        img = np.zeros((1024, 1024, 4), np.uint8)
+        img[256:768, :, :3] = np.clip(src, 0, 255).astype(np.uint8)
+        img[256:768, :, 3] = (mask * 255).astype(np.uint8)
+        # 天際線那一條放在盒子側面中間高度：圖 0.35~0.53 → 實際高度
+        ctr = c + d * R
+        top = R - (0.35 / HORIZON_V) * (R - Y_BOTTOM)    # 原本盒子：圖 0→y=R、圖 HORIZON_V→y=Y_BOTTOM
+        bot = Y_BOTTOM
+        # 透明槽不夠（被放進不透明槽時 alpha 無效、整片變成牆）→ 不靠透明：依建築輪廓切成細長條，幾何本身就是天際線形狀
+        H = mask.shape[0]; W = mask.shape[1]
+        first = np.where(mask.any(0), mask.argmax(0), H)        # 每欄建築頂端所在列
+        STRIP = 2
+        tops = [int(first[x:x + STRIP].max()) for x in range(0, W, STRIP)]   # 取較低的頂，條內不含天空像素
+        tris, tuv = [], []
+        x = 0; i = 0
+        while i < len(tops):
+            j = i
+            while j + 1 < len(tops) and tops[j + 1] == tops[i]: j += 1
+            r = tops[i]
+            if r < H - 2:
+                u0 = (i * STRIP) / W; u1 = min(((j + 1) * STRIP) / W, 1.0)
+                yt = top - (r / H) * (top - bot)
+                vt = (256 + r) / 1024.0; vb = (256 + H - 1) / 1024.0
+                p0 = ctr - u * R + u * (2 * R * u0); p1 = ctr - u * R + u * (2 * R * u1)
+                corners = [p0 + up * yt, p0 + up * bot, p1 + up * bot, p1 + up * yt]
+                uvs = [(u0, vt), (u0, vb), (u1, vb), (u1, vt)]
+                t2, uv2 = _quad(corners, uvs, -d)
+                tris += t2; tuv += uv2
+            i = j + 1
+        img[..., 3] = 255
+        pos = np.array(tris, np.float32)
+        res.append(dict(key="sky_" + name, names=["skybox_" + name], pos=pos,
+                        norm=np.repeat((-d)[None, None, :], len(pos) * 3, 0).reshape(len(pos), 3, 3),
+                        uv=np.array(tuv, np.float64), img=img, alpha=False))
+    return res
