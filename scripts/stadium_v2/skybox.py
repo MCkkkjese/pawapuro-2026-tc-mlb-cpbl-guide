@@ -71,20 +71,34 @@ def skyline_mask(a):
 
 
 def groups(night=False):
-    """只保留四面的波士頓天際線（天空部分透明），天空本身交給遊戲共用的天空（和其他球場一樣，會跟著白天/夜晚變）。"""
+    """每座球場都保留四面的藍天＋城市天際線；若該球場模型沒有 city view（no_skyline / sky_src / 缺圖），
+    直接自動改用芬威球場（Boston）的 sky_box_day / sky_box_night！"""
     res = []
-    if stadiums.S.get("sky_src") or stadiums.S.get("no_skyline"):   # 借別座球場的天空盒 → 天際線是別的城市（還有別座球場），不放
-        return res
+    use_sky = SKY
+    use_sky_n = SKY_N
+    fenway_day = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/sky_box_day"
+    if not os.path.isdir(fenway_day):
+        fenway_day = os.path.join(stadiums.S["src"], "..", "..", "Fenway_Park", "Fenway_Park_2003", "sky_box_day")
+    if (stadiums.S.get("sky_src") or stadiums.S.get("no_skyline")
+            or not os.path.exists(os.path.join(use_sky, "xp.webp"))):
+        if os.path.exists(os.path.join(fenway_day, "xp.webp")):
+            use_sky = fenway_day
+            use_sky_n = fenway_day.replace("sky_box_day", "sky_box_night")
+        else:
+            return res
     c = np.array([CX, 0, CZ], np.float32)
     up = np.array([0, 1, 0], np.float32)
     for name, d, u in SIDES:
         d = np.array(d, np.float32); u = np.array(u, np.float32)
-        day = Image.open(os.path.join(SKY, name + ".webp")).convert("RGB")
+        day = Image.open(os.path.join(use_sky, name + ".webp")).convert("RGB")
         crop = lambda im: im.crop((0, int(im.height * 0.35), im.width, int(im.height * HORIZON_V))).resize((1024, 512), Image.LANCZOS)
         dimg = np.array(crop(day)).astype(np.float32)
         mask = skyline_mask(dimg)
         if night:
-            src = np.array(crop(Image.open(os.path.join(SKY_N, name + ".webp")).convert("RGB"))).astype(np.float32) * SKY_GAIN
+            npath = os.path.join(use_sky_n, name + ".webp")
+            if not os.path.exists(npath):
+                npath = os.path.join(use_sky, name + ".webp")
+            src = np.array(crop(Image.open(npath).convert("RGB"))).astype(np.float32) * SKY_GAIN
         else:
             src = hazy(dimg, name)
         if not night:
