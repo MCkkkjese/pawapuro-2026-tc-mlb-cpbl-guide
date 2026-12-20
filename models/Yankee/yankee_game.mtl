@@ -1,0 +1,1252 @@
+# Blender 5.2.3 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl 223
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/223.jpg
+
+newmtl Asphalt
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Asphalt.png
+
+newmtl Asphalt_New
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Asphalt_New.jpg
+
+newmtl Blacktop_Old_02
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Blacktop_Old_02.jpg
+
+newmtl Brick_Common_Bond1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Brick_Common_Bond1.png
+
+newmtl Bullpen
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Bullpen.jpg
+
+newmtl CFrestaurant
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/CFrestaurant.jpg
+
+newmtl Cinder_Block
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Cinder_Block.jpg
+
+newmtl Color_E01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 0.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Concrete_Aggregate_Smoke
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Concrete_Aggregate_Smoke.jpg
+
+newmtl Concrete_Form_4x8
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Concrete_Form_4x8.jpg
+
+newmtl Concrete_Scored_Jointless
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Concrete_Scored_Jointless.jpg
+
+newmtl Concrete_Scored_Jointless1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Concrete_Scored_Jointless1.jpg
+
+newmtl Default_Material
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Duraports__Silver_Fabric
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 0.700000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Duraports__Silver_Fabric.jpg
+
+newmtl Fencing_Chain_Link
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Fencing_Chain_Link.png
+
+newmtl Fencing_Railing_Metal
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Fencing_Railing_Metal.png
+
+newmtl Formica_Blue
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Formica_Blue.jpg
+
+newmtl Formica_Blue1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Formica_Blue1.jpg
+
+newmtl Formica_Graystone
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Formica_Graystone.jpg
+
+newmtl Formica_Laminate_Dark
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Formica_Laminate_Dark.jpg
+
+newmtl Formica_Speckled_Grey
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Formica_Speckled_Grey.jpg
+
+newmtl Granite_Dark_Gray
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Granite_Dark_Gray.jpg
+
+newmtl Granite_Light_Gray
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Granite_Light_Gray.jpg
+
+newmtl Groundcover_Brick_Crushed
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Groundcover_Brick_Crushed.jpg
+
+newmtl Groundcover_Sand_Smooth
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Groundcover_Sand_Smooth.jpg
+
+newmtl HF1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/HF1.jpg
+
+newmtl HF2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/HF2.jpg
+
+newmtl Image3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Image3.png
+
+newmtl Material12
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Material12.jpg
+
+newmtl Material4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Material4.png
+
+newmtl Material6
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Material6.jpg
+
+newmtl Material9
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Material9.jpg
+
+newmtl Metal_Aluminum_Anodized1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Metal_Aluminum_Anodized1.jpg
+
+newmtl Metal_Corrugated_Shiny
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Metal_Corrugated_Shiny.jpg
+
+newmtl Metal_Corrugated_Shiny1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Metal_Corrugated_Shiny1.jpg
+
+newmtl Metal_Seamed
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Metal_Seamed.jpg
+
+newmtl Metal_Seamed1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Metal_Seamed1.jpg
+
+newmtl Metal_Seamed2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Metal_Seamed2.jpg
+
+newmtl Metal_Silver
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Metal_Silver.jpg
+
+newmtl Metal_Steel_Textured2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Metal_Steel_Textured2.jpg
+
+newmtl Polished_Concrete_New
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Polished_Concrete_New.jpg
+
+newmtl Polished_Concrete_Old
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Polished_Concrete_Old.jpg
+
+newmtl Quartz_Light_Grey
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Quartz_Light_Grey.jpg
+
+newmtl Roofing_Slate_Dark
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Roofing_Slate_Dark.jpg
+
+newmtl Roofing_Slate_Dark1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Roofing_Slate_Dark1.jpg
+
+newmtl SonyLogo22
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/SonyLogo22.png
+
+newmtl Steel_Brushed_Stainless
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/Steel_Brushed_Stainless.jpg
+
+newmtl ad
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/ad.jpg
+
+newmtl ad10
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/ad10.png
+
+newmtl ad11
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/ad11.png
+
+newmtl addidas
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/addidas.jpg
+
+newmtl als1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/als1.jpg
+
+newmtl auto14
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto14.jpg
+
+newmtl auto15
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto15.jpg
+
+newmtl auto199
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto199.png
+
+newmtl auto200
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto200.jpg
+
+newmtl auto202
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto202.jpg
+
+newmtl auto204
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto204.jpg
+
+newmtl auto28
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto28.jpg
+
+newmtl auto59
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto59.jpg
+
+newmtl auto7
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto7.png
+
+newmtl auto70
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.890196 0.882353 0.870588
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl auto82
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/auto82.jpg
+
+newmtl bankifamerica
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/bankifamerica.png
+
+newmtl billboard_strip3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/billboard_strip3.jpg
+
+newmtl billboard_strip4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/billboard_strip4.jpg
+
+newmtl boysandgirlsclub
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/boysandgirlsclub.jpg
+
+newmtl brick
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/brick.jpg
+
+newmtl bud2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/bud2.png
+
+newmtl budweiser_sign
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/budweiser_sign.jpg
+
+newmtl bullpenback
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/bullpenback.jpg
+
+newmtl casio
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/casio.jpg
+
+newmtl cf2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/cf2.jpg
+
+newmtl cocacola1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/cocacola1.png
+
+newmtl concourse1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/concourse1.jpg
+
+newmtl concourse2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/concourse2.jpg
+
+newmtl contex
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/contex.jpg
+
+newmtl drpepper_score
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/drpepper_score.png
+
+newmtl dugout_away
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/dugout_away.jpg
+
+newmtl dugout_away2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/dugout_away2.jpg
+
+newmtl dugout_home
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/dugout_home.jpg
+
+newmtl dunkins
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/dunkins.jpg
+
+newmtl foul_pole_yellow
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/foul_pole_yellow.jpg
+
+newmtl gamestop
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/gamestop.jpg
+
+newmtl garage_door
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/garage_door.jpg
+
+newmtl hess
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/hess.png
+
+newmtl igl_det_tex_fenc_a_v01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/igl_det_tex_fenc_a_v01.png
+
+newmtl igl_det_tex_sea_path_v01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/igl_det_tex_sea_path_v01.jpg
+
+newmtl levis
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/levis.jpg
+
+newmtl lights1_day
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/lights1_day.png
+
+newmtl luxury1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/luxury1.jpg
+
+newmtl mainscore
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/mainscore.jpg
+
+newmtl mlb
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/mlb.jpg
+
+newmtl modells
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/modells.png
+
+newmtl monument
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/monument.jpg
+
+newmtl ootp21
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/ootp21.png
+
+newmtl outoftown
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/outoftown.jpg
+
+newmtl pressbox1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/pressbox1.jpg
+
+newmtl pressbox2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/pressbox2.jpg
+
+newmtl retired_numbers
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/retired_numbers.jpg
+
+newmtl rfk_ad
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/rfk_ad.png
+
+newmtl ribbon
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/ribbon.jpg
+
+newmtl sanihands
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/sanihands.png
+
+newmtl scoreleftend
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/scoreleftend.jpg
+
+newmtl scorerightend
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/scorerightend.jpg
+
+newmtl seating_attendance2_blue
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/attendance/seating_popularity2_blue.jpg
+
+newmtl seating_attendance3_blue
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/attendance/seating_popularity3.jpg
+
+newmtl seating_attendance4_blue
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/attendance/seating_popularity4.jpg
+
+newmtl sidescore
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/sidescore.jpg
+
+newmtl stairwayright
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/stairwayright.jpg
+
+newmtl state_farm
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/state_farm.jpg
+
+newmtl underscore
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/underscore.jpg
+
+newmtl verizon
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/verizon.png
+
+newmtl wallscore
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/wallscore.jpg
+
+newmtl wbmason
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/wbmason.png
+
+newmtl windows
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/windows.jpg
+
+newmtl windows2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/windows2.jpg
+
+newmtl windows3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/windows3.jpg
+
+newmtl wrigleyChainLinkFence
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/wrigleyChainLinkFence.png
+
+newmtl yankee_arches
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/yankee_arches.png
+
+newmtl yankees063012
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/yankees063012.jpg
+
+newmtl yankees06307
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/yankees06307.jpg
+
+newmtl yankees06308
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/yankees06308.jpg
+
+newmtl yoko_ad2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Yankee_Stadium/Yankee_Stadium_II_2009/Yankee_Stadium_II_2009_Textures/yoko_ad2.png

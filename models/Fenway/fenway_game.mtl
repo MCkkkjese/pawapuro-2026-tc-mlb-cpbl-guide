@@ -1,0 +1,792 @@
+# Blender 5.2.3 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl AAA1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/AAA1.jpg
+
+newmtl Asphalt_New1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Asphalt_New1.jpg
+
+newmtl Basic_Tile
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Basic_Tile.jpg
+
+newmtl Blacktop_Old_02
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Blacktop_Old_02.jpg
+
+newmtl Brick_Antique_01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Brick_Antique_01.jpg
+
+newmtl Brick_Common_Bond1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Brick_Common_Bond1.png
+
+newmtl Color_E01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 0.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Concrete_Block_Retaining_Gray
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Concrete_Block_Retaining_Gray.jpg
+
+newmtl Concrete_Form_4x8
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Concrete_Form_4x8.jpg
+
+newmtl Concrete_Stamped_Ashlar
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Concrete_Stamped_Ashlar.jpg
+
+newmtl Default_Material
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Fencing_Chain_Link
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Fencing_Chain_Link.png
+
+newmtl Fencing_Chain_Link1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Fencing_Chain_Link1.png
+
+newmtl Fencing_Metal_Straight
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Fencing_Metal_Straight.png
+
+newmtl Fencing_Metal_Straight2_black
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Fencing_Metal_Straight2_black.png
+
+newmtl Fencing_Metal_Straight2_black2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Fencing_Metal_Straight2_black2.png
+
+newmtl Groundcover_Sand_Smooth
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Groundcover_Sand_Smooth.jpg
+
+newmtl Groundcover_Sand_Smooth1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Groundcover_Sand_Smooth1.jpg
+
+newmtl Image1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Image1.png
+
+newmtl Image3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Image3.png
+
+newmtl Image4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Image4.png
+
+newmtl Material1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Material1.jpg
+
+newmtl Material3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Material3.jpg
+
+newmtl Material4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Material4.png
+
+newmtl Material5
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Material5.png
+
+newmtl Material50
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Material50.jpg
+
+newmtl Material6
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Material6.jpg
+
+newmtl Material8
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Material9
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Material9.jpg
+
+newmtl Metal_Aluminum_Anodized1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Metal_Aluminum_Anodized1.jpg
+
+newmtl Metal_Silver
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Metal_Silver.jpg
+
+newmtl Metal_Silver1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Metal_Silver1.jpg
+
+newmtl Metal_Silver2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Metal_Silver2.jpg
+
+newmtl Metal_Steel_Textured
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Metal_Steel_Textured.jpg
+
+newmtl OriolePark_UpperBrace12
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/OriolePark_UpperBrace12.png
+
+newmtl Photo_Texture1491
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Photo_Texture1491.jpg
+
+newmtl Polished_Concrete_New
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Polished_Concrete_New.jpg
+
+newmtl Quartz_Light_Grey
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Quartz_Light_Grey.jpg
+
+newmtl Roofing_Slate_Dark
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Roofing_Slate_Dark.jpg
+
+newmtl Steel_Brushed_Stainless
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Steel_Brushed_Stainless.jpg
+
+newmtl Steel_Brushed_Stainless1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Steel_Brushed_Stainless1.jpg
+
+newmtl Steel_Brushed_Stainless2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Steel_Brushed_Stainless2.jpg
+
+newmtl Wood_Floor_Parquet
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/Wood_Floor_Parquet.jpg
+
+newmtl blackbackground
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/blackbackground.jpg
+
+newmtl brick
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/brick.jpg
+
+newmtl bullpen1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/bullpen1.jpg
+
+newmtl bullpen2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/bullpen2.jpg
+
+newmtl dented_wall
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/dented_wall.png
+
+newmtl dugout_away
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/dugout_away.jpg
+
+newmtl dugout_home
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/dugout_home.jpg
+
+newmtl fenway_sign
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/fenway_sign.jpg
+
+newmtl field_grass2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/field_grass2.png
+
+newmtl foul_pole_yellow
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/foul_pole_yellow.jpg
+
+newmtl garage_door
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/garage_door.png
+
+newmtl garage_door2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/garage_door2.png
+
+newmtl green_materia2l
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/green_materia2l.jpg
+
+newmtl green_material
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/green_material.jpg
+
+newmtl lights1_day
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/lights1_day.jpg
+
+newmtl luxury_box_4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/luxury_box_4.jpg
+
+newmtl luxury_box_5
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/luxury_box_5.jpg
+
+newmtl marlins_restaurant
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/marlins_restaurant.jpg
+
+newmtl padding2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/padding2.png
+
+newmtl retired
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/retired.png
+
+newmtl score1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/score1.jpg
+
+newmtl score2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/score2.jpg
+
+newmtl score3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/score3.jpg
+
+newmtl score4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/score4.jpg
+
+newmtl score_slim1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/score_slim1.jpg
+
+newmtl score_slim2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/score_slim2.jpg
+
+newmtl seating_attendance2_blue
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/attendance/seating_popularity2.jpg
+
+newmtl seating_attendance3_blue
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/attendance/seating_popularity3.jpg
+
+newmtl seating_attendance3_red
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/attendance/seating_popularity3.jpg
+
+newmtl seating_attendance4_blue
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/attendance/seating_popularity4_red.jpg
+
+newmtl sports_auth
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/sports_auth.jpg
+
+newmtl staging
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/staging.png
+
+newmtl vent1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/vent1.jpg
+
+newmtl verizon
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/verizon.jpg
+
+newmtl volvo
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/volvo.jpg
+
+newmtl zzz1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Users/wayne/Desktop/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/Fenway_Park_2003_Textures/zzz1.jpg

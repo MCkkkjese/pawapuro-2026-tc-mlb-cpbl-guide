@@ -1,0 +1,1302 @@
+# Blender 5.2.3 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Asphalt
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Asphalt.png
+
+newmtl Asphalt1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Asphalt1.png
+
+newmtl Asphalt_New
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Asphalt_New.jpg
+
+newmtl Asphalt_New1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Asphalt_New1.jpg
+
+newmtl Blacktop_New
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Blacktop_New.jpg
+
+newmtl Blacktop_Old_02
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Blacktop_Old_02.jpg
+
+newmtl Bullpen
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Bullpen.jpg
+
+newmtl CamdenYards_BP
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_BP.jpg
+
+newmtl CamdenYards_East1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_East1.jpg
+
+newmtl CamdenYards_East2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_East2.jpg
+
+newmtl CamdenYards_East3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_East3.jpg
+
+newmtl CamdenYards_East4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_East4.jpg
+
+newmtl CamdenYards_EastBrick
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_EastBrick.jpg
+
+newmtl CamdenYards_EastSign1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_EastSign1.jpg
+
+newmtl CamdenYards_North
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_North.jpg
+
+newmtl CamdenYards_South1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_South1.jpg
+
+newmtl CamdenYards_UnderN
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_UnderN.jpg
+
+newmtl CamdenYards_UnderS
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_UnderS.jpg
+
+newmtl CamdenYards_WH_A
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WH_A.jpg
+
+newmtl CamdenYards_WH_B
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WH_B.jpg
+
+newmtl CamdenYards_WH_C
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WH_C.jpg
+
+newmtl CamdenYards_WH_D
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WH_D.jpg
+
+newmtl CamdenYards_WH_E
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WH_E.jpg
+
+newmtl CamdenYards_WH_F
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WH_F.jpg
+
+newmtl CamdenYards_West1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_West1.jpg
+
+newmtl CamdenYards_West3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_West3.jpg
+
+newmtl CamdenYards_WestBrick
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WestBrick.jpg
+
+newmtl CamdenYards_WestDoors
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WestDoors.jpg
+
+newmtl CamdenYards_WestSign1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WestSign1.jpg
+
+newmtl CamdenYards_WestVent
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_WestVent.jpg
+
+newmtl CamdenYards_West_CC
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_West_CC.jpg
+
+newmtl CamdenYards_West_FAS
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_West_FAS.jpg
+
+newmtl CamdenYards_West_Gallery
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_West_Gallery.jpg
+
+newmtl CamdenYards_West_PT
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_West_PT.jpg
+
+newmtl CamdenYards_West_Window
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_West_Window.jpg
+
+newmtl CamdenYards_West_Window2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_West_Window2.jpg
+
+newmtl CamdenYards_aerial
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CamdenYards_aerial.jpg
+
+newmtl Carrera_Marble
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Carrera_Marble.jpg
+
+newmtl Color_E01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 0.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Color_G09
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.239216 0.274510 0.278431
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Color_G18
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.086275 0.149020 0.137255
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Color_H04
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.600000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Color_I06
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.188235 0.286275 0.258824
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Concrete_Form_4x8
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Concrete_Form_4x8.jpg
+
+newmtl Concrete_Form_4x81
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Concrete_Form_4x81.jpg
+
+newmtl CorrogateShiny1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/CorrogateShiny1.jpg
+
+newmtl Default_Material
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Duraports__Silver_Fabric
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 0.700000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Duraports__Silver_Fabric.jpg
+
+newmtl Fencing_Chain_Link
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Fencing_Chain_Link.png
+
+newmtl Fencing_Metal_Straight
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Fencing_Metal_Straight.png
+
+newmtl Formica_Laminate_Dark
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Formica_Laminate_Dark.jpg
+
+newmtl Granite_Light_Gray
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Granite_Light_Gray.jpg
+
+newmtl Groundcover_Sand_Smooth1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Groundcover_Sand_Smooth1.jpg
+
+newmtl Groundcover_Sand_Smooth2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Groundcover_Sand_Smooth2.jpg
+
+newmtl Linen
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.980392 0.941176 0.901961
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Material1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Material1.jpg
+
+newmtl Material10
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Material10.jpg
+
+newmtl Material3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Material3.jpg
+
+newmtl Material4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Material4.png
+
+newmtl Material5
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Material5.png
+
+newmtl Material6
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Material6.jpg
+
+newmtl Material7
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Material7.png
+
+newmtl Material8
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.635294 0.474510 0.376471
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Material81
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Material9
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Material9.jpg
+
+newmtl Metal_Aluminum_Anodized
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Metal_Aluminum_Anodized.jpg
+
+newmtl Metal_Aluminum_Anodized1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Metal_Aluminum_Anodized1.jpg
+
+newmtl Metalfloor
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Metalfloor.jpg
+
+newmtl OriolePark_UpperBrace
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/OriolePark_UpperBrace.png
+
+newmtl OriolePark_UpperBrace12
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/OriolePark_UpperBrace12.png
+
+newmtl Pavers_Driveway_Brick
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Pavers_Driveway_Brick.jpg
+
+newmtl Polished_Concrete_New
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Polished_Concrete_New.jpg
+
+newmtl Polished_Concrete_Old
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Polished_Concrete_Old.jpg
+
+newmtl Quartz_Light_Grey
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Quartz_Light_Grey.jpg
+
+newmtl Quartz_Light_Grey1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Quartz_Light_Grey1.jpg
+
+newmtl Screenshot_20200522_dims_JPEG_Image_1010__630_pixels
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Screenshot_20200522_dims_JPEG_Image_1010__630_pixels.png
+
+newmtl SonyLogo22
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/SonyLogo22.png
+
+newmtl Steel_Brushed_Stainless
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Steel_Brushed_Stainless.jpg
+
+newmtl Stone_Marble
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Stone_Marble.jpg
+
+newmtl Wicker_Rattan
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/Wicker_Rattan.jpg
+
+newmtl Wicker_Rattan1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl _auto_16
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/_auto_16.jpg
+
+newmtl _auto_40
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/_auto_40.jpg
+
+newmtl _auto_73
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/_auto_73.png
+
+newmtl ad1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/ad1.jpg
+
+newmtl away_dugout
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/away_dugout.jpg
+
+newmtl batters_eye
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/batters_eye.jpg
+
+newmtl boysandgirlsclub
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/boysandgirlsclub.jpg
+
+newmtl brick3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/brick3.jpg
+
+newmtl brick_wall2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/brick_wall2.png
+
+newmtl bullpen_ad
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/bullpen_ad.jpg
+
+newmtl bullpen_bench
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/bullpen_bench.jpg
+
+newmtl camden_score
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/camden_score.png
+
+newmtl coke
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/coke.png
+
+newmtl coors16
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/coors16.png
+
+newmtl coors6
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/coors6.png
+
+newmtl cow_sides
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/cow_sides.jpg
+
+newmtl dnd
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/dnd.png
+
+newmtl drpepper_score
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/drpepper_score.png
+
+newmtl field_grass2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/field_grass2.png
+
+newmtl first_deck
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/first_deck.jpg
+
+newmtl garage_door
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/garage_door.png
+
+newmtl home_dugout
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/home_dugout.jpg
+
+newmtl igl_det_tex_sea_path_v01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/igl_det_tex_sea_path_v01.jpg
+
+newmtl jacinbox
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/jacinbox.png
+
+newmtl legg_mason
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/legg_mason.jpg
+
+newmtl lights1_day
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/lights1_day.png
+
+newmtl luixury
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/luixury.jpg
+
+newmtl mercedes
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/mercedes.png
+
+newmtl nike_baseball
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/nike_baseball.png
+
+newmtl ootp21
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/ootp21.png
+
+newmtl ootp_scoreboard_0
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/ootp_scoreboard_0.jpg
+
+newmtl ootp_scoreboard_1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/ootp_scoreboard_1.jpg
+
+newmtl oracle_brick
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/oracle_brick.png
+
+newmtl press_box
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/press_box.jpg
+
+newmtl score2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/score2.jpg
+
+newmtl screened_fence
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/screened_fence.jpg
+
+newmtl seating_attendance2_grey
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/attendance/seating_popularity2.jpg
+
+newmtl seating_attendance3_grey
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/attendance/seating_popularity3.jpg
+
+newmtl seating_attendance4_grey
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/attendance/seating_popularity4.jpg
+
+newmtl staging
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/staging.png
+
+newmtl topps2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/topps2.jpg
+
+newmtl tree4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/tree4.jpg
+
+newmtl trunk
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/trunk.jpg
+
+newmtl wall_padding
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/wall_padding.jpg
+
+newmtl wbmason
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/wbmason.png
+
+newmtl welcome
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/welcome.jpg
+
+newmtl windows_hp
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/windows_hp.jpg
+
+newmtl wrigleyChainLinkFence
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/wrigleyChainLinkFence.png
+
+newmtl yoko_ad2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Camden_Yards/v27_Oriole_Park_at_Camden_Yards_1992-2011/Oriole_Park_at_Camden_Yards_1992_Textures/yoko_ad2.png

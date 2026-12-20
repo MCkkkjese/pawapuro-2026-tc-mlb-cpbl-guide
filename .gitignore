@@ -24,8 +24,6 @@ title.keys
 *.wav
 *.zip
 *.7z
-*.obj
-*.mtl
 *.bak*
 *.old*
 SaveData/

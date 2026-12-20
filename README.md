@@ -54,8 +54,31 @@
 ![草皮與紅土配色選擇表](previews/turf_dirt_picker.png)
 
 ### 7. 白天藍天白雲＋清晰抬高城市天際線（`skybox.py`）
-修正原本白天模式建築偏低被綠色怪物與外野看台遮蔽、且被遊戲 `×2.1` 日光沖白的問題（抬高天際線至 `y=340..852`、白天建築對比 `BLD_GAIN=0.30`、保留 OOTP 原始真實白雲）：
+修正原本白天模式建築偏低被綠色怪物與外野看台遮蔽、且被遊戲 `×2.1` 日光沖白的問題（抬高天際線至 `y=340..852`、白天建築對比 `BLD_GAIN=0.30`、保留 OOTP 原始真實白雲，無專屬天際線之球場自動沿用芬威波士頓天際線）：
 ![芬威白天藍天白雲城市景預覽](previews/fenway_day_skybox.png)
+
+### 8. 15 座 MLB 3D 球場離線 4 視角建模預覽（含 `models/` OBJ/MTL）
+全部 15 座球場 3D 模型（`*_game.obj` / `*_game.mtl`＋高清貼圖）皆已收錄於本倉庫 [`models/`](models/) 目錄，以下為 Blender 1:1 離線 4 視角（打者、外野回望、鳥瞰、內野）預覽：
+
+| 芬威球場 Fenway Park（紅襪） | 洋基球場 Yankee Stadium（洋基） | 道奇球場 Dodger Stadium（道奇） |
+|---|---|---|
+| ![Fenway](previews/stadiums/fenway_offline_4view.jpg) | ![Yankee](previews/stadiums/yankee_offline_4view.jpg) | ![Dodger](previews/stadiums/dodger_offline_4view.jpg) |
+
+| 瑞格利球場 Wrigley Field（小熊） | 甲骨文球場 Oracle Park（巨人） | 信託球場 Truist Park（勇士） |
+|---|---|---|
+| ![Wrigley](previews/stadiums/wrigley_offline_4view.jpg) | ![Oracle](previews/stadiums/oracle_offline_4view.jpg) | ![Truist](previews/stadiums/truist_offline_4view.jpg) |
+
+| 市民銀行球場 Citizens Bank Park（費城人） | 花旗球場 Citi Field（大都會） | 沛可球場 Petco Park（教士） |
+|---|---|---|
+| ![Citizens](previews/stadiums/citizens_offline_4view.jpg) | ![Citi](previews/stadiums/citi_offline_4view.jpg) | ![Petco](previews/stadiums/petco_offline_4view.jpg) |
+
+| T-Mobile 球場 T-Mobile Park（水手） | 美粒果球場 Minute Maid Park（太空人） | 天使球場 Angel Stadium（天使） |
+|---|---|---|
+| ![Tmobile](previews/stadiums/tmobile_offline_4view.jpg) | ![Minutemaid](previews/stadiums/minutemaid_offline_4view.jpg) | ![Angel](previews/stadiums/angel_offline_4view.jpg) |
+
+| 坎登園球場 Camden Yards（金鶯） | 庫爾斯球場 Coors Field（洛磯） | 大通球場 Chase Field（響尾蛇） |
+|---|---|---|
+| ![Camden](previews/stadiums/camden_offline_4view.jpg) | ![Coors](previews/stadiums/coors_offline_4view.jpg) | ![Chase](previews/stadiums/chase_offline_4view.jpg) |
 
 ---
 
@@ -73,19 +96,30 @@
 ```text
 .
 ├── README.md
-├── docs/                       # 技術交接、討論紀錄與完整 MLB 球場製作流程
+├── docs/                       # 技術交接、討論紀錄、MLB 球場製作流程與應援曲清單
 │   ├── MLB球場製作流程.txt
 │   ├── 球場_技術交接_Claude.md
 │   ├── 球場_討論回覆_Claude_01.md
 │   ├── 球場_交接給其他AI_1220.txt
-│   └── ai.md
+│   ├── ai.md
+│   └── cheers/                 # 中職 6 隊應援曲／嗆司曲整理文件（不含音檔）
 ├── data/
-│   └── 2026_cpbl_mlb_rosters.csv   # 2026 MLB 30 隊 + 中職 6 隊最新名單 (1,534 筆，含 SP/RP/CP 定位)
+│   ├── 2026_cpbl_mlb_rosters.csv   # 2026 MLB 30 隊 + 中職 6 隊最新名單 (1,534 筆，含 SP/RP/CP 定位與 Rebas 球種)
+│   └── cheer_scores/               # 35 首應援曲樂譜 JSON 結構資料
 ├── translations/               # 已翻譯完成的 UI / 棒球術語 JSON 對照表
+├── assets/
+│   ├── jerseys/
+│   │   ├── MLB/                # MLB 30 隊官方主客場球衣原圖（60 張）
+│   │   └── CPBL/               # 中職 6 隊官方主客場球衣原圖（12 張）
+│   └── team_logos/             # 36 隊透明去背官方隊徽 PNG
+├── models/                     # 15 座 MLB 3D 球場模型（*_game.obj / *_game.mtl + hd_tex）
 ├── scripts/
-│   ├── core/                   # RDI/RDB/CHK/BC7 工具、繁中翻譯、字型擴充、名單與球衣、應援曲腳本
-│   └── stadium_v2/             # 3D 球場注入、天空盒、9,580 席觀眾、ATARI 碰撞最佳化、選場 UI、壓縮校驗
-└── previews/                   # 實機與離線預覽圖（本 README 所引用全部圖片）
+│   ├── core/                   # RDI/RDB/CHK/BC7 工具、繁中翻譯、字型擴充、名單與球衣、應援曲修復腳本
+│   ├── stadium_v2/             # 3D 球場注入、天空盒、9,580 席觀眾、ATARI 碰撞最佳化、選場 UI、壓縮校驗
+│   └── cheers/                 # 應援曲編譯與樂譜提取腳本
+└── previews/
+    ├── *.jpg / *.png           # 實機截圖、球衣總覽、草皮紅土配色表、白天藍天預覽
+    └── stadiums/               # 15 座 MLB 3D 球場 4 視角離線渲染預覽圖
 ```
 
 ---
@@ -102,8 +136,9 @@
 
 ### Step 2：中職 6 隊＋MLB 30 隊 2026 名單與戰力分級
 將 `data/2026_cpbl_mlb_rosters.csv`（1,534 筆，含背號、守位、`投手定位(先發/後援)`、投打習慣、國籍與真實球種）透過 `scripts/core/apply_2026_csv_rosters.py` 寫入 `SEN_SCS.CHK`、`SEN_OB.CHK`、`SEN_JPN.CHK`：
-- **MLB 30 隊（870 個槽位）**：整體比日職強 1～2 級，替補與先發相近（投手均速 `161.7 km/h`／最低 `158`、控球均 `79.4`、巧打均 `80.6`、力量均 `80.7`）。
-- **中職 6 隊（179 個槽位）**：整體對齊日職水準，大幅拉高替補能力地板（投手均速 `149.7 km/h`、控球均 `57.9`、巧打均 `64.2`、力量均 `62.2`）。
+- **MLB 30 隊（870 個槽位）**：整體比日職強 1～2 級且維持對戰平衡，替補與先發相近（投手均速 `156.2 km/h`／最低 `153`、控球均 `72.9`、巧打均 `75.6`、力量均 `76.2`）。
+- **中職 6 隊（179 個槽位）**：整體對齊日職水準，大幅拉高替補能力地板（投手均速 `149.7 km/h`、控球均 `57.9`、巧打均 `64.2`、力量均 `62.2`），並完整套用 Rebas 2026 實戰球種（3～5 球種）。
+- **出生地膚色推論**：依球員出生地／國籍對應 4 種實況野球膚色（台日韓 `0`、歐美 `1`、拉丁 `3`、黑人 `2`）。
 - **杜絕 `NoKind` 球種**：嚴格遵守 Konami 原版方向槽（`0x154` 滑球系、`0x156` 曲球系、`0x158` 指叉／變速系、`0x15A` 伸卡系、`0x160` 第二直球／卡特、`0x162` 雙球種），**空槽一律填 `(27, 0)` 而非 `0`**。
 
 ```bash
@@ -146,7 +181,7 @@ python3 compact_rdb.py   # 壓縮並校驗 RES10.RDB，確保 bad 0
 
 ### Step 6：應援曲系統與常見 Bug 修復
 - `scripts/core/build_cheers_v2.py`、`expand_table_b.py`：將 `TABLE_B` 擴充為 24 欄（7 隊各自獨立情境曲表）並實作 ARM64 路由器。
-- **藍寅倫（藍88）誤播修復**：早期透過 `clone_hirc_e1_events_for_extra_players()` 複製的 `TABLE_A_EXT[94..114]`（`0x7100001B..0x71000237`，最後一筆即為藍寅倫 `pid=40166`）會導致中信兄弟 8 名主力誤播藍寅倫應援曲。將 `[94..114]` 的 `e1` 替換回各隊原本驗證過的有效 `E1` 事件即可完全解決。
+- `scripts/core/sync_cheers_by_name.py`：以**球員姓名 1:1 精準比對**重建 `TABLE_A_EXT`（解決 2026 新名單改動 PID 後應援曲錯配、以及早年 `TABLE_A_EXT[94..114]` 誤播藍寅倫／林吳晉瑋應援曲的問題；成功配對 15 位中華隊＋45 位中職打者專屬個人曲，未收錄者回退各隊驗證嗆司曲），同時還原 `TABLE_B_EXT` `row 8`（出局）與 `row 13`（局中）為乾淨預設值，徹底根治三振曲與開場曲亂播。
 
 ---
 

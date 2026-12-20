@@ -1,0 +1,14 @@
+tap X
+wait 1200
+tap A
+wait 2000
+tap A
+wait 3000
+tap LEFT
+wait 400
+tap A
+wait 4500
+tap LEFT
+wait 400
+tap A
+wait 3000

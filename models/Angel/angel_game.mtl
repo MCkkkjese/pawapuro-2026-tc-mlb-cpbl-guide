@@ -1,0 +1,1072 @@
+# Blender 5.2.3 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl 3md_score
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/3md_score.jpg
+
+newmtl Asphalt
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Asphalt.png
+
+newmtl Asphalt1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Asphalt1.png
+
+newmtl Asphalt_New
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Asphalt_New.jpg
+
+newmtl Blacktop_New
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Blacktop_New.jpg
+
+newmtl Blacktop_Old_01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Blacktop_Old_01.jpg
+
+newmtl Blinds_Vertical_Pattern
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Blinds_Vertical_Pattern.JPG
+
+newmtl Brick_Common_Bond1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Brick_Common_Bond1.png
+
+newmtl Bullpen
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Bullpen.jpg
+
+newmtl Color_003
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.666667 0.666667 0.666667
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Color_E01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 0.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Color_E06
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Concrete_Aggregate_Smoke
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Concrete_Aggregate_Smoke.jpg
+
+newmtl Concrete_Aggregate_Smoke1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Concrete_Aggregate_Smoke1.jpg
+
+newmtl Concrete_Aggregate_Smoke2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Concrete_Aggregate_Smoke2.jpg
+
+newmtl Concrete_Aggregate_Smoke3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Concrete_Aggregate_Smoke3.jpg
+
+newmtl Concrete_Scored_Jointless
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Concrete_Scored_Jointless.jpg
+
+newmtl Concrete_Scored_Jointless1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Concrete_Scored_Jointless1.jpg
+
+newmtl Concrete_Scored_Jointless2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Concrete_Scored_Jointless2.jpg
+
+newmtl Default_Material
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+
+newmtl Duraports__Silver_Fabric
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 0.700000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Duraports__Silver_Fabric.jpg
+
+newmtl Fencing_Chain_Link
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Fencing_Chain_Link.png
+
+newmtl Formica_Graystone
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Formica_Graystone.jpg
+
+newmtl Formica_Laminate_Dark
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Formica_Laminate_Dark.jpg
+
+newmtl Formica_Laminate_Dark1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Formica_Laminate_Dark1.jpg
+
+newmtl Formica_Laminate_Dark2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Formica_Laminate_Dark2.jpg
+
+newmtl Formica_Laminate_Light
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Formica_Laminate_Light.jpg
+
+newmtl Formica_Speckled_Grey
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Formica_Speckled_Grey.jpg
+
+newmtl Formica_Speckled_Grey1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Formica_Speckled_Grey1.jpg
+
+newmtl Groundcover_Sand_Smooth
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Groundcover_Sand_Smooth.jpg
+
+newmtl Groundcover_Sand_Smooth1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Groundcover_Sand_Smooth1.jpg
+
+newmtl Groundcover_Sand_Smooth2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Groundcover_Sand_Smooth2.jpg
+
+newmtl Groundcover_Sand_Smooth3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Groundcover_Sand_Smooth3.jpg
+
+newmtl Image1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Image1.png
+
+newmtl Material1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Material1.jpg
+
+newmtl Material10
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Material10.jpg
+
+newmtl Material4
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Material4.png
+
+newmtl Material6
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Material6.jpg
+
+newmtl Material9
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Material9.jpg
+
+newmtl Metal_Aluminum_Anodized1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Metal_Aluminum_Anodized1.jpg
+
+newmtl Metal_Steel_Textured
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Metal_Steel_Textured.jpg
+
+newmtl Metal_Steel_Textured_White
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Metal_Steel_Textured_White.jpg
+
+newmtl OOTP_Dev
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/OOTP_Dev.jpg
+
+newmtl OriolePark_UpperBrace12
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/OriolePark_UpperBrace12.png
+
+newmtl Polished_Concrete_New
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Polished_Concrete_New.jpg
+
+newmtl Polished_Concrete_Old
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Polished_Concrete_Old.jpg
+
+newmtl Quartz_Light_Brown
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Quartz_Light_Brown.jpg
+
+newmtl Quartz_Light_Grey
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Quartz_Light_Grey.jpg
+
+newmtl Sandstone
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Sandstone.jpg
+
+newmtl SonyLogo22
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/SonyLogo22.png
+
+newmtl Terrazzo_Tile_Light
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Terrazzo_Tile_Light.jpg
+
+newmtl Vegetation_Blur_03
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Vegetation_Blur_03.jpg
+
+newmtl Vegetation_Grass_Artificial
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/Vegetation_Grass_Artificial.jpg
+
+newmtl bankifamerica
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/bankifamerica.png
+
+newmtl blackbackground1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/blackbackground1.jpg
+
+newmtl boysandgirlsclub
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/boysandgirlsclub.jpg
+
+newmtl cashman_brick
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/cashman_brick.jpg
+
+newmtl cashman_brick1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/cashman_brick1.jpg
+
+newmtl cleveland_wall
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/cleveland_wall.png
+
+newmtl concourse1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/concourse1.jpg
+
+newmtl concourse2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/concourse2.jpg
+
+newmtl concourse_RF
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/concourse_RF.jpg
+
+newmtl contex
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/contex.jpg
+
+newmtl contex1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/contex1.jpg
+
+newmtl coorslight
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/coorslight.jpg
+
+newmtl drpepper_score
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/drpepper_score.png
+
+newmtl dugout_away
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/dugout_away.jpg
+
+newmtl dugout_home
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/dugout_home.jpg
+
+newmtl dunkins
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/dunkins.jpg
+
+newmtl flag1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/flag1.png
+
+newmtl flag2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/flag2.png
+
+newmtl flag3
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/flag3.png
+
+newmtl foul_pole_yellow
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/foul_pole_yellow.jpg
+
+newmtl geico3_white
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/geico3_white.png
+
+newmtl homeplate_screen
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/homeplate_screen.jpg
+
+newmtl honda
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/honda.png
+
+newmtl igl_det_tex_sea_path_v01
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/igl_det_tex_sea_path_v01.jpg
+
+newmtl lights1_day
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/lights1_day.png
+
+newmtl logo
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/logo.jpg
+
+newmtl luixury
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/luixury.jpg
+
+newmtl main_score
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/main_score.jpg
+
+newmtl mlb
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/mlb.jpg
+
+newmtl mlbnetwork
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/mlbnetwork.jpg
+
+newmtl monster
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/monster.png
+
+newmtl ootp21
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/ootp21.png
+
+newmtl p8110068_1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/p8110068_1.jpg
+
+newmtl press2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/press2.jpg
+
+newmtl ribbon
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/ribbon.jpg
+
+newmtl roof
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/roof.png
+
+newmtl seating_attendance1_red
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/attendance/seating_popularity1.jpg
+
+newmtl seating_attendance2_red
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/attendance/seating_popularity2.jpg
+
+newmtl seating_attendance3_red
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/attendance/seating_popularity3.jpg
+
+newmtl seating_attendance4_red
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/attendance/seating_popularity4.jpg
+
+newmtl snack_bar
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/snack_bar.jpg
+
+newmtl staging
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/staging.png
+
+newmtl state_farm
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/state_farm.jpg
+
+newmtl store1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/store1.jpg
+
+newmtl store2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/store2.jpg
+
+newmtl tower
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/tower.png
+
+newmtl under_2nd_score
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/under_2nd_score.jpg
+
+newmtl under_score_wall
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/under_score_wall.jpg
+
+newmtl under_stands
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/under_stands.jpg
+
+newmtl wall_score
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/wall_score.jpg
+
+newmtl windows2
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/windows2.jpg
+
+newmtl wrigleyChainLinkFence1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/wrigleyChainLinkFence1.png
+
+newmtl yakultr
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/yakultr.jpg
+
+newmtl yoko_ad1
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd /Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Angel_Stadium/Angel_Stadium_of_Anaheim_1998/Angel_Stadium_of_Anaheim_1998_Textures/yoko_ad1.png
