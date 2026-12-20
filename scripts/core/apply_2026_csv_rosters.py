@@ -67,13 +67,13 @@ BLACK_C = {"巴哈馬", "牙買加"}
 # 驗證自 SEN_MAIN.CHK 原版日職投手（空槽必須為 27, 0；寫入 0 會顯示 NoKind！）
 DIR_PITCH_MAP = [
     ("SL", 0x154, 5), ("滑球", 0x154, 5),
-    ("ST", 0x154, 6), ("橫掃", 0x154, 6),
+    ("ST", 0x154, 6), ("SW", 0x154, 6), ("橫掃", 0x154, 6),
     ("SV", 0x154, 7), ("滑曲", 0x154, 7),
     ("CU", 0x156, 8), ("曲球", 0x156, 8),
     ("KC", 0x156, 11), ("彈指曲", 0x156, 11),
     ("KN", 0x156, 28), ("蝴蝶", 0x156, 28),
     ("CH", 0x158, 18), ("變速", 0x158, 18),
-    ("FS", 0x158, 14), ("指叉", 0x158, 14), ("快速指叉", 0x158, 14),
+    ("FS", 0x158, 14), ("FO", 0x158, 14), ("指叉", 0x158, 14), ("叉指", 0x158, 14), ("快速指叉", 0x158, 14),
     ("SI", 0x15A, 23), ("伸卡", 0x15A, 23), ("二縫線", 0x15A, 23),
     ("FC", 0x160, 2), ("卡特", 0x160, 2),
 ]
@@ -172,49 +172,50 @@ def set_pitch_arsenal(rec: bytearray, pitches: list[tuple[int, int, int]]):
 
 
 def apply_mlb_high_tier(rec: bytearray, row: dict, role: str, seed: int, is_starter: bool, ohtani_rec: bytes):
-    """MLB 戰力：比日職高 1～2 級，替補與先發差不多強"""
+    """MLB 戰力：比日職略強一級（全聯盟均速約 156～157 km/h，遊戲更平衡），替補與先發相近"""
     nm = row["球員姓名"]
+    pstr = row.get("投手具體球種") or row.get("投手球種") or ""
     is_twp = (role == "TWP") or ("ohtani" in row["英文名"].lower())
     if is_twp:
         rec[0x124:0x126] = ohtani_rec[0x124:0x126]
         rec[0x136] = ohtani_rec[0x136]
         rec[0x13B:0x154] = ohtani_rec[0x13B:0x154]
-        build_cpbl_mod.set_batter_stats(rec, traj=3, con=92, pwr=99, spd=88, arm=86, fld=76, cat=74)
-        build_cpbl_mod.set_pitcher_stats(rec, vel_kmh=166, ctrl=82, stam=88)
+        build_cpbl_mod.set_batter_stats(rec, traj=3, con=88, pwr=96, spd=86, arm=84, fld=74, cat=72)
+        build_cpbl_mod.set_pitcher_stats(rec, vel_kmh=163, ctrl=78, stam=86)
         rec[0x137] = (rec[0x137] & 0x80) | 0x49
         rec[0x154:0x1C0] = ohtani_rec[0x154:0x1C0]
         return
 
     j = (seed % 7) - 3  # -3..+3 微幅差異
     if role in ("SP", "RP", "CP"):
-        # 先發 160~166 / 替補後援 158~165 — 都明顯強於日職均速 152.4
-        vel = (162 if is_starter else 160) + (j // 2) + (2 if role in ("RP", "CP") else 0)
-        vel = max(158, min(167, vel))
-        ctrl = max(72, min(90, (82 if is_starter else 77) + j))
-        stam = max(54, min(94, ((85 if is_starter else 78) if role == "SP" else (62 if is_starter else 58)) + j))
+        # 全聯盟直球均速壓在 ~156-157 km/h（先發 154~160 / 後援 155~162）
+        vel = (157 if is_starter else 155) + (j // 2) + (1 if role in ("RP", "CP") else 0)
+        vel = max(152, min(162, vel))
+        ctrl = max(66, min(84, (75 if is_starter else 71) + j))
+        stam = max(50, min(88, ((80 if is_starter else 73) if role == "SP" else (58 if is_starter else 54)) + j))
         build_cpbl_mod.set_pitcher_stats(rec, vel, ctrl, stam)
-        set_pitch_arsenal(rec, parse_pitches(row["投手球種"], True, 5 if is_starter else 4, seed))
+        set_pitch_arsenal(rec, parse_pitches(pstr, True, 4 if is_starter else 4, seed))
     else:
-        traj = 3 if (is_starter or (seed % 3 == 0)) else 2
-        con = max(74, min(92, (83 if is_starter else 78) + j))
-        pwr = max(72, min(95, (84 if is_starter else 77) + j))
-        spd = max(68, min(88, (76 if is_starter else 73) + j))
-        arm = max(72, min(90, (80 if is_starter else 76) + j))
-        fld = max(72, min(90, (80 if is_starter else 76) + j))
-        cat = max(70, min(88, (78 if is_starter else 74) + j))
+        traj = 3 if (is_starter and (seed % 2 == 0)) else 2
+        con = max(69, min(86, (78 if is_starter else 73) + j))
+        pwr = max(68, min(89, (79 if is_starter else 73) + j))
+        spd = max(64, min(84, (73 if is_starter else 70) + j))
+        arm = max(68, min(86, (76 if is_starter else 72) + j))
+        fld = max(68, min(86, (76 if is_starter else 72) + j))
+        cat = max(66, min(84, (74 if is_starter else 70) + j))
         build_cpbl_mod.set_batter_stats(rec, traj=traj, con=con, pwr=pwr, spd=spd, arm=arm, fld=fld, cat=cat)
 
 
 def apply_cpbl_npb_tier(rec: bytearray, row: dict, role: str, seed: int, is_starter: bool):
-    """CPBL 戰力：與日職同級，替補地板大幅拉高（無弱角填塞）"""
+    """CPBL 戰力：與日職同級，替補地板大幅拉高（無弱角填塞），並套用 Rebas 2026 真實具體球種"""
     j = (seed % 7) - 3
+    pstr = row.get("投手具體球種") or row.get("投手球種") or ""
     if role in ("SP", "RP", "CP"):
-        # 日職均速 152.4 / 控球 56.7 / 體力 55.0
         vel = max(147, min(157, (153 if is_starter else 150) + (j // 2)))
         ctrl = max(54, min(72, (62 if is_starter else 58) + j))
         stam = max(46, min(82, ((73 if is_starter else 67) if role == "SP" else (53 if is_starter else 49)) + j))
         build_cpbl_mod.set_pitcher_stats(rec, vel, ctrl, stam)
-        set_pitch_arsenal(rec, parse_pitches(row["投手球種"], False, 4 if is_starter else 3, seed))
+        set_pitch_arsenal(rec, parse_pitches(pstr, False, 4 if is_starter else 3, seed))
     else:
         traj = 2 if (is_starter or (seed % 2 == 0)) else 1
         con = max(56, min(76, (66 if is_starter else 60) + j))
@@ -227,9 +228,11 @@ def apply_cpbl_npb_tier(rec: bytearray, row: dict, role: str, seed: int, is_star
 
 
 def infer_skin(row: dict, existing_skin: int | None = None) -> int:
+    """完全依國籍／出生地與已知球員表推估 Konami 4 層膚色（不使用過深的大頭照取樣值）：
+      0=亞裔（台灣／日本／南韓）, 1=歐美白人, 3=拉丁美洲偏棕, 2=黑人"""
     bc = (row.get("國籍/出生地") or "").strip()
     nm = row["球員姓名"]
-    if bc in ASIAN_C or any(ord(c) >= 0x4E00 for c in nm) and row["聯盟"] == "CPBL":
+    if bc in ASIAN_C or (any(ord(c) >= 0x4E00 for c in nm) and row["聯盟"] == "CPBL" and bc in ("", "台灣")):
         return 0
     if nm in build_mlb_module.ASIAN_MLB_NAMES:
         return 0
