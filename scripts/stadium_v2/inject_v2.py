@@ -155,7 +155,7 @@ def load_groups():
         of_p = all_p[(all_p[:, 2] < -10) & (all_p[:, 1] > 0.5) & (all_p[:, 1] < 45)]
         if len(of_p) > 20:
             rr = np.hypot(of_p[:, 0], of_p[:, 2] + 40.0)
-            dyn_r = float(np.clip(np.percentile(rr, 96) + 8.0, 145.0, 205.0))
+            dyn_r = float(np.clip(np.percentile(rr, 96) + 8.0, 105.0, 205.0))
             skybox.R = dyn_r
             print(f"  [skybox] 動態貼合外野距離 R = {dyn_r:.1f}m")
     except Exception as _e:
