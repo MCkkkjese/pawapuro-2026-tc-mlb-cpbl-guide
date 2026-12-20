@@ -11,7 +11,7 @@ CFG = {
         dir="Fenway", obj="fenway_game.obj",
         src=os.path.join(MODELS, "Fenway_Park", "Fenway_Park_2003"),
         hd_tex="hd_tex",
-        solid={"default_material": (92, 140, 112), "material8": (196, 196, 190), "color_e01": (235, 205, 40)},
+        solid={"default_material": (132, 190, 152), "material8": (196, 196, 190), "color_e01": (235, 205, 40)},
         wall_ads=True,
         bg_color=(95, 165, 225),
     ),

@@ -144,12 +144,34 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
                     orig_hs.append(ym)
     orig_base_h = float(np.percentile(orig_hs, 75)) if orig_hs else 4.0
 
-    moved_v = 0
-    rebuilt_n = 0
+    # 依各角度計算原場地每格真實外野牆距離 orig_r(ang)，避免右外野/中外野對位偏差！
+    orig_by_bin = [[] for _ in centers]
     for ci, p, v_off, nvtx, t_off, ntri, bmin, bmax in cells:
         if nvtx == 0:
             continue
-        # 收集本 cell 被改動過的頂點，以便只重算受影響的三角形法線
+        for vi in range(nvtx):
+            x, y, z = struct.unpack_from("<3f", raw, v_off + vi * 16)
+            xm, ym, zm = x / 10.0, y / 10.0, -z / 10.0
+            if 0.6 < ym < 40.0 and zm > 40.0:
+                rm = math.hypot(xm, zm)
+                ang = math.degrees(math.atan2(xm, zm))
+                if 70.0 <= rm <= 165.0 and abs(ang) <= 54.0:
+                    bi = int(np.argmin(np.abs(centers - ang)))
+                    orig_by_bin[bi].append(rm)
+    orig_bin_r = np.array([float(np.percentile(b, 15)) if len(b) >= 3 else np.nan for b in orig_by_bin], np.float32)
+    good_o = np.isfinite(orig_bin_r)
+    if good_o.sum() >= 2:
+        orig_bin_r = np.interp(centers, centers[good_o], orig_bin_r[good_o])
+    else:
+        orig_bin_r[:] = orig_base_r
+
+    moved_v = 0
+    rebuilt_n = 0
+    g_min = np.array([1e9, 1e9, 1e9], np.float64)
+    g_max = np.array([-1e9, -1e9, -1e9], np.float64)
+    for ci, p, v_off, nvtx, t_off, ntri, bmin, bmax in cells:
+        if nvtx == 0:
+            continue
         changed = set()
         pts_m = []
         for vi in range(nvtx):
@@ -158,24 +180,34 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
             xm, ym, zm = x / 10.0, y / 10.0, -z / 10.0
             rm = math.hypot(xm, zm)
             ang = math.degrees(math.atan2(xm, zm)) if zm > 1.0 else 999.0
-            if 70.0 <= rm <= 165.0 and abs(ang) <= 47.0 and ym >= 0.0:
+            if 70.0 <= rm <= 165.0 and abs(ang) <= 54.0 and ym >= -0.5:
                 target_r = float(np.interp(ang, centers, dists))
                 target_h = float(np.interp(ang, centers, heights))
-                # 限制單一頂點縮放倍率在 [0.80, 1.25]，避免極端拉扯造成破面
-                scale_r = max(0.80, min(1.25, target_r / orig_base_r))
+                local_orig_r = float(np.interp(ang, centers, orig_bin_r))
+                scale_r = max(0.78, min(1.32, target_r / max(local_orig_r, 60.0)))
                 new_xm = xm * scale_r
                 new_zm = zm * scale_r
                 new_ym = ym
-                # 只針對「牆體本身」(1.0m <= y <= 18.0m) 調整高度至真實 MLB 牆高（不動地面 y=0 與 300m 判定牆頂）
                 if 1.0 <= ym <= 18.0 and orig_base_h > 0.5:
                     scale_h = max(0.50, min(3.20, target_h / orig_base_h))
                     new_ym = max(1.0, min(18.0, ym * scale_h))
-                struct.pack_into("<3f", buf, o, new_xm * 10.0, new_ym * 10.0, -new_zm * 10.0)
+                nx_d, ny_d, nz_d = new_xm * 10.0, new_ym * 10.0, -new_zm * 10.0
+                struct.pack_into("<3f", buf, o, nx_d, ny_d, nz_d)
                 changed.add(vi)
                 moved_v += 1
-                pts_m.append((new_xm * 10.0, new_ym * 10.0, -new_zm * 10.0))
+                pts_m.append((nx_d, ny_d, nz_d))
             else:
                 pts_m.append((x, y, z))
+
+        # 關鍵修復：重算本 cell 的 AABB (bbox_min / bbox_max)，徹底杜絕空間網格漏判導致球穿透全壘打牆！
+        pts_arr = np.array(pts_m, np.float64)
+        cmin = pts_arr.min(axis=0)
+        cmax = pts_arr.max(axis=0)
+        g_min = np.minimum(g_min, cmin)
+        g_max = np.maximum(g_max, cmax)
+        if changed:
+            struct.pack_into("<6f", buf, p, float(cmin[0]), float(cmin[1]), float(cmin[2]),
+                             float(cmax[0]), float(cmax[1]), float(cmax[2]))
 
         if changed and ntri > 0:
             for ti in range(ntri):
@@ -191,9 +223,14 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
                         n /= ln
                         old_n = np.array(struct.unpack_from("<3f", buf, to + 16), np.float64)
                         if np.dot(n, old_n) < 0:
-                            n = -n  # 保持原始朝向
+                            n = -n
                         struct.pack_into("<3f", buf, to + 16, float(n[0]), float(n[1]), float(n[2]))
                         rebuilt_n += 1
+
+    # 同步更新 ATARI 全場 header bbox (0x24..0x3C)
+    if np.all(np.isfinite(g_min)) and g_min[0] < 1e8:
+        struct.pack_into("<6f", buf, 0x24, float(g_min[0]), float(g_min[1]), float(g_min[2]),
+                         float(g_max[0]), float(g_max[1]), float(g_max[2]))
 
     assert len(buf) == len(raw)
     return bytes(buf), moved_v, rebuilt_n

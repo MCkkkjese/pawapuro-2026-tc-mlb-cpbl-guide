@@ -161,6 +161,32 @@ def load_groups():
     except Exception as _e:
         print("  [skybox] dynamic R skip:", _e)
     out.extend(skybox.groups())
+
+    # 外野警戒區延伸補地裙邊（r=88m..155m, -60°..+60°, y=-0.03m）：
+    # 徹底填補原版球場草皮／紅土邊緣與大聯盟較深外野牆（如芬威右外野／中外野三角區）之間的黑色破圖空隙！
+    try:
+        n_seg = 48
+        angs = np.linspace(math.radians(-62.0), math.radians(62.0), n_seg + 1)
+        r_in, r_out, y_sk = 88.0, 155.0, -0.03
+        sk_pos, sk_uv = [], []
+        for i in range(n_seg):
+            a0, a1 = angs[i], angs[i + 1]
+            p00 = [r_in * math.sin(a0), y_sk, -r_in * math.cos(a0)]
+            p01 = [r_out * math.sin(a0), y_sk, -r_out * math.cos(a0)]
+            p11 = [r_out * math.sin(a1), y_sk, -r_out * math.cos(a1)]
+            p10 = [r_in * math.sin(a1), y_sk, -r_in * math.cos(a1)]
+            sk_pos.append([p00, p01, p11]); sk_uv.append([[0.0, 0.0], [0.0, 4.0], [1.0, 4.0]])
+            sk_pos.append([p00, p11, p10]); sk_uv.append([[0.0, 0.0], [1.0, 4.0], [1.0, 0.0]])
+        sk_pos = np.array(sk_pos, np.float32)
+        sk_nor = np.tile(np.array([0.0, 1.0, 0.0], np.float32), (len(sk_pos), 3, 1))
+        sk_uv = np.array(sk_uv, np.float64)
+        # 淺暖警戒區紅土色（經遊戲日光 ×2.1 後對齊 D1/D2 紅土）
+        sk_img = np.zeros((64, 64, 4), np.uint8)
+        sk_img[:, :, :3] = (92, 68, 52)
+        sk_img[:, :, 3] = 255
+        out.append(dict(key="of_skirt", names=["of_warning_skirt"], pos=sk_pos, norm=sk_nor, uv=sk_uv, img=sk_img, alpha=False))
+    except Exception as _e:
+        print("  [of_skirt] skip:", _e)
     # 透明材質優先序：看板文字（Image*）最顯眼，其次依面數
     out.sort(key=lambda x: (0 if (x["alpha"] and any("image" in n.lower() for n in x["names"])) else 1, -len(x["pos"])))
     return out
