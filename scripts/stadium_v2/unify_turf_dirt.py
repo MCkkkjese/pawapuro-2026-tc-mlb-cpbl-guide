@@ -85,19 +85,26 @@ def make_dirt(base_rgb, s=512, seed=99):
 def main():
     import random
     t0 = time.time()
-    dummy_t = {"w": 512, "h": 512, "fmt": 75, "blob": 351744, "bh": 4, "mips": 10}
-    enc_grass_map = {}
-    for k, (_, rgb) in GRASS_PRESETS.items():
-        enc = cpbl_assets.encode_bc7_swizzle(make_grass(rgb, 512, 42), dummy_t, orig_body=None)
-        assert len(enc) == 351744
-        enc_grass_map[k] = enc
-    enc_dirt_map = {}
-    for k, (_, rgb) in DIRT_PRESETS.items():
-        enc = cpbl_assets.encode_bc7_swizzle(make_dirt(rgb, 512, 99), dummy_t, orig_body=None)
-        assert len(enc) == 351744
-        enc_dirt_map[k] = enc
+    # 預先準備 512x512 BC7 標準 10 層 mipmap 偏移（與 inject_v2.py TEX_TPL[512] 100% 一致）
+    # 並改用「每個 CHK 真實 NX SUR chunk + orig_body」編碼全 10 層 mipmap，徹底杜絕遠景/斜角全黑！
     rng = random.Random(2026)
     stem_palette = {}
+    grass_img_cache = {k: make_grass(rgb, 512, 42) for k, (_, rgb) in GRASS_PRESETS.items()}
+    dirt_img_cache = {k: make_dirt(rgb, 512, 99) for k, (_, rgb) in DIRT_PRESETS.items()}
+    enc_cache = {}
+
+    def get_encoded(kind, key, t, orig_body):
+        ck = (kind, key, t["blob"], t["bh"])
+        c = t["chunk"]
+        mips = struct.unpack_from("<I", orig_body, c + 0x90)[0]
+        offs = struct.unpack_from(f"<{min(mips,16)}I", orig_body, c + 0x98) if 1 <= mips <= 16 else (0,)
+        ck = (kind, key, t["blob"], t["bh"], mips, offs)
+        if ck not in enc_cache:
+            img = grass_img_cache[key] if kind == "g" else dirt_img_cache[key]
+            enc = cpbl_assets.encode_bc7_swizzle(img, t, orig_body=orig_body)
+            assert len(enc) == t["blob"]
+            enc_cache[ck] = enc
+        return enc_cache[ck]
 
     shutil.copy2(MOD_RDI, MOD_RDI + f".bak_before_turfdirt_{int(time.time())}")
     rdi_dec = bytearray(rdblib.crypt_bytes(open(MOD_RDI, "rb").read(), rdblib.RDI_KEY))
@@ -180,22 +187,23 @@ def main():
         if stem not in stem_palette:
             stem_palette[stem] = (rng.choice(list(GRASS_PRESETS.keys())), rng.choice(list(DIRT_PRESETS.keys())))
         gk, dk = stem_palette[stem]
-        enc_grass = enc_grass_map[gk]
-        enc_dirt = enc_dirt_map[dk]
+        orig_bytes_snap = bytes(buf)
 
         g_upd = d_upd = rebound = 0
         for gt in grass_tidxs:
             t = t_by_idx.get(gt)
             if t and t["w"] == 512 and t["h"] == 512 and t["fmt"] == 75 and sizes[t["slot"]] == 351744:
+                t_full = dict(t, blob=sizes[t["slot"]], bh=struct.unpack_from("<I", orig_bytes_snap, t["chunk"] + 0xDC)[0])
                 so = slot_offs[t["slot"]]
-                buf[so : so + 351744] = enc_grass
+                buf[so : so + 351744] = get_encoded("g", gk, t_full, orig_bytes_snap)
                 g_upd += 1
 
         if primary_dirt is not None:
             td = t_by_idx[primary_dirt]
             if sizes[td["slot"]] == 351744:
+                t_full = dict(td, blob=sizes[td["slot"]], bh=struct.unpack_from("<I", orig_bytes_snap, td["chunk"] + 0xDC)[0])
                 so = slot_offs[td["slot"]]
-                buf[so : so + 351744] = enc_dirt
+                buf[so : so + 351744] = get_encoded("d", dk, t_full, orig_bytes_snap)
                 d_upd += 1
             for moff, tidx, mname in dirt_mats:
                 if tidx != primary_dirt:
