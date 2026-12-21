@@ -183,14 +183,21 @@ def load_groups():
         assert float(_cn[:, 1].mean()) > 0.0, f"of_warning_skirt facing down! ny={_cn[:,1].mean()}"
         sk_nor = np.tile(np.array([0.0, 1.0, 0.0], np.float32), (len(sk_pos), 3, 1))
         sk_uv = np.array(sk_uv, np.float64)
-        # 與球場統一的暖紅土色（經 albedo_gain 朝上 0.26 壓暗後，在遊戲白天日光下精準對齊 D1/D2/D4 紅土）
-        rng_sk = np.random.default_rng(77)
-        sk_img = np.zeros((128, 128, 4), np.uint8)
-        base_dirt = np.array([190, 138, 102], np.int16)
-        noise = rng_sk.integers(-6, 7, size=(128, 128, 3))
-        sk_img[:, :, :3] = np.clip(base_dirt + noise, 0, 255).astype(np.uint8)
-        sk_img[:, :, 3] = 255
-        sk_img = albedo_gain(sk_img, sk_pos, ["of_warning_skirt"])
+        # 與廣島鯉魚紅土完全對齊的暖紅土貼圖（使用廣島原廠紅土細節圖 × 有效反照率 [79, 59, 41]，不再經 albedo_gain 二次壓暗）
+        _ref_h = os.path.join(HERE, "ref_tex", "hiroshima_dirt_1024.png")
+        if os.path.exists(_ref_h):
+            from PIL import Image as _PILImg
+            _arr_h = np.array(_PILImg.open(_ref_h).convert("RGBA").resize((128, 128), _PILImg.LANCZOS), dtype=np.float32)
+            _g_h = _arr_h[:, :, 0]
+            _ratio_h = np.clip(_g_h / max(float(_g_h.mean()), 1.0), 0.72, 1.28)
+            sk_img = np.zeros((128, 128, 4), np.uint8)
+            sk_img[:, :, :3] = np.clip(_ratio_h[:, :, None] * np.array([79.0, 59.2, 41.1], np.float32)[None, None, :], 0, 255).astype(np.uint8)
+            sk_img[:, :, 3] = 255
+        else:
+            rng_sk = np.random.default_rng(77)
+            sk_img = np.zeros((128, 128, 4), np.uint8)
+            sk_img[:, :, :3] = np.clip(np.array([79, 59, 41], np.int16) + rng_sk.integers(-4, 5, size=(128, 128, 3)), 0, 255).astype(np.uint8)
+            sk_img[:, :, 3] = 255
         out.append(dict(key="of_skirt", names=["of_warning_skirt"], pos=sk_pos, norm=sk_nor, uv=sk_uv, img=sk_img, alpha=False))
     except Exception as _e:
         print("  [of_skirt] skip:", _e)
@@ -231,13 +238,23 @@ def load_groups():
             assert float(_ign[:, 1].mean()) > 0.0, f"infield_grass facing down! ny={_ign[:,1].mean()}"
             ig_nor = np.tile(np.array([0.0, 1.0, 0.0], np.float32), (len(ig_pos), 3, 1))
             ig_uv = np.array(ig_uv, np.float64)
-            rng_ig = np.random.default_rng(123)
-            ig_img = np.zeros((128, 128, 4), np.uint8)
-            base_g = np.array([122, 162, 100], np.int16)
-            stripe = ((np.arange(128) // 16) % 2)[:, None, None] * 6 - 3
-            ig_img[:, :, :3] = np.clip(base_g + stripe + rng_ig.integers(-4, 5, size=(128, 128, 3)), 0, 255).astype(np.uint8)
-            ig_img[:, :, 3] = 255
-            ig_img = albedo_gain(ig_img, ig_pos, ["infield_grass_diamond"])
+            # 與甲子園天然草皮完全對齊的內野草皮貼圖（使用甲子園原廠草葉細節圖 × 有效反照率 [49, 55, 30]＋微割草條紋）
+            _ref_k = os.path.join(HERE, "ref_tex", "koshien_grass_512.png")
+            if os.path.exists(_ref_k):
+                from PIL import Image as _PILImg
+                _arr_k = np.array(_PILImg.open(_ref_k).convert("RGBA").resize((128, 128), _PILImg.LANCZOS), dtype=np.float32)
+                _g_k = _arr_k[:, :, 0]
+                _ratio_k = np.clip(_g_k / max(float(_g_k.mean()), 1.0), 0.72, 1.28)
+                stripe = ((np.arange(128) // 16) % 2).astype(np.float32)[:, None, None] * 4.5 - 2.25
+                ig_img = np.zeros((128, 128, 4), np.uint8)
+                ig_img[:, :, :3] = np.clip(_ratio_k[:, :, None] * np.array([49.0, 55.4, 29.8], np.float32)[None, None, :] + stripe, 0, 255).astype(np.uint8)
+                ig_img[:, :, 3] = 255
+            else:
+                rng_ig = np.random.default_rng(123)
+                ig_img = np.zeros((128, 128, 4), np.uint8)
+                stripe = ((np.arange(128) // 16) % 2)[:, None, None] * 4 - 2
+                ig_img[:, :, :3] = np.clip(np.array([49, 55, 30], np.int16) + stripe + rng_ig.integers(-3, 4, size=(128, 128, 3)), 0, 255).astype(np.uint8)
+                ig_img[:, :, 3] = 255
             out.append(dict(key="of_infield_grass", names=["infield_grass_diamond"], pos=ig_pos, norm=ig_nor, uv=ig_uv, img=ig_img, alpha=False))
             print(f"  [infield_grass] 已為 {stadiums.NAME} 加入投手丘周圍 MLB 內野草皮 ({len(ig_pos)} tris)")
         except Exception as _e:
