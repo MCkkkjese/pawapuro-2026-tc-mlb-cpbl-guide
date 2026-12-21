@@ -163,7 +163,7 @@ python3 scripts/core/build_photo_uniforms.py
    - **觀眾滿座**：統一升級至全遊戲原生最大範本 `SPECTTK.CHK`（**9,580 席／818 區塊**）。
    - **本後／兩側護網**：`KEEP` 保留 `backnet`、`backfence`、`kanaami0_1st_long_pawa`、`kanaami0_3rd_long_pawa`。
    - **停用 `shadow_obj`**：預設關閉（`USE_SHADOW=1` 才啟用），徹底消除 S2Arm GPU 巨大灰色拉伸三角形與彩虹天空破圖。
-3. 使用 `scripts/stadium_v2/optimize_all_atari.py` 反向解析 14 座可編輯 `C<STEM>.CHK`（`ATARI` 碰撞檔，`0-byte` 精準誤差），依真實 OBJ `-45°～+45°` 外野牆距離與高度等比例最佳化全壘打牆判定。
+3. 使用 `scripts/stadium_v2/optimize_all_atari.py` 反向解析 14 座可編輯 `C<STEM>.CHK`（`ATARI` 碰撞檔），依真實 OBJ `-54°～+54°` 外野牆距離與高度調整後，**完整重算 `10×1×10` 均勻空間網格分箱（Re-binning）並強制每格 32-byte 對齊**（徹底通過 Konami 開賽 19 角度射線檢測 `0 misses`、不卡死、不閃退、不穿牆）。
 4. 使用 `scripts/stadium_v2/patch_stadium_ui.py` 與 `patch_versus_st.py` 替換 `ORG_STD.CHK`、`CMP_BG_ST/SN*.CHK`、`ST_NAME_*.CHK` 與對戰選場頁 **`VERSUS_ST.CHK`**。
 5. 使用 `scripts/stadium_v2/offline_chk_verify.py` 可直接在 Blender EEVEE 離線 1:1 渲染 4 視角檢查，不用每次重開遊戲。
 
@@ -175,13 +175,16 @@ python3 optimize_all_atari.py
 python3 compact_rdb.py   # 壓縮並校驗 RES10.RDB，確保 bad 0
 ```
 
-### Step 5：白天藍天白雲＋外野城市天際線＋統一淺暖紅土
-- `scripts/stadium_v2/skybox.py`：動態貼合各球場真實外野半徑 `R`，白天畫出漸層 MLB 藍天＋OOTP 原始真實白雲＋抬高對比的城市天際線（`y=340..852`、`BLD_GAIN=0.30`），防止白天日光沖白。
-- `scripts/stadium_v2/unify_turf_dirt.py`：將本壘打者圈 `00_bbox.geo`、內野弧 `00_soil.geo`、投手丘 `08_mound_pawa.geo` 全部統一指向同一張紅土貼圖，並針對各球場隨機套用 **`G1～G3` 草皮＋`D1／D2／D4` 紅土**（日夜成對同色）。
+### Step 5：白天藍天白雲＋全 15 座芬威 360° 城市天際線＋統一淺暖紅土與柔和草皮
+- `scripts/stadium_v2/skybox.py`：全部 15 座球場統一以芬威波士頓 360° 藍天＋清晰城市天際線緊貼外野包圍（沒有 `p00` 天空槽的球場如大通球場亦會自動借外野槽繪製）。
+- `scripts/stadium_v2/inject_v2.py`：剔除 OOTP 原檔泛白的 `Groundcover_Sand_Smooth`，改用 **360° 朝上（`+Y`）暖紅土補地裙邊**（`r=65m～190m`、經 `albedo_gain` 壓暗對齊內野紅土）徹底補滿外野不規則角落與界外區黑洞。
+- `scripts/stadium_v2/unify_turf_dirt.py`：將本壘打者圈 `00_bbox.geo`、內野弧 `00_soil.geo`、投手丘 `08_mound_pawa.geo` 全部統一指向同一張紅土貼圖，並針對各球場隨機套用降飽和、不螢光的柔和淺草綠 **`G1～G3` ＋ `D1／D2／D4` 紅土**（日夜成對同色）。
 
-### Step 6：應援曲系統與常見 Bug 修復
+### Step 6：應援曲系統與 2026 名單同步重建
 - `scripts/core/build_cheers_v2.py`、`expand_table_b.py`：將 `TABLE_B` 擴充為 24 欄（7 隊各自獨立情境曲表）並實作 ARM64 路由器。
-- `scripts/core/sync_cheers_by_name.py`：以**球員姓名 1:1 精準比對**重建 `TABLE_A_EXT`（解決 2026 新名單改動 PID 後應援曲錯配、以及早年 `TABLE_A_EXT[94..114]` 誤播藍寅倫／林吳晉瑋應援曲的問題；成功配對 15 位中華隊＋45 位中職打者專屬個人曲，未收錄者回退各隊驗證嗆司曲），同時還原 `TABLE_B_EXT` `row 8`（出局）與 `row 13`（局中）為乾淨預設值，徹底根治三振曲與開場曲亂播。
+- `scripts/core/rebuild_cheers_2026.py`：直接讀取活體 2026 `SEN_SCS.CHK` 依真實姓名同步重建 `Music_Ouen.bnk`、`Music_Ouen.pck`（`1,613/1,613` 全數 48kHz 立體聲 PCM）與 `main.patched.bin`：
+  - **114 / 116 位**中華隊＋中職 6 隊打者皆 1:1 擁有專屬個人應援曲（94 原生槽＋20 位獨立複製 E1；中信兄弟、統一獅、味全龍、台鋼雄鷹、中華隊皆全員補齊），已被取代的舊球員自動清除。
+  - **`col 0..16`（日職 12 隊＋MLB 30 隊）100% 還原 Konami 原廠音效**，徹底根除對手（紅襪／MLB）上壘、出局、得分誤播中職情境曲的問題；`col 17..23`（中職 6 隊＋中華隊）各自獨立 56 組專屬情境曲。
 
 ---
 
