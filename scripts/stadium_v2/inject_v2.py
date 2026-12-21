@@ -191,7 +191,7 @@ def load_groups():
             _g_h = _arr_h[:, :, 0]
             _ratio_h = np.clip(_g_h / max(float(_g_h.mean()), 1.0), 0.72, 1.28)
             sk_img = np.zeros((128, 128, 4), np.uint8)
-            sk_img[:, :, :3] = np.clip(_ratio_h[:, :, None] * np.array([79.0, 59.2, 41.1], np.float32)[None, None, :], 0, 255).astype(np.uint8)
+            sk_img[:, :, :3] = np.clip(_ratio_h[:, :, None] * np.array([60.0, 45.0, 31.5], np.float32)[None, None, :], 0, 255).astype(np.uint8)
             sk_img[:, :, 3] = 255
         else:
             rng_sk = np.random.default_rng(77)
@@ -247,7 +247,7 @@ def load_groups():
                 _ratio_k = np.clip(_g_k / max(float(_g_k.mean()), 1.0), 0.72, 1.28)
                 stripe = ((np.arange(128) // 16) % 2).astype(np.float32)[:, None, None] * 4.5 - 2.25
                 ig_img = np.zeros((128, 128, 4), np.uint8)
-                ig_img[:, :, :3] = np.clip(_ratio_k[:, :, None] * np.array([49.0, 55.4, 29.8], np.float32)[None, None, :] + stripe, 0, 255).astype(np.uint8)
+                ig_img[:, :, :3] = np.clip(_ratio_k[:, :, None] * np.array([38.0, 43.0, 23.0], np.float32)[None, None, :] + stripe, 0, 255).astype(np.uint8)
                 ig_img[:, :, 3] = 255
             else:
                 rng_ig = np.random.default_rng(123)

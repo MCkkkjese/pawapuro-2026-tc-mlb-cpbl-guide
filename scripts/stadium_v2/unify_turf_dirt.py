@@ -47,13 +47,21 @@ DIRT_KEYS = (
     "08_mound_pawa", "09_mound", "12_mound",
 )
 
-# 原廠校準目標色（由 DKOSHIEN.CHK t8 與 DHIROSHIMA.CHK t93 實測抽出）
-KOSHIEN_MACRO_RGB = np.array([75.1, 84.9, 45.7], dtype=np.float32)
-HIROSHIMA_MACRO_RGB = np.array([96.0, 72.0, 50.0], dtype=np.float32)
+# 原廠校準目標色（保留甲子園草皮與廣島鯉魚紅土的精準色相比例，明度配合大聯盟球場白天強日照微壓 15% 避免過曝）
+KOSHIEN_MACRO_RGB = np.array([64.0, 72.5, 39.0], dtype=np.float32)
+HIROSHIMA_MACRO_RGB = np.array([81.5, 61.0, 42.5], dtype=np.float32)
+DETAIL_TARGET_MEAN = 140.0
 
 # 對應單層注入貼圖（of_warning_skirt / infield_grass_diamond）的有效表面反照率
-KOSHIEN_EFF_RGB = KOSHIEN_MACRO_RGB * (166.3 / 255.0)     # [49.0, 55.4, 29.8]
-HIROSHIMA_EFF_RGB = HIROSHIMA_MACRO_RGB * (209.8 / 255.0) # [79.0, 59.2, 41.1]
+KOSHIEN_EFF_RGB = np.array([38.0, 43.0, 23.0], dtype=np.float32)
+HIROSHIMA_EFF_RGB = np.array([60.0, 45.0, 31.5], dtype=np.float32)
+
+# 只處理保留的 15 座 MLB 球場（避免浪費時間與 RDB 空間）
+MLB_15_STEMS = {
+    "KOBE", "KURASHIKI", "MATSUYAMA", "IRIS", "UNIV",
+    "PFONE1", "PFONE2", "SCHOOL", "KASENJIKI", "DECK",
+    "MALL", "BLUE", "SHIMIN", "AZUMA", "PFONE4",
+}
 
 
 def load_ref_textures():
@@ -63,11 +71,13 @@ def load_ref_textures():
 
 
 def make_detail_img(ref_im: Image.Image, size: int) -> np.ndarray:
-    if ref_im.size != (size, size):
-        im = ref_im.resize((size, size), Image.LANCZOS)
-    else:
-        im = ref_im
-    return np.ascontiguousarray(np.array(im, dtype=np.uint8))
+    im = ref_im.resize((size, size), Image.LANCZOS) if ref_im.size != (size, size) else ref_im
+    arr = np.array(im, dtype=np.float32)
+    cur_mean = max(float(arr[:, :, 0].mean()), 1.0)
+    scale = DETAIL_TARGET_MEAN / cur_mean
+    arr[:, :, :3] = np.clip(arr[:, :, :3] * scale, 0, 255)
+    arr[:, :, 3] = 255
+    return np.ascontiguousarray(arr.astype(np.uint8))
 
 
 def make_tinted_surface(ref_im: Image.Image, target_rgb: np.ndarray, size: int, stripes: bool = False) -> np.ndarray:
@@ -182,6 +192,8 @@ def main():
     targets = []
     for nm, idx in sorted(n2i.items()):
         if (nm.startswith("D") or nm.startswith("N")) and nm.endswith(".CHK") and len(nm) <= 14:
+            if nm[1:-4] not in MLB_15_STEMS:
+                continue
             gsec, dec_sz, flg = struct.unpack_from("<IIB", rdi_dec, entries_off + idx * 9)
             if gsec >= rdblib.RES10_SECTOR_BASE and flg in (0x00, 0x20) and dec_sz > 2_000_000:
                 targets.append((nm, idx, gsec, dec_sz))
@@ -306,14 +318,17 @@ def main():
             arr = decode_bc7_tex(orig_bytes_snap, t, so, sz)
             mn = arr[:, :, :3].mean(axis=(0, 1))
             sd = arr[:, :, :3].std(axis=(0, 1))
-            if sd.max() < 6.0:
+            if sd.max() < 12.0:
                 t_full = dict(t, blob=sz, bh=struct.unpack_from("<I", orig_bytes_snap, t["chunk"] + 0xDC)[0])
-                # 舊版 of_warning_skirt (~[49, 36, 26])
-                if abs(mn[0] - 49.0) < 6.0 and abs(mn[1] - 35.5) < 6.0 and abs(mn[2] - 26.2) < 6.0:
+                # 舊版 (~[49, 36, 26]) 或前版 (~[79, 59, 41]) of_warning_skirt
+                is_old_skirt = abs(mn[0] - 49.0) < 6.0 and abs(mn[1] - 35.5) < 6.0 and abs(mn[2] - 26.2) < 6.0
+                is_prev_skirt = abs(mn[0] - 79.0) < 6.0 and abs(mn[1] - 59.2) < 6.0 and abs(mn[2] - 41.1) < 6.0
+                is_old_ig = abs(mn[0] - 31.7) < 6.0 and abs(mn[1] - 42.1) < 6.0 and abs(mn[2] - 26.0) < 6.0
+                is_prev_ig = abs(mn[0] - 49.0) < 6.0 and abs(mn[1] - 55.4) < 6.0 and abs(mn[2] - 29.8) < 6.0
+                if is_old_skirt or is_prev_skirt:
                     buf[so : so + sz] = get_surface_encoded("skirt", t_full, orig_bytes_snap)
                     skirt_upd += 1
-                # 舊版 infield_grass_diamond (~[32, 42, 26])
-                elif abs(mn[0] - 31.7) < 6.0 and abs(mn[1] - 42.1) < 6.0 and abs(mn[2] - 26.0) < 6.0:
+                elif is_old_ig or is_prev_ig:
                     buf[so : so + sz] = get_surface_encoded("ig", t_full, orig_bytes_snap)
                     ig_upd += 1
 
@@ -353,6 +368,16 @@ def main():
     os.replace(tmp_rdi, MOD_RDI)
 
     print(f"\nDONE! Applied Koshien grass + Hiroshima red dirt across {len(patched)} stadium CHKs in {time.time() - t0:.1f}s")
+    # 防呆檢查：若 RES10.RDB 超過 6.0 GB 自動壓縮，絕不允許超過 8 GiB（0x01000000 磁區）造成夜間球場閃退
+    rdb_sz = os.path.getsize(MOD_RDB)
+    print(f"RES10.RDB size: {rdb_sz / 1e9:.2f} GB")
+    if rdb_sz > 6_000_000_000:
+        print("Auto-compacting RES10.RDB to stay safely under 8 GiB limit...")
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(HERE, "compact_rdb.py")], check=True)
+        old_p = os.path.join(MOD_DIR, "RES10.RDB.old_uncompacted")
+        if os.path.exists(old_p):
+            os.remove(old_p)
 
 
 if __name__ == "__main__":
