@@ -107,44 +107,12 @@ def measure_wall_profile(obj_path: str, n_bins: int = 19):
 
 
 def optimize_one(raw: bytes, centers, dists, heights, label: str):
-    """將 ATARI 內外野界內牆面頂點平滑對齊 MLB 真實外野牆距離與牆高，並重算三角形法線。"""
-    cells, end_p, dims = parse_atari_cells(raw)
-    buf = bytearray(raw)
+    """將 ATARI 內外野界內牆面頂點平滑對齊 MLB 真實外野牆距離與牆高，並完整重算均勻空間網格分箱（Re-binning）。"""
+    cells, end_p, (nx, ny, nz) = parse_atari_cells(raw)
 
-    # 先找出原場地外野牆的平均基準距離（各角度 percentile 10）以便平滑比例縮放
+    # 先找出原場地外野牆的平均基準距離與高度
     orig_rs = []
-    orig_angs = []
-    for ci, p, v_off, nvtx, t_off, ntri, bmin, bmax in cells:
-        if nvtx == 0:
-            continue
-        for vi in range(nvtx):
-            x, y, z = struct.unpack_from("<3f", raw, v_off + vi * 16)
-            xm, ym, zm = x / 10.0, y / 10.0, -z / 10.0  # 公寸 → 公尺 (zm > 0 = 外野)
-            if ym > 0.6 and ym < 40.0 and zm > 50.0:
-                rm = math.hypot(xm, zm)
-                ang = math.degrees(math.atan2(xm, zm))
-                if 70.0 <= rm <= 165.0 and abs(ang) <= 47.0:
-                    orig_rs.append(rm)
-                    orig_angs.append(ang)
-    if not orig_rs:
-        return bytes(buf), 0, 0
-
-    orig_base_r = float(np.median(orig_rs))
-    # 找出全場地原來的牆頂高度基準 (y in [1.0, 20.0]m)
     orig_hs = []
-    for ci, p, v_off, nvtx, t_off, ntri, bmin, bmax in cells:
-        if nvtx == 0:
-            continue
-        for vi in range(nvtx):
-            x, y, z = struct.unpack_from("<3f", raw, v_off + vi * 16)
-            xm, ym, zm = x / 10.0, y / 10.0, -z / 10.0
-            if 1.0 <= ym <= 16.0 and zm > 60.0:
-                rm = math.hypot(xm, zm)
-                if 70.0 <= rm <= 160.0 and abs(math.degrees(math.atan2(xm, zm))) <= 47.0:
-                    orig_hs.append(ym)
-    orig_base_h = float(np.percentile(orig_hs, 75)) if orig_hs else 4.0
-
-    # 依各角度計算原場地每格真實外野牆距離 orig_r(ang)，避免右外野/中外野對位偏差！
     orig_by_bin = [[] for _ in centers]
     for ci, p, v_off, nvtx, t_off, ntri, bmin, bmax in cells:
         if nvtx == 0:
@@ -156,8 +124,19 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
                 rm = math.hypot(xm, zm)
                 ang = math.degrees(math.atan2(xm, zm))
                 if 70.0 <= rm <= 165.0 and abs(ang) <= 54.0:
+                    if zm > 50.0 and abs(ang) <= 47.0:
+                        orig_rs.append(rm)
                     bi = int(np.argmin(np.abs(centers - ang)))
                     orig_by_bin[bi].append(rm)
+            if 1.0 <= ym <= 16.0 and zm > 60.0:
+                rm = math.hypot(xm, zm)
+                if 70.0 <= rm <= 160.0 and abs(math.degrees(math.atan2(xm, zm))) <= 47.0:
+                    orig_hs.append(ym)
+    if not orig_rs:
+        return raw, 0, 0
+
+    orig_base_r = float(np.median(orig_rs))
+    orig_base_h = float(np.percentile(orig_hs, 75)) if orig_hs else 4.0
     orig_bin_r = np.array([float(np.percentile(b, 15)) if len(b) >= 3 else np.nan for b in orig_by_bin], np.float32)
     good_o = np.isfinite(orig_bin_r)
     if good_o.sum() >= 2:
@@ -165,61 +144,150 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
     else:
         orig_bin_r[:] = orig_base_r
 
+    def move_pt(pt):
+        x, y, z = pt
+        xm, ym, zm = x / 10.0, y / 10.0, -z / 10.0
+        rm = math.hypot(xm, zm)
+        ang = math.degrees(math.atan2(xm, zm)) if zm > 1.0 else 999.0
+        if 70.0 <= rm <= 165.0 and abs(ang) <= 54.0 and ym >= -0.5:
+            target_r = float(np.interp(ang, centers, dists))
+            target_h = float(np.interp(ang, centers, heights))
+            local_orig_r = float(np.interp(ang, centers, orig_bin_r))
+            scale_r = max(0.78, min(1.32, target_r / max(local_orig_r, 60.0)))
+            new_xm = xm * scale_r
+            new_zm = zm * scale_r
+            new_ym = ym
+            if 1.0 <= ym <= 18.0 and orig_base_h > 0.5:
+                scale_h = max(0.50, min(3.20, target_h / orig_base_h))
+                new_ym = max(1.0, min(18.0, ym * scale_h))
+            return (new_xm * 10.0, new_ym * 10.0, -new_zm * 10.0), True
+        return (x, y, z), False
+
+    # 1. 收集全場不重複三角形（以移動後的量化座標＋材質去重）並移動頂點＋重算法線
+    seen_tris = set()
+    all_tris = []
     moved_v = 0
     rebuilt_n = 0
+    g_min = np.array([1e9, 1e9, 1e9], np.float64)
+    g_max = np.array([-1e9, -1e9, -1e9], np.float64)
+
     for ci, p, v_off, nvtx, t_off, ntri, bmin, bmax in cells:
-        if nvtx == 0:
+        if nvtx == 0 or ntri == 0:
             continue
-        changed = set()
-        pts_m = []
+        verts = []
+        v_moved = []
         for vi in range(nvtx):
-            o = v_off + vi * 16
-            x, y, z = struct.unpack_from("<3f", buf, o)
-            xm, ym, zm = x / 10.0, y / 10.0, -z / 10.0
-            rm = math.hypot(xm, zm)
-            ang = math.degrees(math.atan2(xm, zm)) if zm > 1.0 else 999.0
-            if 70.0 <= rm <= 165.0 and abs(ang) <= 54.0 and ym >= -0.5:
-                target_r = float(np.interp(ang, centers, dists))
-                target_h = float(np.interp(ang, centers, heights))
-                local_orig_r = float(np.interp(ang, centers, orig_bin_r))
-                scale_r = max(0.78, min(1.32, target_r / max(local_orig_r, 60.0)))
-                new_xm = xm * scale_r
-                new_zm = zm * scale_r
-                new_ym = ym
-                if 1.0 <= ym <= 18.0 and orig_base_h > 0.5:
-                    scale_h = max(0.50, min(3.20, target_h / orig_base_h))
-                    new_ym = max(1.0, min(18.0, ym * scale_h))
-                nx_d, ny_d, nz_d = new_xm * 10.0, new_ym * 10.0, -new_zm * 10.0
-                struct.pack_into("<3f", buf, o, nx_d, ny_d, nz_d)
-                changed.add(vi)
+            pt = struct.unpack_from("<3f", raw, v_off + vi * 16)
+            npt, ch = move_pt(pt)
+            verts.append(npt)
+            v_moved.append(ch)
+            if ch:
                 moved_v += 1
-                pts_m.append((nx_d, ny_d, nz_d))
-            else:
-                pts_m.append((x, y, z))
+        for ti in range(ntri):
+            to = t_off + ti * 32
+            i0, i1, i2, mat_id = struct.unpack_from("<4H", raw, to)
+            if max(i0, i1, i2) >= nvtx:
+                continue
+            p0, p1, p2 = verts[i0], verts[i1], verts[i2]
+            key = (
+                round(p0[0], 2), round(p0[1], 2), round(p0[2], 2),
+                round(p1[0], 2), round(p1[1], 2), round(p1[2], 2),
+                round(p2[0], 2), round(p2[1], 2), round(p2[2], 2),
+                mat_id,
+            )
+            if key in seen_tris:
+                continue
+            seen_tris.add(key)
+            old_n = struct.unpack_from("<3f", raw, to + 16)
+            nx_n, ny_n, nz_n = old_n
+            if v_moved[i0] or v_moved[i1] or v_moved[i2]:
+                a0 = np.array(p0, np.float64)
+                a1 = np.array(p1, np.float64)
+                a2 = np.array(p2, np.float64)
+                n = np.cross(a1 - a0, a2 - a0)
+                ln = np.linalg.norm(n)
+                if ln > 1e-6:
+                    n /= ln
+                    if np.dot(n, np.array(old_n, np.float64)) < 0:
+                        n = -n
+                    nx_n, ny_n, nz_n = float(n[0]), float(n[1]), float(n[2])
+                    rebuilt_n += 1
+            for pt in (p0, p1, p2):
+                g_min = np.minimum(g_min, pt)
+                g_max = np.maximum(g_max, pt)
+            all_tris.append((p0, p1, p2, mat_id, (nx_n, ny_n, nz_n)))
 
-        # 注意：不可覆寫 cell 的 hdr_f6 或全場 0x24..0x3C！
-        # ATARI 的 cell bbox 是嚴格的均勻空間網格切分（非頂點包圍盒），
-        # 若改成重疊的頂點 AABB，遊戲 DDA 射線步進會在相鄰格子間無窮迴圈導致開賽卡死。
-        if changed and ntri > 0:
-            for ti in range(ntri):
-                to = t_off + ti * 32
-                i0, i1, i2, mat_id = struct.unpack_from("<4H", buf, to)
-                if (i0 in changed or i1 in changed or i2 in changed) and max(i0, i1, i2) < nvtx:
-                    p0 = np.array(pts_m[i0], np.float64)
-                    p1 = np.array(pts_m[i1], np.float64)
-                    p2 = np.array(pts_m[i2], np.float64)
-                    n = np.cross(p1 - p0, p2 - p0)
-                    ln = np.linalg.norm(n)
-                    if ln > 1e-6:
-                        n /= ln
-                        old_n = np.array(struct.unpack_from("<3f", buf, to + 16), np.float64)
-                        if np.dot(n, old_n) < 0:
-                            n = -n
-                        struct.pack_into("<3f", buf, to + 16, float(n[0]), float(n[1]), float(n[2]))
-                        rebuilt_n += 1
+    # 2. 依原版均勻網格結構重建 (nx × ny × nz)，略加 2.0 公寸邊距確保不壓線
+    orig_gmin = np.array(struct.unpack_from("<3f", raw, 0x24), np.float64)
+    orig_gmax = np.array(struct.unpack_from("<3f", raw, 0x30), np.float64)
+    gmin = np.minimum(orig_gmin, g_min - 2.0)
+    gmax = np.maximum(orig_gmax, g_max + 2.0)
+    dx = (gmax[0] - gmin[0]) / max(1, nx)
+    dy = (gmax[1] - gmin[1]) / max(1, ny)
+    dz = (gmax[2] - gmin[2]) / max(1, nz)
 
-    assert len(buf) == len(raw)
-    return bytes(buf), moved_v, rebuilt_n
+    # 3. 將每個三角形分派到其 AABB 覆蓋的每一個均勻網格 cell（順序：iz 外層、iy 中層、ix 內層，與原版完全一致）
+    cell_tris = [[] for _ in range(nx * ny * nz)]
+    for tri in all_tris:
+        p0, p1, p2, mat_id, nrm = tri
+        tmin_x = min(p0[0], p1[0], p2[0]) - 0.5
+        tmax_x = max(p0[0], p1[0], p2[0]) + 0.5
+        tmin_z = min(p0[2], p1[2], p2[2]) - 0.5
+        tmax_z = max(p0[2], p1[2], p2[2]) + 0.5
+        ix0 = max(0, min(nx - 1, int(math.floor((tmin_x - gmin[0]) / dx))))
+        ix1 = max(0, min(nx - 1, int(math.floor((tmax_x - gmin[0]) / dx))))
+        iz0 = max(0, min(nz - 1, int(math.floor((tmin_z - gmin[2]) / dz))))
+        iz1 = max(0, min(nz - 1, int(math.floor((tmax_z - gmin[2]) / dz))))
+        for iz in range(iz0, iz1 + 1):
+            for iy in range(ny):
+                for ix in range(ix0, ix1 + 1):
+                    ci = (iz * ny + iy) * nx + ix
+                    cell_tris[ci].append(tri)
+
+    # 4. 序列化為完整合法的 CHK + ATARI 二進位
+    out = bytearray(raw[:0x40])
+    struct.pack_into("<6f", out, 0x24,
+                     float(gmin[0]), float(gmin[1]), float(gmin[2]),
+                     float(gmax[0]), float(gmax[1]), float(gmax[2]))
+
+    for iz in range(nz):
+        for iy in range(ny):
+            for ix in range(nx):
+                ci = (iz * ny + iy) * nx + ix
+                cbmin = (gmin[0] + ix * dx, gmin[1] + iy * dy, gmin[2] + iz * dz)
+                cbmax = (gmin[0] + (ix + 1) * dx, gmin[1] + (iy + 1) * dy, gmin[2] + (iz + 1) * dz)
+                tris = cell_tris[ci]
+                vmap = {}
+                vlist = []
+                tlist = []
+                for p0, p1, p2, mat_id, nrm in tris:
+                    idxs = []
+                    for pt in (p0, p1, p2):
+                        vk = (round(pt[0], 4), round(pt[1], 4), round(pt[2], 4))
+                        vi = vmap.get(vk)
+                        if vi is None:
+                            vi = len(vlist)
+                            vmap[vk] = vi
+                            vlist.append(pt)
+                        idxs.append(vi)
+                    tlist.append((idxs[0], idxs[1], idxs[2], mat_id, nrm))
+                out += struct.pack("<6fII",
+                                   float(cbmin[0]), float(cbmin[1]), float(cbmin[2]),
+                                   float(cbmax[0]), float(cbmax[1]), float(cbmax[2]),
+                                   len(vlist), 0)
+                for vx, vy, vz in vlist:
+                    out += struct.pack("<3fI", float(vx), float(vy), float(vz), 0)
+                out += struct.pack("<4I", 2, 2, 0, len(tlist))
+                for i0, i1, i2, mat_id, (nnx, nny, nnz) in tlist:
+                    out += struct.pack("<4HII4f", i0, i1, i2, mat_id, 0, 0, nnx, nny, nnz, 1.0)
+
+    # 補上 0xff 結尾旗標 + 0xcc 對齊 + CHUNKEND（與原版 100% 一致）
+    out += b"\xff" + b"\xcc" * 15 + b"CHUNKEND" + b"\x00" * 8
+    total_len = len(out)
+    struct.pack_into("<I", out, 0x0C, total_len)
+    struct.pack_into("<II", out, 0x18, total_len - 0x20, total_len - 0x3F)
+
+    return bytes(out), moved_v, rebuilt_n
 
 
 def main():
