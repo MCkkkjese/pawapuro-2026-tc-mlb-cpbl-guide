@@ -280,6 +280,9 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
                 out += struct.pack("<4I", 2, 2, 0, len(tlist))
                 for i0, i1, i2, mat_id, (nnx, nny, nnz) in tlist:
                     out += struct.pack("<4HII4f", i0, i1, i2, mat_id, 0, 0, nnx, nny, nnz, 1.0)
+                # 關鍵：Konami ATARI 解析器要求每個 cell 嚴格 32-byte 對齊！
+                if len(out) % 32 != 0:
+                    out += b"\x00" * (32 - (len(out) % 32))
 
     # 補上 0xff 結尾旗標 + 0xcc 對齊 + CHUNKEND（與原版 100% 一致）
     out += b"\xff" + b"\xcc" * 15 + b"CHUNKEND" + b"\x00" * 8
