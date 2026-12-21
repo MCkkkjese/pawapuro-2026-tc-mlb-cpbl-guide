@@ -71,21 +71,19 @@ def skyline_mask(a):
 
 
 def groups(night=False):
-    """每座球場都保留四面的藍天＋城市天際線；若該球場模型沒有 city view（no_skyline / sky_src / 缺圖），
-    直接自動改用芬威球場（Boston）的 sky_box_day / sky_box_night！"""
+    """全部 15 座 MLB 球場統一使用芬威球場（Boston）的 360° 藍天＋清晰城市天際線（city view）包圍！"""
     res = []
-    use_sky = SKY
-    use_sky_n = SKY_N
     fenway_day = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/sky_box_day"
     if not os.path.isdir(fenway_day):
         fenway_day = os.path.join(stadiums.S["src"], "..", "..", "Fenway_Park", "Fenway_Park_2003", "sky_box_day")
-    if (stadiums.S.get("sky_src") or stadiums.S.get("no_skyline")
-            or not os.path.exists(os.path.join(use_sky, "xp.webp"))):
-        if os.path.exists(os.path.join(fenway_day, "xp.webp")):
-            use_sky = fenway_day
-            use_sky_n = fenway_day.replace("sky_box_day", "sky_box_night")
-        else:
-            return res
+    if os.path.exists(os.path.join(fenway_day, "xp.webp")):
+        use_sky = fenway_day
+        use_sky_n = fenway_day.replace("sky_box_day", "sky_box_night")
+    elif os.path.exists(os.path.join(SKY, "xp.webp")):
+        use_sky = SKY
+        use_sky_n = SKY_N
+    else:
+        return res
     c = np.array([CX, 0, CZ], np.float32)
     up = np.array([0, 1, 0], np.float32)
     for name, d, u in SIDES:
