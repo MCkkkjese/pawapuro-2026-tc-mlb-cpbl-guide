@@ -217,19 +217,28 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
                 g_max = np.maximum(g_max, pt)
             all_tris.append((p0, p1, p2, mat_id, (nx_n, ny_n, nz_n)))
 
-    # 2. 依原版均勻網格結構重建 (nx × ny × nz)，略加 2.0 公寸邊距確保不壓線
-    orig_gmin = np.array(struct.unpack_from("<3f", raw, 0x24), np.float64)
-    orig_gmax = np.array(struct.unpack_from("<3f", raw, 0x30), np.float64)
-    gmin = np.minimum(orig_gmin, g_min - 2.0)
-    gmax = np.maximum(orig_gmax, g_max + 2.0)
+    # 2. 嚴格保留原版均勻網格邊界 (orig_gmin..orig_gmax)，絕不偏移任何內野格子！
+    gmin = np.array(struct.unpack_from("<3f", raw, 0x24), np.float64)
+    gmax = np.array(struct.unpack_from("<3f", raw, 0x30), np.float64)
     dx = (gmax[0] - gmin[0]) / max(1, nx)
     dy = (gmax[1] - gmin[1]) / max(1, ny)
     dz = (gmax[2] - gmin[2]) / max(1, nz)
 
-    # 3. 將每個三角形分派到其 AABB 覆蓋的每一個均勻網格 cell（順序：iz 外層、iy 中層、ix 內層，與原版完全一致）
+    # 3. 保留所有內野格子（iz >= 6，約 z >= -43.8m 至本壘後方）100% 原封不動，確保內野手操作與物理零影響！
+    #    僅針對外野格子（iz <= 5）進行頂點移動與均勻網格重新分箱，且移動後頂點嚴格限制於 orig_gmin..orig_gmax 內。
+    infield_iz_start = max(1, int(nz * 0.6))
     cell_tris = [[] for _ in range(nx * ny * nz)]
     for tri in all_tris:
         p0, p1, p2, mat_id, nrm = tri
+        # Clamp vertices strictly inside original grid bounds
+        def _cl(pt):
+            return (
+                max(float(gmin[0]) + 0.5, min(float(gmax[0]) - 0.5, pt[0])),
+                max(float(gmin[1]) + 0.5, min(float(gmax[1]) - 0.5, pt[1])),
+                max(float(gmin[2]) + 0.5, min(float(gmax[2]) - 0.5, pt[2])),
+            )
+        p0, p1, p2 = _cl(p0), _cl(p1), _cl(p2)
+        tri = (p0, p1, p2, mat_id, nrm)
         tmin_x = min(p0[0], p1[0], p2[0]) - 0.5
         tmax_x = max(p0[0], p1[0], p2[0]) + 0.5
         tmin_z = min(p0[2], p1[2], p2[2]) - 0.5
@@ -238,22 +247,28 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
         ix1 = max(0, min(nx - 1, int(math.floor((tmax_x - gmin[0]) / dx))))
         iz0 = max(0, min(nz - 1, int(math.floor((tmin_z - gmin[2]) / dz))))
         iz1 = max(0, min(nz - 1, int(math.floor((tmax_z - gmin[2]) / dz))))
-        for iz in range(iz0, iz1 + 1):
+        for iz in range(iz0, min(iz1 + 1, infield_iz_start)):
             for iy in range(ny):
                 for ix in range(ix0, ix1 + 1):
                     ci = (iz * ny + iy) * nx + ix
                     cell_tris[ci].append(tri)
 
-    # 4. 序列化為完整合法的 CHK + ATARI 二進位
+    # 4. 序列化為完整合法的 CHK + ATARI 二進位：iz < infield_iz_start 用重分箱外野，iz >= infield_iz_start 原封不動複製原版位元組！
     out = bytearray(raw[:0x40])
-    struct.pack_into("<6f", out, 0x24,
-                     float(gmin[0]), float(gmin[1]), float(gmin[2]),
-                     float(gmax[0]), float(gmax[1]), float(gmax[2]))
+    # 預先算出原版每個 cell 的原始位元組切片 (含 32-byte 對齊)
+    orig_cell_slices = {}
+    for ci, p, v_off, nvtx, t_off, ntri, bmin, bmax in cells:
+        end = t_off + ntri * 32
+        aligned_end = (end + 31) & ~31
+        orig_cell_slices[ci] = raw[p:aligned_end]
 
     for iz in range(nz):
         for iy in range(ny):
             for ix in range(nx):
                 ci = (iz * ny + iy) * nx + ix
+                if iz >= infield_iz_start:
+                    out += orig_cell_slices[ci]
+                    continue
                 cbmin = (gmin[0] + ix * dx, gmin[1] + iy * dy, gmin[2] + iz * dz)
                 cbmax = (gmin[0] + (ix + 1) * dx, gmin[1] + (iy + 1) * dy, gmin[2] + (iz + 1) * dz)
                 tris = cell_tris[ci]

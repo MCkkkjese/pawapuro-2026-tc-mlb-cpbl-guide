@@ -194,8 +194,57 @@ def load_groups():
         out.append(dict(key="of_skirt", names=["of_warning_skirt"], pos=sk_pos, norm=sk_nor, uv=sk_uv, img=sk_img, alpha=False))
     except Exception as _e:
         print("  [of_skirt] skip:", _e)
-    # 優先序：外野補地裙邊、天空盒 cityview、透明看板文字（Image*）最優先，其次依面數
-    out.sort(key=lambda x: (0 if (x["key"] == "of_skirt" or x["key"].startswith("sky:") or (x["alpha"] and any("image" in n.lower() for n in x["names"]))) else 1, -len(x["pos"])))
+    # MLB 內野鑽石草皮（針對原版為黑土全紅土內野的 6 座球場：洋基/道奇/甲骨文/花旗/教士/金鶯）
+    # 在投手丘周圍鋪上標準大聯盟內野草皮（保留投手丘圓形紅土 r=3.1m 與一二三壘跑壘道／內野守備紅土弧）
+    ALL_DIRT_MLB = {"yankee", "dodger", "oracle", "citi", "petco", "camden"}
+    if stadiums.NAME in ALL_DIRT_MLB:
+        try:
+            # 鑽石中心 = 投手丘 (0, -18.44m)，外框為菱形 (半對角線 15.2m)，內挖半徑 3.1m 投手丘紅土圓
+            cx_m, cz_m = 0.0, -18.44
+            r_in_m, half_d, y_ig = 3.1, 15.2, 0.015
+            n_ig = 64
+            ig_pos, ig_uv = [], []
+            for i in range(n_ig):
+                a0 = 2.0 * math.pi * i / n_ig
+                a1 = 2.0 * math.pi * (i + 1) / n_ig
+                def _diamond_pt(ang):
+                    ca, sa = math.cos(ang), math.sin(ang)
+                    # L1 範數菱形：|dx| + |dz| = half_d
+                    r_d = half_d / (abs(ca) + abs(sa))
+                    return cx_m + r_d * ca, cz_m + r_d * sa
+                ix0, iz0 = cx_m + r_in_m * math.cos(a0), cz_m + r_in_m * math.sin(a0)
+                ix1, iz1 = cx_m + r_in_m * math.cos(a1), cz_m + r_in_m * math.sin(a1)
+                ox0, oz0 = _diamond_pt(a0)
+                ox1, oz1 = _diamond_pt(a1)
+                p00 = [ix0, y_ig, iz0]; p01 = [ox0, y_ig, oz0]
+                p11 = [ox1, y_ig, oz1]; p10 = [ix1, y_ig, iz1]
+                # 確保法線朝上 (+Y)
+                tri1 = [p00, p01, p11]
+                if np.cross(np.array(tri1[1]) - np.array(tri1[0]), np.array(tri1[2]) - np.array(tri1[0]))[1] < 0:
+                    ig_pos.append([p00, p11, p01]); ig_uv.append([[ix0/16, iz0/16], [ox1/16, oz1/16], [ox0/16, oz0/16]])
+                    ig_pos.append([p00, p10, p11]); ig_uv.append([[ix0/16, iz0/16], [ix1/16, iz1/16], [ox1/16, oz1/16]])
+                else:
+                    ig_pos.append([p00, p01, p11]); ig_uv.append([[ix0/16, iz0/16], [ox0/16, oz0/16], [ox1/16, oz1/16]])
+                    ig_pos.append([p00, p11, p10]); ig_uv.append([[ix0/16, iz0/16], [ox1/16, oz1/16], [ix1/16, iz1/16]])
+            ig_pos = np.array(ig_pos, np.float32)
+            _ign = np.cross(ig_pos[:, 1] - ig_pos[:, 0], ig_pos[:, 2] - ig_pos[:, 0])
+            assert float(_ign[:, 1].mean()) > 0.0, f"infield_grass facing down! ny={_ign[:,1].mean()}"
+            ig_nor = np.tile(np.array([0.0, 1.0, 0.0], np.float32), (len(ig_pos), 3, 1))
+            ig_uv = np.array(ig_uv, np.float64)
+            rng_ig = np.random.default_rng(123)
+            ig_img = np.zeros((128, 128, 4), np.uint8)
+            base_g = np.array([122, 162, 100], np.int16)
+            stripe = ((np.arange(128) // 16) % 2)[:, None, None] * 6 - 3
+            ig_img[:, :, :3] = np.clip(base_g + stripe + rng_ig.integers(-4, 5, size=(128, 128, 3)), 0, 255).astype(np.uint8)
+            ig_img[:, :, 3] = 255
+            ig_img = albedo_gain(ig_img, ig_pos, ["infield_grass_diamond"])
+            out.append(dict(key="of_infield_grass", names=["infield_grass_diamond"], pos=ig_pos, norm=ig_nor, uv=ig_uv, img=ig_img, alpha=False))
+            print(f"  [infield_grass] 已為 {stadiums.NAME} 加入投手丘周圍 MLB 內野草皮 ({len(ig_pos)} tris)")
+        except Exception as _e:
+            print("  [infield_grass] skip:", _e)
+
+    # 優先序：外野補地裙邊、內野草皮、天空盒 cityview、透明看板文字（Image*）最優先，其次依面數
+    out.sort(key=lambda x: (0 if (x["key"] in ("of_skirt", "of_infield_grass") or x["key"].startswith("sky:") or (x["alpha"] and any("image" in n.lower() for n in x["names"]))) else 1, -len(x["pos"])))
     return out
 
 
@@ -859,7 +908,7 @@ def build():
     nsunk = ndrop = 0
     for g in groups:
         p = g["pos"]
-        if g["key"].startswith("sky_") or len(p) == 0: continue
+        if g["key"] in ("of_skirt", "of_infield_grass") or g["key"].startswith("sky_") or len(p) == 0: continue
         n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]); a = np.linalg.norm(n, axis=1)
         flat = (np.abs(n[:, 1]) > 0.9 * np.maximum(a, 1e-9)) & (p[..., 1].max(1) < 0.3)
         # 內野（離本壘 40m 內）貼地平面＝場地 logo 貼花，貼圖會對錯成看板碎片（Target 本壘旁）→ 直接刪掉，地面由遊戲自己畫

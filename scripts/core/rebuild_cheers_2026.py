@@ -418,13 +418,17 @@ def main():
     for i, (pid, e1, e2, e3) in enumerate(padded_ta):
         struct.pack_into("<4I", data, expand_table_b.TABLE_A_EXT_VA + i * 16, pid, e1, e2, e3)
 
-    # 組裝 17 x 24 TABLE_B_EXT：col 0..16 全原廠，col 17..23 各自獨立情境曲
+    # 組裝 17 x 24 TABLE_B_EXT：col 0..16 全原廠；col 17..23 保留開場/上壘/勝利/局間獨立情境曲，
+    # 而 Row 8 (出局)、Row 9、Row 15 因引擎呼叫 vtable+0xc8 (守備方!) 會導致對手進攻時狂播我方得分歌／出局歌，一律還原原廠乾淨音效！
     for row in range(17):
         for col in range(17):
             eid = orig_tb[row * 17 + col]
             struct.pack_into("<I", data, expand_table_b.TABLE_B_EXT_VA + (row * 24 + col) * 4, eid)
         for col in range(17, 24):
-            eid = new_event_map.get((row, col), orig_tb[row * 17 + 16])
+            if row in (8, 9, 15):
+                eid = orig_tb[row * 17 + 16]
+            else:
+                eid = new_event_map.get((row, col), orig_tb[row * 17 + 16])
             struct.pack_into("<I", data, expand_table_b.TABLE_B_EXT_VA + (row * 24 + col) * 4, eid)
 
     tmp = MAIN_PATH + ".tmp"
