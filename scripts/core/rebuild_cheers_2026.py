@@ -147,10 +147,12 @@ def main():
                     print(f"  [中信兄弟] {nm:6s} pid={pid} -> (無個人MP3，改播兄弟嗆司曲)")
 
     native_selected = ct_entries + cpbl_with_mp3
-    assert len(native_selected) <= build_cheers.TABLE_A_CNT, (
-        f"Too many personal songs ({len(native_selected)}) for native 94 slots!"
+    assert len(native_selected) <= expand_table_b.TABLE_A_EXT_CNT, (
+        f"Too many personal songs ({len(native_selected)}) for 120 TABLE_A_EXT slots!"
     )
-    print(f"  原生 94 槽個人應援曲: WBC={len(ct_entries)} + CPBL={len(cpbl_with_mp3)} = {len(native_selected)} / 94 (零複製 E1！)")
+    base_slots = min(len(native_selected), build_cheers.TABLE_A_CNT)
+    extra_cnt = len(native_selected) - base_slots
+    print(f"  個人應援曲總數: WBC={len(ct_entries)} + CPBL={len(cpbl_with_mp3)} = {len(native_selected)} 人（原生 94 槽={base_slots} + 獨立複製 E1={extra_cnt}）")
     print(f"  其餘無個人 MP3 打者 (改播該隊專屬嗆司曲): {len(cpbl_fallback)} 人")
 
     # 準備各隊嗆司曲池
@@ -247,9 +249,10 @@ def main():
         pool_cursor += 1
     assert pool_cursor <= len(ta_pool), f"ta_pool overflow: {pool_cursor} > {len(ta_pool)}"
 
-    # 指派原生 TABLE_A 槽位 (0..len(native_selected)-1)
+    # 指派原生 TABLE_A 槽位 (0..base_slots-1)
     team_e2_e3 = {}
-    for slot_i, pl in enumerate(native_selected):
+    for slot_i in range(base_slots):
+        pl = native_selected[slot_i]
         bat_wid = bat_wids[slot_i]
         c_list = [mp for _, mp in team_chances.get(pl["team"], [])] or [pl["mp3"]]
         _, e1, e2, e3 = orig_ta[slot_i]
@@ -303,12 +306,21 @@ def main():
     new_event_map = expand_table_b.clone_hirc_events_for_expanded_cols(
         bnk, orig_tb, events, actions, objs, sound_offs, ext_sit_mp3_to_wid, SILENT_WID
     )
+    extra_bat_wids = [bat_wids[i] for i in range(base_slots, len(native_selected))]
+    extra_e1_ids = (
+        expand_table_b.clone_hirc_e1_events_for_extra_players(bnk, orig_ta[0][1], extra_bat_wids, SILENT_WID)
+        if extra_bat_wids else []
+    )
 
     # 驗證 BNK HIRC 完整性
     v_events, v_actions, v_objs, _ = build_cheers.parse_bnk_hirc(bnk)
     for (r, c), new_eid in new_event_map.items():
         assert new_eid in v_events
         vp, _ = build_cheers.get_event_layer_sounds(new_eid, v_events, v_actions, v_objs)
+        assert len(vp) >= 1
+    for new_e1 in extra_e1_ids:
+        assert new_e1 in v_events
+        vp, _ = build_cheers.get_event_layer_sounds(new_e1, v_events, v_actions, v_objs)
         assert len(vp) >= 1
 
     os.makedirs(OUT_SND, exist_ok=True)
@@ -385,11 +397,16 @@ def main():
     print("\n=== [4/4] 更新 main.patched.bin 的 TABLE_A_EXT (120 格) 與 TABLE_B_EXT (24 欄) ===")
     data = bytearray(open(MAIN_PATH, "rb").read())
 
-    # 組裝 TABLE_A_EXT：先放全部原生個人曲，再放無個人 MP3 打者（播該隊專屬嗆司曲 e3），依 pid 升冪排序
+    # 組裝 TABLE_A_EXT：先放全部原生個人曲 + 額外獨立複製 E1 個人曲，再放無個人 MP3 打者（播該隊專屬嗆司曲 e3），依 pid 升冪排序
     ta_rows = []
-    for slot_i, pl in enumerate(native_selected):
+    for slot_i in range(base_slots):
+        pl = native_selected[slot_i]
         _, e1, e2, e3 = orig_ta[slot_i]
         ta_rows.append((pl["pid"], e1, e2, e3))
+    for k, slot_i in enumerate(range(base_slots, len(native_selected))):
+        pl = native_selected[slot_i]
+        e2, e3 = team_e2_e3[pl["team"]]
+        ta_rows.append((pl["pid"], extra_e1_ids[k], e2, e3))
     used_pids = {r[0] for r in ta_rows}
     for pl in cpbl_fallback:
         if pl["pid"] not in used_pids and len(ta_rows) < expand_table_b.TABLE_A_EXT_CNT:
