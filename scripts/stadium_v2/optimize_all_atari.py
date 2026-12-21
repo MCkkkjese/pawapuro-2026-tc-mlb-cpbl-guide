@@ -167,8 +167,6 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
 
     moved_v = 0
     rebuilt_n = 0
-    g_min = np.array([1e9, 1e9, 1e9], np.float64)
-    g_max = np.array([-1e9, -1e9, -1e9], np.float64)
     for ci, p, v_off, nvtx, t_off, ntri, bmin, bmax in cells:
         if nvtx == 0:
             continue
@@ -199,16 +197,9 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
             else:
                 pts_m.append((x, y, z))
 
-        # 關鍵修復：重算本 cell 的 AABB (bbox_min / bbox_max)，徹底杜絕空間網格漏判導致球穿透全壘打牆！
-        pts_arr = np.array(pts_m, np.float64)
-        cmin = pts_arr.min(axis=0)
-        cmax = pts_arr.max(axis=0)
-        g_min = np.minimum(g_min, cmin)
-        g_max = np.maximum(g_max, cmax)
-        if changed:
-            struct.pack_into("<6f", buf, p, float(cmin[0]), float(cmin[1]), float(cmin[2]),
-                             float(cmax[0]), float(cmax[1]), float(cmax[2]))
-
+        # 注意：不可覆寫 cell 的 hdr_f6 或全場 0x24..0x3C！
+        # ATARI 的 cell bbox 是嚴格的均勻空間網格切分（非頂點包圍盒），
+        # 若改成重疊的頂點 AABB，遊戲 DDA 射線步進會在相鄰格子間無窮迴圈導致開賽卡死。
         if changed and ntri > 0:
             for ti in range(ntri):
                 to = t_off + ti * 32
@@ -226,11 +217,6 @@ def optimize_one(raw: bytes, centers, dists, heights, label: str):
                             n = -n
                         struct.pack_into("<3f", buf, to + 16, float(n[0]), float(n[1]), float(n[2]))
                         rebuilt_n += 1
-
-    # 同步更新 ATARI 全場 header bbox (0x24..0x3C)
-    if np.all(np.isfinite(g_min)) and g_min[0] < 1e8:
-        struct.pack_into("<6f", buf, 0x24, float(g_min[0]), float(g_min[1]), float(g_min[2]),
-                         float(g_max[0]), float(g_max[1]), float(g_max[2]))
 
     assert len(buf) == len(raw)
     return bytes(buf), moved_v, rebuilt_n
