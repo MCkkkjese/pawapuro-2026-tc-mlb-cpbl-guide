@@ -1,0 +1,2203 @@
+{
+  "schema_version": "mlb30_v1",
+  "generated_at": "2026-12-29 12:27:49",
+  "table_b_54_plan": {
+    "target_va": "0x5A56000",
+    "target_va_int": 94724096,
+    "segment": ".data (0x5051000..0x5D1F2A8)",
+    "empty_region_verified": "0x5A56000..0x5A58000 (8,192 B, all-zero, 0 ADRP refs, 0 u32/u64 ptr refs, 0 overlap with t30/patch_*)",
+    "rows": 17,
+    "cols": 54,
+    "row_stride_bytes": 216,
+    "row_stride_hex": "0xD8",
+    "total_bytes": 3672,
+    "end_va": "0x5A56E58",
+    "single_4kb_page": true,
+    "col_layout": {
+      "0..11": "NPB 12 隊原廠（100% 不動）",
+      "12..16": "通用 / MLB Fallback（100% 不動）",
+      "17..23": "中職 6 隊＋中華隊（100% 不動）",
+      "24..34": "MLB Group 1 (FLAG_SCSR 6..16, runtime_team_id 0xfb..0x105: LAD..TEX)",
+      "35..49": "MLB Group 2 (FLAG_ATB 0..14, runtime_team_id 0x112..0x120: SEA..MIA)",
+      "50..53": "MLB Group 3 (FLAG_JPN 0..3, runtime_team_id 0x121..0x124: WSH..CHW)"
+    },
+    "router_patch_notes": {
+      "group1_0xfb_0x105": "0x2e68c28: 0xf5..0xfa 維持 18,19,20,17,21,22；新增 0xfb..0x105 -> w0 - 0xfb + 24 (Col 24..34)",
+      "group2_0x112_0x120": "0x4BFA640 (15×int32 LUT): 改填 [35, 36, ..., 49]",
+      "group3_0x121_0x124": "0x2D9C200: 改為 w0 - 0x121 + 50 (Col 50..53)",
+      "table_b_32_code_sites": "全部 32 處 ADRP+ADD 指向 0x5CAF410+row*0x60 改寫為 ADRP 0x5A56000 + ADD #(row*0xD8)"
+    }
+  },
+  "qa_summary": {
+    "total_teams": 30,
+    "total_wems": 150,
+    "unique_sha256_count": 150,
+    "all_unique": true,
+    "total_wem_bytes": 280519092,
+    "total_wem_mb": 267.52,
+    "clipping_issues": [],
+    "silence_issues": []
+  },
+  "teams": [
+    {
+      "abbr": "LAD",
+      "display_abbr": "LAD",
+      "zh": "洛杉磯道奇",
+      "short": "道奇",
+      "tid": 3025,
+      "runtime_team_id": 251,
+      "runtime_team_id_hex": "0xfb",
+      "col": 24,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 6,
+      "signature": "Dodger Stadium Dieter Ruehle 管風琴 + 全壘打汽笛 + I Love L.A.",
+      "wem_ids": {
+        "opening": 900010001,
+        "hr": 900010002,
+        "rally": 900010003,
+        "strikeout": 900010004,
+        "victory": 900010005
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAD/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAD/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAD/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAD/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAD/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -19.6,
+          "max_db": -4.1,
+          "wem_bytes": 2496052,
+          "sha256": "e4f055439d138aea46423260371dcc6c545d970be2e29c2eac78d4650e21bfdc",
+          "source_title": "Dieter Ruehle Organ Action - Dodger Stadium - 8/11/24",
+          "source_url": "https://www.youtube.com/watch?v=NdHNcO-uK_A"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.7,
+          "max_db": -7.5,
+          "wem_bytes": 1728052,
+          "sha256": "0e1d0cf204b33e8b605a6181c399422f778522dc430a449e02f8e145ab241b55",
+          "source_title": "Los Angeles Dodgers 2025 Home Run Horn",
+          "source_url": "https://www.youtube.com/watch?v=Fnmojg4yurc"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.4,
+          "max_db": -2.7,
+          "wem_bytes": 2016052,
+          "sha256": "47708bb3358884788ea8d8de8f26ca0548cc3047580ddac495f7e93332d0b526",
+          "source_title": "Dieter Ruehle Organ Action - Dodger Stadium - 8/11/24",
+          "source_url": "https://www.youtube.com/watch?v=NdHNcO-uK_A"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.3,
+          "max_db": -7.7,
+          "wem_bytes": 806452,
+          "sha256": "d3c78ef0e7e81f487f672e75f728b020ed839ee3f6ffe092e59b66a0f9ad32e2",
+          "source_title": "Los Angeles Dodgers 2025 Home Run Horn (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=Fnmojg4yurc"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -18.1,
+          "max_db": -3.6,
+          "wem_bytes": 2304052,
+          "sha256": "9d1071e71129485ad0833329d187ba40573c6acb771afc66c00122609a09e2a8",
+          "source_title": "Front row - Dodgers win - I Love LA !   7/29/2023",
+          "source_url": "https://www.youtube.com/watch?v=rGqBaWK7dIg"
+        }
+      }
+    },
+    {
+      "abbr": "NYY",
+      "display_abbr": "NYY",
+      "zh": "紐約洋基",
+      "short": "洋基",
+      "tid": 3007,
+      "runtime_team_id": 252,
+      "runtime_team_id_hex": "0xfc",
+      "col": 25,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 7,
+      "signature": "Yankee Stadium 管風琴 + 全壘打汽笛 + PC Richard 三振哨音 + New York, New York",
+      "wem_ids": {
+        "opening": 900010006,
+        "hr": 900010007,
+        "rally": 900010008,
+        "strikeout": 900010009,
+        "victory": 900010010
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYY/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYY/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYY/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYY/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYY/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.5,
+          "max_db": -5.4,
+          "wem_bytes": 2496052,
+          "sha256": "2cb66777a4d3a21fe497069637da102976288dc8da2dbb0f0292a3b0bebcf82a",
+          "source_title": "“Kalinka” On The Organ By Islanders/Yankees Organist Paul Cartier",
+          "source_url": "https://www.youtube.com/watch?v=udQtsNYtfns"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.0,
+          "max_db": -6.4,
+          "wem_bytes": 1728052,
+          "sha256": "6fb304d7c745af5f7696c1ae4b635e9ecbbc75ef4ff07ecb6f4ca3da0cf2a7e8",
+          "source_title": "New York Yankees 2025 Home Run Siren",
+          "source_url": "https://www.youtube.com/watch?v=MpPqaVCUhSM"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.6,
+          "max_db": -5.7,
+          "wem_bytes": 2016052,
+          "sha256": "5f929f79326e65c414d9a4a4f4cf4081d5bbc183eed8f239e325a5a5bc1c6134",
+          "source_title": "“Kalinka” On The Organ By Islanders/Yankees Organist Paul Cartier",
+          "source_url": "https://www.youtube.com/watch?v=udQtsNYtfns"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -22.1,
+          "max_db": -7.7,
+          "wem_bytes": 806452,
+          "sha256": "98ee8665b1aaa89f6f9e8c97c7667db676c4dd6e54837f78e0bdbe5e415e2f5f",
+          "source_title": "MLB Yankees Strikeout Whistle (PC Richard & Son)",
+          "source_url": "https://www.youtube.com/watch?v=_-p5J3CEVu4"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -18.9,
+          "max_db": -4.8,
+          "wem_bytes": 2304052,
+          "sha256": "77a93d28332bba29b0d4cf2fdb602f43f54711d0c6fc268c849e02c003f26e19",
+          "source_title": "New York, New York(Sinatra) Yankees Win Game 1 London Series 2019 29/06/19",
+          "source_url": "https://www.youtube.com/watch?v=J6P5fENrYaM"
+        }
+      }
+    },
+    {
+      "abbr": "BOS",
+      "display_abbr": "BOS",
+      "zh": "波士頓紅襪",
+      "short": "紅襪",
+      "tid": 3112,
+      "runtime_team_id": 253,
+      "runtime_team_id_hex": "0xfd",
+      "col": 26,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 8,
+      "signature": "Fenway Park Josh Kantor 管風琴 + Sweet Caroline + 芬威全壘打歡呼",
+      "wem_ids": {
+        "opening": 900010011,
+        "hr": 900010012,
+        "rally": 900010013,
+        "strikeout": 900010014,
+        "victory": 900010015
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BOS/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BOS/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BOS/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BOS/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BOS/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -19.1,
+          "max_db": -5.6,
+          "wem_bytes": 2496052,
+          "sha256": "7399436b5c33ee0fb0e2367b4f71b3d52a7f5b23426868b5e154455d0a9aa0f0",
+          "source_title": "Take Me Out To The Ballgame, By Red Sox Organist Josh Kantor",
+          "source_url": "https://www.youtube.com/watch?v=cY1LlTbOyt8"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -19.3,
+          "max_db": -5.8,
+          "wem_bytes": 1728052,
+          "sha256": "2dba26e20432b0fd3dafa39da29070f0b47c0c6a546d5df52129985bcafdcaf6",
+          "source_title": "Red Sox homer four straight times",
+          "source_url": "https://www.youtube.com/watch?v=cjF6xiXbITY"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -17.1,
+          "max_db": -4.5,
+          "wem_bytes": 2016052,
+          "sha256": "05436492cb0ff9aa1753ba554da959a0578f7475b6058c3fcb94e838d9a68b1c",
+          "source_title": "When someone plays Sweet Caroline in a Boston Subway",
+          "source_url": "https://www.youtube.com/watch?v=ZTXD4kpbATI"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.6,
+          "max_db": -6.9,
+          "wem_bytes": 806452,
+          "sha256": "36551c9fcf2defd375303d9d9707b2aa8f7bedb2bd85654e6f803d7cf128483e",
+          "source_title": "Red Sox homer four straight times (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=cjF6xiXbITY"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -18.8,
+          "max_db": -3.1,
+          "wem_bytes": 2304052,
+          "sha256": "a4737ea01fc34a37e77be0bdb4204d57012157dfa6e0ba95b466838bf874cbb3",
+          "source_title": "When someone plays Sweet Caroline in a Boston Subway",
+          "source_url": "https://www.youtube.com/watch?v=ZTXD4kpbATI"
+        }
+      }
+    },
+    {
+      "abbr": "HOU",
+      "display_abbr": "HOU",
+      "zh": "休士頓太空人",
+      "short": "太空人",
+      "tid": 3017,
+      "runtime_team_id": 254,
+      "runtime_team_id_hex": "0xfe",
+      "col": 27,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 9,
+      "signature": "Minute Maid Park 火車汽笛 + 太空人球場管風琴",
+      "wem_ids": {
+        "opening": 900010016,
+        "hr": 900010017,
+        "rally": 900010018,
+        "strikeout": 900010019,
+        "victory": 900010020
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/HOU/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/HOU/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/HOU/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/HOU/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/HOU/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -19.6,
+          "max_db": -1.5,
+          "wem_bytes": 2496052,
+          "sha256": "6f05e3806f1ddabcabef12898cd7cba09b6371320bfddc79f9750037dc3af28e",
+          "source_title": "Jim Connors Astros Organ 5/14/2010",
+          "source_url": "https://www.youtube.com/watch?v=WeS8Nq6B2wk"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -19.7,
+          "max_db": -6.1,
+          "wem_bytes": 1728052,
+          "sha256": "1d2494ebe26494c1c5e36bc2b14cc92ca7393d25d41e909863dfe913efda4040",
+          "source_title": "2 Minutes of the Houston Astros Having the Loudest Crowd in Sports History!",
+          "source_url": "https://www.youtube.com/watch?v=U0BCF6Xy_g4"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.9,
+          "max_db": -1.5,
+          "wem_bytes": 2016052,
+          "sha256": "618e41f4f7f0bc2e41a0b11c248c18f9aedc68226b8f9580fdda9919f036f3dd",
+          "source_title": "Jim Connors Astros Organ 5/14/2010",
+          "source_url": "https://www.youtube.com/watch?v=WeS8Nq6B2wk"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.5,
+          "max_db": -5.3,
+          "wem_bytes": 806452,
+          "sha256": "ca1d6786185b7ef52dbee80170afd7376074cc122e39eafe53b7caf3092350c4",
+          "source_title": "2 Minutes of the Houston Astros Having the Loudest Crowd in Sports History! (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=U0BCF6Xy_g4"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -21.3,
+          "max_db": -2.4,
+          "wem_bytes": 2304052,
+          "sha256": "005ac99ce0bcdcb99b2e1a483c46847b38ddef5b8929018f4b807a933c3f6eec",
+          "source_title": "Jim Connors Astros Organ 5/14/2010",
+          "source_url": "https://www.youtube.com/watch?v=WeS8Nq6B2wk"
+        }
+      }
+    },
+    {
+      "abbr": "SD",
+      "display_abbr": "SD",
+      "zh": "聖地牙哥教士",
+      "short": "教士",
+      "tid": 3059,
+      "runtime_team_id": 255,
+      "runtime_team_id_hex": "0xff",
+      "col": 28,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 10,
+      "signature": "Petco Park 港口霧號 + Bobby Cressey 管風琴",
+      "wem_ids": {
+        "opening": 900010021,
+        "hr": 900010022,
+        "rally": 900010023,
+        "strikeout": 900010024,
+        "victory": 900010025
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SD/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SD/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SD/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SD/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SD/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -20.8,
+          "max_db": -1.5,
+          "wem_bytes": 2496052,
+          "sha256": "6fc880127022f2354f9cf783fb1231fff74b97a0c5b2717fa5afc06a0dc3fdd9",
+          "source_title": "Bobby Cressey plays the organ for the Padres",
+          "source_url": "https://www.youtube.com/watch?v=JkF4V-f1-wY"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -19.1,
+          "max_db": -8.0,
+          "wem_bytes": 1728052,
+          "sha256": "256a1914ef0cd7bceb40782ab3ffd7b223ef4a1947c852a368a4c3c0a9ee4d50",
+          "source_title": "San Diego Padres Home Run Horn 2026",
+          "source_url": "https://www.youtube.com/watch?v=cLAGfjHWHFw"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -20.7,
+          "max_db": -1.5,
+          "wem_bytes": 2016052,
+          "sha256": "ce9eeae90fc1e4bd6896b6e3f1cbc7dca157dfa25fe126427e0cb896e1affd44",
+          "source_title": "Bobby Cressey plays the organ for the Padres",
+          "source_url": "https://www.youtube.com/watch?v=JkF4V-f1-wY"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.0,
+          "max_db": -8.3,
+          "wem_bytes": 806452,
+          "sha256": "0b961aaaf0d680c919ef84f9202a2e5730c5fb33b7658067fa51c50c4f2d4901",
+          "source_title": "San Diego Padres Home Run Horn 2026 (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=cLAGfjHWHFw"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -20.7,
+          "max_db": -1.5,
+          "wem_bytes": 2304052,
+          "sha256": "992ebbd3a1ee22da0a9fa774e97e632acc5902a0d86925dbdbf2b116985f5987",
+          "source_title": "Bobby Cressey plays the organ for the Padres",
+          "source_url": "https://www.youtube.com/watch?v=JkF4V-f1-wY"
+        }
+      }
+    },
+    {
+      "abbr": "NYM",
+      "display_abbr": "NYM",
+      "zh": "紐約大都會",
+      "short": "大都會",
+      "tid": 3145,
+      "runtime_team_id": 256,
+      "runtime_team_id_hex": "0x100",
+      "col": 29,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 11,
+      "signature": "Citi Field 全壘打大蘋果汽笛 + 大都會管風琴應援",
+      "wem_ids": {
+        "opening": 900010026,
+        "hr": 900010027,
+        "rally": 900010028,
+        "strikeout": 900010029,
+        "victory": 900010030
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYM/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYM/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYM/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYM/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/NYM/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.3,
+          "max_db": -4.9,
+          "wem_bytes": 2496052,
+          "sha256": "36337a2bc54596ddf7a00a45af9539ae30e9c758eed32a27be9f1a390c893b7d",
+          "source_title": "New York Mets Organ Chants 2022",
+          "source_url": "https://www.youtube.com/watch?v=njS2RnMNRoY"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.1,
+          "max_db": -2.0,
+          "wem_bytes": 1728052,
+          "sha256": "5f95024df345d4e2ad4ace832466bbe470844ba72dda0a9259b7e6826e32c3ed",
+          "source_title": "New York Mets home run song at Citi Field",
+          "source_url": "https://www.youtube.com/watch?v=PATM81Jo50k"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.8,
+          "max_db": -4.7,
+          "wem_bytes": 2016052,
+          "sha256": "024895675f12067c71feb8df0edc260c74ffdf354e769b6b2a6053f40025e86c",
+          "source_title": "New York Mets Organ Chants 2022",
+          "source_url": "https://www.youtube.com/watch?v=njS2RnMNRoY"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.3,
+          "max_db": -4.2,
+          "wem_bytes": 806452,
+          "sha256": "422c67025f8495419ea1be7a7a3b08ffe4cd22131654dd47ad6589069ce77d7c",
+          "source_title": "New York Mets home run song at Citi Field (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=PATM81Jo50k"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -16.2,
+          "max_db": -1.5,
+          "wem_bytes": 2304052,
+          "sha256": "5ac0602311e4ae73ba542cebbdb2d5bc10700feab3678581f951e5eb46ebb1a0",
+          "source_title": "New York Mets Organ Chants 2022",
+          "source_url": "https://www.youtube.com/watch?v=njS2RnMNRoY"
+        }
+      }
+    },
+    {
+      "abbr": "PHI",
+      "display_abbr": "PHI",
+      "zh": "費城費城人",
+      "short": "費城人",
+      "tid": 3016,
+      "runtime_team_id": 257,
+      "runtime_team_id_hex": "0x101",
+      "col": 30,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 12,
+      "signature": "Citizens Bank Park 自由鐘全壘打鐘聲 + 費城人管風琴",
+      "wem_ids": {
+        "opening": 900010031,
+        "hr": 900010032,
+        "rally": 900010033,
+        "strikeout": 900010034,
+        "victory": 900010035
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PHI/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PHI/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PHI/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PHI/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PHI/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.5,
+          "max_db": -6.9,
+          "wem_bytes": 2496052,
+          "sha256": "7ae6a2c3957f475ec464d698f3d2be476fa5c8aa8d0925e5077dde576bb9865d",
+          "source_title": "Phillies Organ Chant Animation With real sound",
+          "source_url": "https://www.youtube.com/watch?v=-RxMb0Dv7jI"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -20.5,
+          "max_db": -9.1,
+          "wem_bytes": 1728052,
+          "sha256": "b09e2d2246187ce4b291f4b6e3c686e6783cf3f8ab3816b98186c9dc5069a587",
+          "source_title": "Philadelphia Phillies 2004 Home Run Bell",
+          "source_url": "https://www.youtube.com/watch?v=cSdunrYweSg"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.3,
+          "max_db": -6.7,
+          "wem_bytes": 2016052,
+          "sha256": "3d854b56272c7523c832e062bce62bf153337d9b8ff59cbcea1c36f6c1fa785d",
+          "source_title": "Phillies Organ Chant Animation With real sound",
+          "source_url": "https://www.youtube.com/watch?v=-RxMb0Dv7jI"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.7,
+          "max_db": -8.3,
+          "wem_bytes": 806452,
+          "sha256": "6b25f37548f90db7a5a2f366a7e2b439254027761d514ab87d49d41047624839",
+          "source_title": "Philadelphia Phillies 2004 Home Run Bell (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=cSdunrYweSg"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -18.9,
+          "max_db": -6.6,
+          "wem_bytes": 2304052,
+          "sha256": "1f77111cfc48401c57807b9bba75f9c8e9a9cc183b69eac2a61dd0873a564c5e",
+          "source_title": "Phillies Organ Chant Animation With real sound",
+          "source_url": "https://www.youtube.com/watch?v=-RxMb0Dv7jI"
+        }
+      }
+    },
+    {
+      "abbr": "ATL",
+      "display_abbr": "ATL",
+      "zh": "亞特蘭大勇士",
+      "short": "勇士",
+      "tid": 3014,
+      "runtime_team_id": 258,
+      "runtime_team_id_hex": "0x102",
+      "col": 31,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 13,
+      "signature": "Truist Park 戰斧助威鼓聲 (Tomahawk Chop) + 全壘打汽笛 + 勇士管風琴",
+      "wem_ids": {
+        "opening": 900010036,
+        "hr": 900010037,
+        "rally": 900010038,
+        "strikeout": 900010039,
+        "victory": 900010040
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ATL/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ATL/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ATL/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ATL/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ATL/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.6,
+          "max_db": -1.5,
+          "wem_bytes": 2496052,
+          "sha256": "127eae6d4ba8376559c218bcd9c937b277fab66abf91fb4811ccfc3325c975a3",
+          "source_title": "“True Love Ways”. The Braves Organist’s Batting Practice Song of the Game - August 7, 2024",
+          "source_url": "https://www.youtube.com/watch?v=uMcUmcp5hyY"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -19.4,
+          "max_db": -6.0,
+          "wem_bytes": 1728052,
+          "sha256": "513e3ae47217b5204704efe1a02e8e3bc0e8580c47e6afd7136c007b41e351ec",
+          "source_title": "Atlanta Braves 2026 Home Run Siren",
+          "source_url": "https://www.youtube.com/watch?v=usbzZFna_G8"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.5,
+          "max_db": -2.9,
+          "wem_bytes": 2016052,
+          "sha256": "e1b91ab42ea395a6e8c05c131984343c19689aa7fc7c578b32a5b65c0be1baf2",
+          "source_title": "SD@ATL: Cox directs Tomahawk chop at SunTrust Park",
+          "source_url": "https://www.youtube.com/watch?v=d-efJvUbsow"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.9,
+          "max_db": -6.6,
+          "wem_bytes": 806452,
+          "sha256": "38c23124a0cf376202429c82e4a5b0b6ca5bb63a576263dfe92232a8542ebd11",
+          "source_title": "Atlanta Braves 2026 Home Run Siren (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=usbzZFna_G8"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.8,
+          "max_db": -1.7,
+          "wem_bytes": 2304052,
+          "sha256": "9050cc6749fc37006e42f9a73d4a8b486efa6cd233e83b6a15e599deb059ecd3",
+          "source_title": "SD@ATL: Cox directs Tomahawk chop at SunTrust Park",
+          "source_url": "https://www.youtube.com/watch?v=d-efJvUbsow"
+        }
+      }
+    },
+    {
+      "abbr": "BAL",
+      "display_abbr": "BAL",
+      "zh": "巴爾的摩金鶯",
+      "short": "金鶯",
+      "tid": 3069,
+      "runtime_team_id": 259,
+      "runtime_team_id_hex": "0x103",
+      "col": 32,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 14,
+      "signature": "Camden Yards 全壘打汽笛 + Seven Nation Army 滿場大合唱",
+      "wem_ids": {
+        "opening": 900010041,
+        "hr": 900010042,
+        "rally": 900010043,
+        "strikeout": 900010044,
+        "victory": 900010045
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BAL/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BAL/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BAL/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BAL/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/BAL/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -19.8,
+          "max_db": -7.9,
+          "wem_bytes": 2496052,
+          "sha256": "900724a2c300e8db687bf397a26ac9507bb6e97bebeebe09c2a927cc43907dac",
+          "source_title": "2014 ALDS Game 1: Orioles vs Tigers (Seven Nation Army Chant) [HD]",
+          "source_url": "https://www.youtube.com/watch?v=FGK_J-la6L4"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.3,
+          "max_db": -7.3,
+          "wem_bytes": 1728052,
+          "sha256": "2366975f6cbcfcd129d363a4caeb0d66808ef7b0d2db57b2e4bb4b40b6ac7a9a",
+          "source_title": "Baltimore Orioles 2022 Home Run Siren",
+          "source_url": "https://www.youtube.com/watch?v=_YVB2Y3nnMI"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.9,
+          "max_db": -7.3,
+          "wem_bytes": 2016052,
+          "sha256": "1e328df9f49eef6e0458835aaf1580b14a38a0d27adea6b3f96996ca2103df25",
+          "source_title": "2014 ALDS Game 1: Orioles vs Tigers (Seven Nation Army Chant) [HD]",
+          "source_url": "https://www.youtube.com/watch?v=FGK_J-la6L4"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.7,
+          "max_db": -8.1,
+          "wem_bytes": 806452,
+          "sha256": "7c888ca7295ae0a3923bf1cf76db8d773370ecf6d6211ab1a0a0a5ee0b25474e",
+          "source_title": "Baltimore Orioles 2022 Home Run Siren (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=_YVB2Y3nnMI"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.0,
+          "max_db": -7.1,
+          "wem_bytes": 2304052,
+          "sha256": "27b6c22f3edb88fbcf363039026915ded13535c8baa12dff830e9fff7d03c1ab",
+          "source_title": "2014 ALDS Game 1: Orioles vs Tigers (Seven Nation Army Chant) [HD]",
+          "source_url": "https://www.youtube.com/watch?v=FGK_J-la6L4"
+        }
+      }
+    },
+    {
+      "abbr": "CHC",
+      "display_abbr": "CHC",
+      "zh": "芝加哥小熊",
+      "short": "小熊",
+      "tid": 3104,
+      "runtime_team_id": 260,
+      "runtime_team_id_hex": "0x104",
+      "col": 33,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 15,
+      "signature": "Wrigley Field 傳統管風琴 + Go Cubs Go 勝利合唱",
+      "wem_ids": {
+        "opening": 900010046,
+        "hr": 900010047,
+        "rally": 900010048,
+        "strikeout": 900010049,
+        "victory": 900010050
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHC/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHC/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHC/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHC/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHC/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.2,
+          "max_db": -3.5,
+          "wem_bytes": 2496052,
+          "sha256": "50074d0db8ebb286ce523cfc04f5512a68f7c6b5dffd7585154ed628f3454fb4",
+          "source_title": "Sounds of Wrigley Organ Music 2",
+          "source_url": "https://www.youtube.com/watch?v=-zHUHHwOOjA"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.6,
+          "max_db": -3.5,
+          "wem_bytes": 1728052,
+          "sha256": "b620b26e283037cf8d4804187de9f159d5f9026d8f32d045b1fd99925f840481",
+          "source_title": "Chicago Cubs Home Run Song at Wrigley Field",
+          "source_url": "https://www.youtube.com/watch?v=la6PclS-3_U"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.2,
+          "max_db": -5.6,
+          "wem_bytes": 2016052,
+          "sha256": "99fab56d25f797f47224e2566cff82fe6e8fb95c5fa308893c6853dd01e8884a",
+          "source_title": "\"Go Cubs Go\" at Wrigley Field",
+          "source_url": "https://www.youtube.com/watch?v=PBTUUOIgPGw"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.1,
+          "max_db": -4.5,
+          "wem_bytes": 806452,
+          "sha256": "0a8a918aac8598aa5afc4eec2b912082fcdc9f38a8939a1ca6197dd19d6b9a13",
+          "source_title": "Chicago Cubs Home Run Song at Wrigley Field (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=la6PclS-3_U"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.3,
+          "max_db": -5.3,
+          "wem_bytes": 2304052,
+          "sha256": "9acf1ec481e5f511cdd24c2dace897670473ceb285f5388c9adcc551416b6290",
+          "source_title": "\"Go Cubs Go\" at Wrigley Field",
+          "source_url": "https://www.youtube.com/watch?v=PBTUUOIgPGw"
+        }
+      }
+    },
+    {
+      "abbr": "TEX",
+      "display_abbr": "TEX",
+      "zh": "德州遊騎兵",
+      "short": "遊騎兵",
+      "tid": 8500,
+      "runtime_team_id": 261,
+      "runtime_team_id_hex": "0x105",
+      "col": 34,
+      "flag_chk": "FLAG_SCSR.CHK",
+      "flag_idx": 16,
+      "signature": "Globe Life Field 全壘打汽笛 + 德州球場管風琴",
+      "wem_ids": {
+        "opening": 900010051,
+        "hr": 900010052,
+        "rally": 900010053,
+        "strikeout": 900010054,
+        "victory": 900010055
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TEX/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TEX/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TEX/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TEX/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TEX/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -17.3,
+          "max_db": -1.5,
+          "wem_bytes": 2496052,
+          "sha256": "4bbe557e354a3224c9bde581e0faceb2cab20b440fb793fde5a7e88691c565df",
+          "source_title": "Texas Rangers organ music is back at Globe life field 4/6/26",
+          "source_url": "https://www.youtube.com/watch?v=s1AWeurCDqE"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -17.0,
+          "max_db": -4.5,
+          "wem_bytes": 1728052,
+          "sha256": "b31f049279fc5525e33c6974d0468429e8a4925eaf8f54474248fb86b9df9c29",
+          "source_title": "Texas Rangers 2020 Home Run Song",
+          "source_url": "https://www.youtube.com/watch?v=1Xnjar4GC8M"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.1,
+          "max_db": -1.5,
+          "wem_bytes": 2016052,
+          "sha256": "073668a4c6737fab49365ebdf11bb1ac89be9f6bfa27074f232c781b8f6f63be",
+          "source_title": "Texas Rangers organ music is back at Globe life field 4/6/26",
+          "source_url": "https://www.youtube.com/watch?v=s1AWeurCDqE"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -17.9,
+          "max_db": -6.3,
+          "wem_bytes": 806452,
+          "sha256": "1717174798fda9576701d0c0b902986f0ea20332181168a557986820b9f64aed",
+          "source_title": "Texas Rangers 2020 Home Run Song (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=1Xnjar4GC8M"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -17.4,
+          "max_db": -1.5,
+          "wem_bytes": 2304052,
+          "sha256": "5b8e62f81bc0d7b590e4348fe1b216c8a58c00b00c8ab76853d2b42d3c12ee3a",
+          "source_title": "Texas Rangers organ music is back at Globe life field 4/6/26",
+          "source_url": "https://www.youtube.com/watch?v=s1AWeurCDqE"
+        }
+      }
+    },
+    {
+      "abbr": "SEA",
+      "display_abbr": "SEA",
+      "zh": "西雅圖水手",
+      "short": "水手",
+      "tid": 1508,
+      "runtime_team_id": 274,
+      "runtime_team_id_hex": "0x112",
+      "col": 35,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 0,
+      "signature": "T-Mobile Park 水手全壘打汽笛 + Jeff Liffmann 球場管風琴",
+      "wem_ids": {
+        "opening": 900010056,
+        "hr": 900010057,
+        "rally": 900010058,
+        "strikeout": 900010059,
+        "victory": 900010060
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SEA/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SEA/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SEA/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SEA/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SEA/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.7,
+          "max_db": -6.4,
+          "wem_bytes": 2496052,
+          "sha256": "e1135eda2f0564111878fe63e40028f012f899b2f897ebf2ef649ff585df44f0",
+          "source_title": "11 Apr 2026: Jeff Liffmann Organ Action",
+          "source_url": "https://www.youtube.com/watch?v=7JjOIc3p2ag"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.3,
+          "max_db": -10.5,
+          "wem_bytes": 1728052,
+          "sha256": "391405f052128f154746620410d8d114ce4ebf970a28adc6c474b56c371e21ee",
+          "source_title": "Seattle Mariners 2026 Home Run Horn",
+          "source_url": "https://www.youtube.com/watch?v=Vx5otLwgb0c"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -15.4,
+          "max_db": -2.2,
+          "wem_bytes": 2016052,
+          "sha256": "9170b0212517ad57975a1905f42c688494101ea7c2d71eb9853c6ed224a11f88",
+          "source_title": "11 Apr 2026: Jeff Liffmann Organ Action",
+          "source_url": "https://www.youtube.com/watch?v=7JjOIc3p2ag"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.3,
+          "max_db": -10.4,
+          "wem_bytes": 806452,
+          "sha256": "a49b8ef1cc07b079c8bdfbc6d6b81f316b38e4fc355f2799af15ac77256ffe11",
+          "source_title": "Seattle Mariners 2026 Home Run Horn (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=Vx5otLwgb0c"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -16.3,
+          "max_db": -3.4,
+          "wem_bytes": 2304052,
+          "sha256": "d1aa8d190a0e56ea7220610fa9434b7e7e48a1bc8593046b5cb01ea56755866e",
+          "source_title": "11 Apr 2026: Jeff Liffmann Organ Action",
+          "source_url": "https://www.youtube.com/watch?v=7JjOIc3p2ag"
+        }
+      }
+    },
+    {
+      "abbr": "TOR",
+      "display_abbr": "TOR",
+      "zh": "多倫多藍鳥",
+      "short": "藍鳥",
+      "tid": 1514,
+      "runtime_team_id": 275,
+      "runtime_team_id_hex": "0x113",
+      "col": 36,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 1,
+      "signature": "Rogers Centre 藍鳥全壘打霧號 + OK Blue Jays 主場應援",
+      "wem_ids": {
+        "opening": 900010061,
+        "hr": 900010062,
+        "rally": 900010063,
+        "strikeout": 900010064,
+        "victory": 900010065
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TOR/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TOR/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TOR/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TOR/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TOR/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -20.6,
+          "max_db": -6.9,
+          "wem_bytes": 2496052,
+          "sha256": "c11a5d35d4c769781f42f5f70321b3a8c8f329632d764d5f165c463e1aeac316",
+          "source_title": "Ok Blue Jays Song w/ Lyrics",
+          "source_url": "https://www.youtube.com/watch?v=qag6w_Tp50A"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -16.8,
+          "max_db": -7.6,
+          "wem_bytes": 1728052,
+          "sha256": "269aeb21244e65c1df2e34418d7edf58a15c8e383fc334d1cf7be90518444c46",
+          "source_title": "TORONTO BLUE JAYS HOME RUN HORN 2026",
+          "source_url": "https://www.youtube.com/watch?v=bAJk-SSaANs"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.4,
+          "max_db": -4.9,
+          "wem_bytes": 2016052,
+          "sha256": "fad46d633ad835ff03a40f759c0735c78559147ab4daf9607ca4b3cf1a6aa0df",
+          "source_title": "Ok Blue Jays Song w/ Lyrics",
+          "source_url": "https://www.youtube.com/watch?v=qag6w_Tp50A"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -16.2,
+          "max_db": -7.6,
+          "wem_bytes": 806452,
+          "sha256": "648ce0785428ee74ac2662286e810b4281cda4785310e097e9f5fe493820a68c",
+          "source_title": "TORONTO BLUE JAYS HOME RUN HORN 2026 (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=bAJk-SSaANs"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.2,
+          "max_db": -4.3,
+          "wem_bytes": 2304052,
+          "sha256": "7d5595600169f0cdfe924bdafa2742795931b791f102fb5d7decd8bcc46dbe70",
+          "source_title": "Ok Blue Jays Song w/ Lyrics",
+          "source_url": "https://www.youtube.com/watch?v=qag6w_Tp50A"
+        }
+      }
+    },
+    {
+      "abbr": "CLE",
+      "display_abbr": "CLE",
+      "zh": "克里夫蘭守護者",
+      "short": "守護者",
+      "tid": 1511,
+      "runtime_team_id": 276,
+      "runtime_team_id_hex": "0x114",
+      "col": 37,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 2,
+      "signature": "Progressive Field 全壘打汽笛 + John Adams 經典大鼓助威",
+      "wem_ids": {
+        "opening": 900010066,
+        "hr": 900010067,
+        "rally": 900010068,
+        "strikeout": 900010069,
+        "victory": 900010070
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CLE/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CLE/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CLE/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CLE/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CLE/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.4,
+          "max_db": -4.8,
+          "wem_bytes": 2496052,
+          "sha256": "17196e52058a95c90851a74cc3f7ec2105de9e10d31d6733f3ed05f4e6622a39",
+          "source_title": "VR 360: John Adams fires up crowd",
+          "source_url": "https://www.youtube.com/watch?v=lApP8IJZ7aM"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.2,
+          "max_db": -7.9,
+          "wem_bytes": 1728052,
+          "sha256": "9ed7339d72c5aab3fd653bc3bffd3b1909846b5a7c2856066fdb55b3023b77f3",
+          "source_title": "Cleveland Guardians 2026 Home Run Siren",
+          "source_url": "https://www.youtube.com/watch?v=yMmifgprxsU"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.3,
+          "max_db": -3.5,
+          "wem_bytes": 2016052,
+          "sha256": "2c5cf49b99f79cec57365079ab90b81e9bb385b89e54a87e55f763040650612f",
+          "source_title": "VR 360: John Adams fires up crowd",
+          "source_url": "https://www.youtube.com/watch?v=lApP8IJZ7aM"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.0,
+          "max_db": -9.0,
+          "wem_bytes": 806452,
+          "sha256": "1101b626dffeb7695940a3d7745d1567a6216a4effc7670adee7861130d36e82",
+          "source_title": "Cleveland Guardians 2026 Home Run Siren (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=yMmifgprxsU"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -18.3,
+          "max_db": -2.9,
+          "wem_bytes": 2304052,
+          "sha256": "b406c2424dc14a4f521f7d603d4ac7a8d5962c88a5c18606271ca2e46400b68e",
+          "source_title": "VR 360: John Adams fires up crowd",
+          "source_url": "https://www.youtube.com/watch?v=lApP8IJZ7aM"
+        }
+      }
+    },
+    {
+      "abbr": "MIL",
+      "display_abbr": "MIL",
+      "zh": "密爾瓦基釀酒人",
+      "short": "釀酒人",
+      "tid": 1501,
+      "runtime_team_id": 277,
+      "runtime_team_id_hex": "0x115",
+      "col": 38,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 3,
+      "signature": "American Family Field 全壘打汽笛 + Roll Out the Barrel 管風琴",
+      "wem_ids": {
+        "opening": 900010071,
+        "hr": 900010072,
+        "rally": 900010073,
+        "strikeout": 900010074,
+        "victory": 900010075
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIL/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIL/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIL/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIL/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIL/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.7,
+          "max_db": -1.6,
+          "wem_bytes": 2496052,
+          "sha256": "92b4a571bde0403c033cdb6c53647707d9b8b7e5b6cb383fda89e789831906da",
+          "source_title": "Roll Out The Barrel Milwaukee Brewers",
+          "source_url": "https://www.youtube.com/watch?v=JlhicpJEgmY"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -19.4,
+          "max_db": -6.6,
+          "wem_bytes": 1728052,
+          "sha256": "70e55ecb60d40a5fd8abb4446ff3d59ee001db863bb4e0f01d3fc5814af4583d",
+          "source_title": "Milwaukee Brewers 2021 Home Run Horn",
+          "source_url": "https://www.youtube.com/watch?v=RQZ9IEAukNM"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.7,
+          "max_db": -4.1,
+          "wem_bytes": 2016052,
+          "sha256": "39544c29eded55e4fa72d3ed09e429368b52f7e70437d42e0e9719caccab3fed",
+          "source_title": "Roll Out The Barrel Milwaukee Brewers",
+          "source_url": "https://www.youtube.com/watch?v=JlhicpJEgmY"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.7,
+          "max_db": -6.6,
+          "wem_bytes": 806452,
+          "sha256": "77a67491afd0422363032454c4d5d064a40c4731edd80da55b5d7dc718b8654e",
+          "source_title": "Milwaukee Brewers 2021 Home Run Horn (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=RQZ9IEAukNM"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.4,
+          "max_db": -2.5,
+          "wem_bytes": 2304052,
+          "sha256": "f8730ec3eab079405f0daf514262af3221a21f560948bb3b1602cc392eda9388",
+          "source_title": "Roll Out The Barrel Milwaukee Brewers",
+          "source_url": "https://www.youtube.com/watch?v=JlhicpJEgmY"
+        }
+      }
+    },
+    {
+      "abbr": "ARI",
+      "display_abbr": "ARI",
+      "zh": "亞利桑那響尾蛇",
+      "short": "響尾蛇",
+      "tid": 1504,
+      "runtime_team_id": 278,
+      "runtime_team_id_hex": "0x116",
+      "col": 39,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 4,
+      "signature": "Chase Field 響尾蛇全壘打汽笛 + Bobby Freeman 球場管風琴",
+      "wem_ids": {
+        "opening": 900010076,
+        "hr": 900010077,
+        "rally": 900010078,
+        "strikeout": 900010079,
+        "victory": 900010080
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ARI/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ARI/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ARI/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ARI/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/ARI/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -19.9,
+          "max_db": -7.6,
+          "wem_bytes": 2496052,
+          "sha256": "88683bbb609a71326dbb8a40bab41e4c2d093df1c7c54bb622fa244855ccc6bf",
+          "source_title": "ROLLERrewind MLB Dback Organist, Bobby Freeman",
+          "source_url": "https://www.youtube.com/watch?v=FYFJ533Mur4"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -17.4,
+          "max_db": -6.8,
+          "wem_bytes": 1728052,
+          "sha256": "1399ef920021718fc057784185cecdd86d1ff6261ba7752088a9ccfc108f6a97",
+          "source_title": "Dbacks 2025 home run siren LIVE",
+          "source_url": "https://www.youtube.com/watch?v=yHb8NHxZbtM"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.5,
+          "max_db": -8.0,
+          "wem_bytes": 2016052,
+          "sha256": "ecda71d417757b44bdb584e7d3221edd5b9d79a0adef7cc97fb999c288e84090",
+          "source_title": "ROLLERrewind MLB Dback Organist, Bobby Freeman",
+          "source_url": "https://www.youtube.com/watch?v=FYFJ533Mur4"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.2,
+          "max_db": -8.5,
+          "wem_bytes": 806452,
+          "sha256": "abeb46af8184270c6f18ada728b26e85a5e0ad4c416725c5002b4be1e504c114",
+          "source_title": "Dbacks 2025 home run siren LIVE (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=yHb8NHxZbtM"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.8,
+          "max_db": -6.9,
+          "wem_bytes": 2304052,
+          "sha256": "0a930d2db0f49ef562d52dba550a3c0d529eec1af147d8287a7519c65db7f3d9",
+          "source_title": "ROLLERrewind MLB Dback Organist, Bobby Freeman",
+          "source_url": "https://www.youtube.com/watch?v=FYFJ533Mur4"
+        }
+      }
+    },
+    {
+      "abbr": "MIN",
+      "display_abbr": "MIN",
+      "zh": "明尼蘇達雙城",
+      "short": "雙城",
+      "tid": 1506,
+      "runtime_team_id": 279,
+      "runtime_team_id_hex": "0x117",
+      "col": 40,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 5,
+      "signature": "Target Field 雙城全壘打汽笛 + Sue Nelson 球場管風琴",
+      "wem_ids": {
+        "opening": 900010081,
+        "hr": 900010082,
+        "rally": 900010083,
+        "strikeout": 900010084,
+        "victory": 900010085
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIN/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIN/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIN/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIN/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIN/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.3,
+          "max_db": -4.0,
+          "wem_bytes": 2496052,
+          "sha256": "5e35bae4bcd8ea181d723be179beb16b42dc57a705bd5a77405dc343184898a4",
+          "source_title": "Sue Nelson performs at the Minnesota Twins game at Target Field, Minneapolis, MN 5/11/25",
+          "source_url": "https://www.youtube.com/watch?v=IfBO9nSzNzU"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -19.4,
+          "max_db": -6.8,
+          "wem_bytes": 1728052,
+          "sha256": "d8c48c26171617f65ee8f2b13335bf204b508389aa187e7236306689ab6617cc",
+          "source_title": "Minnesota Twins 2026 Home Run Siren",
+          "source_url": "https://www.youtube.com/watch?v=8vgVgoGcZfM"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.4,
+          "max_db": -4.3,
+          "wem_bytes": 2016052,
+          "sha256": "1efde48f2305ec5645d966d45a091271684ee03484654fea2ef2f87f54e005bd",
+          "source_title": "Sue Nelson performs at the Minnesota Twins game at Target Field, Minneapolis, MN 5/11/25",
+          "source_url": "https://www.youtube.com/watch?v=IfBO9nSzNzU"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -20.0,
+          "max_db": -7.5,
+          "wem_bytes": 806452,
+          "sha256": "7a031d40785bf885855982181efc672c38471660759a6616973a0e399a23651a",
+          "source_title": "Minnesota Twins 2026 Home Run Siren (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=8vgVgoGcZfM"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -18.8,
+          "max_db": -4.0,
+          "wem_bytes": 2304052,
+          "sha256": "4440dbb9be120f579f566456a84973584d8da5499e782075600420f9f2726080",
+          "source_title": "Sue Nelson performs at the Minnesota Twins game at Target Field, Minneapolis, MN 5/11/25",
+          "source_url": "https://www.youtube.com/watch?v=IfBO9nSzNzU"
+        }
+      }
+    },
+    {
+      "abbr": "KC",
+      "display_abbr": "KC",
+      "zh": "堪薩斯市皇家",
+      "short": "皇家",
+      "tid": 1523,
+      "runtime_team_id": 280,
+      "runtime_team_id_hex": "0x118",
+      "col": 41,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 6,
+      "signature": "Kauffman Stadium 皇家全壘打主題曲 + 球場管風琴",
+      "wem_ids": {
+        "opening": 900010086,
+        "hr": 900010087,
+        "rally": 900010088,
+        "strikeout": 900010089,
+        "victory": 900010090
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/KC/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/KC/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/KC/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/KC/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/KC/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.0,
+          "max_db": -3.3,
+          "wem_bytes": 2496112,
+          "sha256": "d53ec9a7512be4dbab8dc06635dd728c715b2cbe73aeb89a3f0f4aef9851032e",
+          "source_title": "Kauffman Stadium organ plays Lorde \"Royals\"",
+          "source_url": "https://www.youtube.com/watch?v=QM6l4NMPTo4"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -17.2,
+          "max_db": -5.0,
+          "wem_bytes": 1728052,
+          "sha256": "d97c83fa0d341578c8ce5d1a724d0ebb0dc68a032c02c878a0e324ad37d2bb70",
+          "source_title": "Kansas City Royals 2026 Home Run Song",
+          "source_url": "https://www.youtube.com/watch?v=Z76IUi8zLxw"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.3,
+          "max_db": -3.9,
+          "wem_bytes": 2016064,
+          "sha256": "b16bea82eb614dace80771dde115ee240f226c5384538e32fc156fe82c8b16d8",
+          "source_title": "Kauffman Stadium organ plays Lorde \"Royals\"",
+          "source_url": "https://www.youtube.com/watch?v=QM6l4NMPTo4"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -17.7,
+          "max_db": -4.6,
+          "wem_bytes": 806452,
+          "sha256": "bea05d00b29cee39690f800ef642ab5f47cb0c61da7a485f9fd707f5638bbcd2",
+          "source_title": "Kansas City Royals 2026 Home Run Song (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=Z76IUi8zLxw"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -18.4,
+          "max_db": -4.7,
+          "wem_bytes": 2304092,
+          "sha256": "911e8a7f206183a0402bab1d7079909ba6c66d7fbc3e3c6e9aa9619883142cdd",
+          "source_title": "Kauffman Stadium organ plays Lorde \"Royals\"",
+          "source_url": "https://www.youtube.com/watch?v=QM6l4NMPTo4"
+        }
+      }
+    },
+    {
+      "abbr": "DET",
+      "display_abbr": "DET",
+      "zh": "底特律老虎",
+      "short": "老虎",
+      "tid": 1528,
+      "runtime_team_id": 281,
+      "runtime_team_id_hex": "0x119",
+      "col": 42,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 7,
+      "signature": "Comerica Park 老虎全壘打汽笛吼聲 + 球場管風琴",
+      "wem_ids": {
+        "opening": 900010091,
+        "hr": 900010092,
+        "rally": 900010093,
+        "strikeout": 900010094,
+        "victory": 900010095
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/DET/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/DET/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/DET/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/DET/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/DET/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -19.0,
+          "max_db": -2.7,
+          "wem_bytes": 2496052,
+          "sha256": "cf4764ec571a3c1886d4fd48560e9bda3ce5d7c4919efd812cf38d864da01e71",
+          "source_title": "Detroit Tigers’ organist talks bringing Comerica Park to Life",
+          "source_url": "https://www.youtube.com/watch?v=gRyOBAcX9ek"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -16.9,
+          "max_db": -6.6,
+          "wem_bytes": 1728052,
+          "sha256": "655134e9ba84b50b1f85752bf5fdb5b35b82da3b2c9b4663f79dcd2f040757a8",
+          "source_title": "Detroit Tigers 2023 Home Run Horn",
+          "source_url": "https://www.youtube.com/watch?v=Uq0bdzb6PkU"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.7,
+          "max_db": -2.5,
+          "wem_bytes": 2016052,
+          "sha256": "84709c2e20211e7f8e49bc636ec44db4a2086c3ed4e3792c0251d713609f60df",
+          "source_title": "Detroit Tigers’ organist talks bringing Comerica Park to Life",
+          "source_url": "https://www.youtube.com/watch?v=gRyOBAcX9ek"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -17.5,
+          "max_db": -6.6,
+          "wem_bytes": 806452,
+          "sha256": "1075837686a19d98888a89e40e83d06e8d964301fb55e44eedb92c56a1dce6b9",
+          "source_title": "Detroit Tigers 2023 Home Run Horn (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=Uq0bdzb6PkU"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -18.1,
+          "max_db": -1.5,
+          "wem_bytes": 2304052,
+          "sha256": "5432c427803d5fa3f472efda1fed48b911ab0e608da82be99f7ba1153c19bc12",
+          "source_title": "Detroit Tigers’ organist talks bringing Comerica Park to Life",
+          "source_url": "https://www.youtube.com/watch?v=gRyOBAcX9ek"
+        }
+      }
+    },
+    {
+      "abbr": "SF",
+      "display_abbr": "SF",
+      "zh": "舊金山巨人",
+      "short": "巨人",
+      "tid": 1521,
+      "runtime_team_id": 282,
+      "runtime_team_id_hex": "0x11a",
+      "col": 43,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 8,
+      "signature": "Oracle Park 舊金山灣霧號 + Steve Hogan 巨人管風琴",
+      "wem_ids": {
+        "opening": 900010096,
+        "hr": 900010097,
+        "rally": 900010098,
+        "strikeout": 900010099,
+        "victory": 900010100
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SF/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SF/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SF/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SF/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/SF/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -19.9,
+          "max_db": -2.1,
+          "wem_bytes": 2496052,
+          "sha256": "3b10e4d854402359f3243987f41201116ee120c8415328ada5a6b196649665ff",
+          "source_title": "Steve Hogan - San Francisco Giants Organist - Home Opener 2024",
+          "source_url": "https://www.youtube.com/watch?v=rTPUXeDUQGM"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.2,
+          "max_db": -5.5,
+          "wem_bytes": 1728052,
+          "sha256": "74860d08f76f264d136e24a4be2230a98871ee679e2021cc3bd7534580234543",
+          "source_title": "Fog Horn at Noon for Boch",
+          "source_url": "https://www.youtube.com/watch?v=B-TNFMgBujw"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -20.5,
+          "max_db": -5.5,
+          "wem_bytes": 2016052,
+          "sha256": "122777f0abd58138851ad43085725fd55e33c3438c16aa467270f0406b103557",
+          "source_title": "Steve Hogan - San Francisco Giants Organist - Home Opener 2024",
+          "source_url": "https://www.youtube.com/watch?v=rTPUXeDUQGM"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.7,
+          "max_db": -7.7,
+          "wem_bytes": 806452,
+          "sha256": "903defbd803cd81ed5d5f65b347eee59af8a014a75060cfb91cfc3af382a2223",
+          "source_title": "Fog Horn at Noon for Boch (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=B-TNFMgBujw"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -20.6,
+          "max_db": -4.8,
+          "wem_bytes": 2304052,
+          "sha256": "59a5f69186951ac5f8ce43abf79659e8205cb146e677381e567fd935e4bfa94b",
+          "source_title": "Steve Hogan - San Francisco Giants Organist - Home Opener 2024",
+          "source_url": "https://www.youtube.com/watch?v=rTPUXeDUQGM"
+        }
+      }
+    },
+    {
+      "abbr": "TB",
+      "display_abbr": "TB",
+      "zh": "坦帕灣光芒",
+      "short": "光芒",
+      "tid": 1516,
+      "runtime_team_id": 283,
+      "runtime_team_id_hex": "0x11b",
+      "col": 44,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 9,
+      "signature": "Tropicana Field 光芒全壘打汽笛 + 光芒牛鈴 (Cowbell) 攻勢",
+      "wem_ids": {
+        "opening": 900010101,
+        "hr": 900010102,
+        "rally": 900010103,
+        "strikeout": 900010104,
+        "victory": 900010105
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TB/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TB/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TB/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TB/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/TB/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -19.1,
+          "max_db": -2.9,
+          "wem_bytes": 2495232,
+          "sha256": "e327d7a589b2ce8645c7fed6c696c2ab675cbdba4f73bd6b8d9eb4240772c54b",
+          "source_title": "2011/10/04 Nun waves cowbell in ninth",
+          "source_url": "https://www.youtube.com/watch?v=5xySjF9wPYY"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -19.5,
+          "max_db": -8.8,
+          "wem_bytes": 1728052,
+          "sha256": "549ad5c376f1d6ebb1cbb90e6b29d31be3cd962c4250ca9cb1825015a7d0097c",
+          "source_title": "2021 Tampa Bay Rays Home Run Horn",
+          "source_url": "https://www.youtube.com/watch?v=VtHIjZA8GhA"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.1,
+          "max_db": -2.9,
+          "wem_bytes": 2016052,
+          "sha256": "8b81cb086a64d8953e2f2051b6da7c3c8f8db1f2317e23c0244e3d488bc5be60",
+          "source_title": "2011/10/04 Nun waves cowbell in ninth",
+          "source_url": "https://www.youtube.com/watch?v=5xySjF9wPYY"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -17.6,
+          "max_db": -5.9,
+          "wem_bytes": 806452,
+          "sha256": "902a14d0c14e086f240595991724c01be55c3c196c5ed7b57f719bf93c16561f",
+          "source_title": "2021 Tampa Bay Rays Home Run Horn (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=VtHIjZA8GhA"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.3,
+          "max_db": -3.1,
+          "wem_bytes": 2304052,
+          "sha256": "c8197c0b8052536015201d629310f7592792f8c1c69c5d9f54be8f28f1b55701",
+          "source_title": "2011/10/04 Nun waves cowbell in ninth",
+          "source_url": "https://www.youtube.com/watch?v=5xySjF9wPYY"
+        }
+      }
+    },
+    {
+      "abbr": "CIN",
+      "display_abbr": "CIN",
+      "zh": "辛辛那提紅人",
+      "short": "紅人",
+      "tid": 1524,
+      "runtime_team_id": 284,
+      "runtime_team_id_hex": "0x11c",
+      "col": 45,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 10,
+      "signature": "Great American Ball Park 紅人全壘打汽笛 + 紅人球場管風琴",
+      "wem_ids": {
+        "opening": 900010106,
+        "hr": 900010107,
+        "rally": 900010108,
+        "strikeout": 900010109,
+        "victory": 900010110
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CIN/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CIN/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CIN/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CIN/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CIN/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -17.4,
+          "max_db": -1.5,
+          "wem_bytes": 2496052,
+          "sha256": "270aa85fb6c4dc52392086a3b03abdb1741a1fb1f8aa48da12e71c1c437fd473",
+          "source_title": "Stadium organist entering 8th season at GABP",
+          "source_url": "https://www.youtube.com/watch?v=gm6eW_pzJ34"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -19.6,
+          "max_db": -8.6,
+          "wem_bytes": 1728052,
+          "sha256": "56defe28328c2a01c942426d36837276ffe689bf602e53101ce7a2f03058d0bf",
+          "source_title": "Cincinati Reds 2021 Home Run Siren",
+          "source_url": "https://www.youtube.com/watch?v=Ps-7B5ngWyw"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.1,
+          "max_db": -2.0,
+          "wem_bytes": 2016052,
+          "sha256": "d07f5de078344e4acf106e7dc2ca7344888aa4e3f558fdce93e520e449bb221b",
+          "source_title": "Stadium organist entering 8th season at GABP",
+          "source_url": "https://www.youtube.com/watch?v=gm6eW_pzJ34"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.9,
+          "max_db": -7.0,
+          "wem_bytes": 806452,
+          "sha256": "27f2d0ba5e10c4432fd8eaf475e57e79afc0d59a5e3d29915feae47d79f739ca",
+          "source_title": "Cincinati Reds 2021 Home Run Siren (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=Ps-7B5ngWyw"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -20.8,
+          "max_db": -2.7,
+          "wem_bytes": 2304052,
+          "sha256": "cc448fe448c556606e1b5501c31855bd49901d78b0eafc22cc389624d5000650",
+          "source_title": "Stadium organist entering 8th season at GABP",
+          "source_url": "https://www.youtube.com/watch?v=gm6eW_pzJ34"
+        }
+      }
+    },
+    {
+      "abbr": "STL",
+      "display_abbr": "STL",
+      "zh": "聖路易紅雀",
+      "short": "紅雀",
+      "tid": 1518,
+      "runtime_team_id": 285,
+      "runtime_team_id_hex": "0x11d",
+      "col": 46,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 11,
+      "signature": "Busch Stadium 紅雀全壘打汽笛 + Here Comes the King 經典管風琴",
+      "wem_ids": {
+        "opening": 900010111,
+        "hr": 900010112,
+        "rally": 900010113,
+        "strikeout": 900010114,
+        "victory": 900010115
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/STL/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/STL/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/STL/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/STL/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/STL/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -17.9,
+          "max_db": -2.9,
+          "wem_bytes": 2496052,
+          "sha256": "0fadd47f5048670f69fd46d767e323e951d568255e905c0e1804a9d4bc765d9d",
+          "source_title": "Budweiser Clydesdales circle field on 2024 Opening Day at Busch Stadium",
+          "source_url": "https://www.youtube.com/watch?v=NhiC4jdnq74"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.9,
+          "max_db": -8.6,
+          "wem_bytes": 1728052,
+          "sha256": "a91981d9e70940f10d465ad6c9a071236a59f25eae0e3f97de13f3024b8841f6",
+          "source_title": "St. Louis Cardinals 2026 Home Run Siren",
+          "source_url": "https://www.youtube.com/watch?v=fc6jw3Zc4bs"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -17.9,
+          "max_db": -4.0,
+          "wem_bytes": 2016052,
+          "sha256": "45bd9fda3cd962255ea7b38b76b22d8c1fa835b588689137ab9423348ff07a9c",
+          "source_title": "Budweiser Clydesdales circle field on 2024 Opening Day at Busch Stadium",
+          "source_url": "https://www.youtube.com/watch?v=NhiC4jdnq74"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.5,
+          "max_db": -7.0,
+          "wem_bytes": 806452,
+          "sha256": "8045848938a6ee0f52d2bf37252cbfaa12aef80473d57b4d226a953a7ba68288",
+          "source_title": "St. Louis Cardinals 2026 Home Run Siren (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=fc6jw3Zc4bs"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -17.9,
+          "max_db": -3.1,
+          "wem_bytes": 2304052,
+          "sha256": "dd2cd5492dd693dd18d80af9a610f566d2319c1e02d61eebe8794f9094ebfde4",
+          "source_title": "Budweiser Clydesdales circle field on 2024 Opening Day at Busch Stadium",
+          "source_url": "https://www.youtube.com/watch?v=NhiC4jdnq74"
+        }
+      }
+    },
+    {
+      "abbr": "PIT",
+      "display_abbr": "PIT",
+      "zh": "匹茲堡海盜",
+      "short": "海盜",
+      "tid": 1530,
+      "runtime_team_id": 286,
+      "runtime_team_id_hex": "0x11e",
+      "col": 47,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 12,
+      "signature": "PNC Park 海盜全壘打歡呼 + 匹茲堡球場管風琴",
+      "wem_ids": {
+        "opening": 900010116,
+        "hr": 900010117,
+        "rally": 900010118,
+        "strikeout": 900010119,
+        "victory": 900010120
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PIT/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PIT/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PIT/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PIT/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/PIT/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.8,
+          "max_db": -6.2,
+          "wem_bytes": 2496052,
+          "sha256": "e1152edea3175aae4b6fee29393ba704eb905e761637ba82b4a3a734cbf8dc72",
+          "source_title": "2017 PNC Park Pittsburgh Pirates VS Baltimore Orioles",
+          "source_url": "https://www.youtube.com/watch?v=k1qCN5dJ3O0"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -19.6,
+          "max_db": -4.4,
+          "wem_bytes": 1728052,
+          "sha256": "6a03fefe05d90eacbb01b9aff455dd36cdb050312e95badc3e3621954d7887c1",
+          "source_title": "Pittsburgh Pirates Homerun!",
+          "source_url": "https://www.youtube.com/watch?v=3633IRk91l4"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.6,
+          "max_db": -2.9,
+          "wem_bytes": 2016052,
+          "sha256": "ba85f8cecf9b2f7c9a7019761079b0d4849e3cb108382e092a6e3b515e6359a0",
+          "source_title": "2017 PNC Park Pittsburgh Pirates VS Baltimore Orioles",
+          "source_url": "https://www.youtube.com/watch?v=k1qCN5dJ3O0"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.5,
+          "max_db": -5.6,
+          "wem_bytes": 806452,
+          "sha256": "18ee00a914fab318bf2e36c28e2c3d76943f5b334c8f0869e9721e0c8d54cedd",
+          "source_title": "Pittsburgh Pirates Homerun! (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=3633IRk91l4"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.1,
+          "max_db": -3.0,
+          "wem_bytes": 2304052,
+          "sha256": "5c6a9c67203fd1e92426ffc2666e996e46f155b7d5e725c3b1e8ea750bbf458f",
+          "source_title": "2017 PNC Park Pittsburgh Pirates VS Baltimore Orioles",
+          "source_url": "https://www.youtube.com/watch?v=k1qCN5dJ3O0"
+        }
+      }
+    },
+    {
+      "abbr": "LAA",
+      "display_abbr": "LAA",
+      "zh": "洛杉磯天使",
+      "short": "天使",
+      "tid": 1532,
+      "runtime_team_id": 287,
+      "runtime_team_id_hex": "0x11f",
+      "col": 48,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 13,
+      "signature": "Angel Stadium 天使全壘打汽笛 + Rally Time 主場助威",
+      "wem_ids": {
+        "opening": 900010121,
+        "hr": 900010122,
+        "rally": 900010123,
+        "strikeout": 900010124,
+        "victory": 900010125
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAA/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAA/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAA/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAA/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/LAA/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -21.2,
+          "max_db": -7.5,
+          "wem_bytes": 2496052,
+          "sha256": "bdb4cd2f0fad085227253ea137ca1ec6f3c83456323bff0ed6f314cdafc7e988",
+          "source_title": "Rally time at angel stadium",
+          "source_url": "https://www.youtube.com/watch?v=N1w5CMFwZm4"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -16.8,
+          "max_db": -5.1,
+          "wem_bytes": 1728052,
+          "sha256": "0333d572d57ef21e6cc037c1c73bbcf1985029030f0d45f95513958fc9b184b5",
+          "source_title": "Los Angeles Angels 2026 Home Run Siren",
+          "source_url": "https://www.youtube.com/watch?v=20GCjAl1GwM"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -20.8,
+          "max_db": -7.4,
+          "wem_bytes": 2016052,
+          "sha256": "5c289db1c5ea9c10ebad6ca73c123fa6438759e772b2210945e6986918e31aa7",
+          "source_title": "Rally time at angel stadium",
+          "source_url": "https://www.youtube.com/watch?v=N1w5CMFwZm4"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.3,
+          "max_db": -4.3,
+          "wem_bytes": 806452,
+          "sha256": "6aec4a677131491c976b21e32792c576e0467dc519c27c457106be938e5e2c8c",
+          "source_title": "Los Angeles Angels 2026 Home Run Siren (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=20GCjAl1GwM"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -20.5,
+          "max_db": -5.8,
+          "wem_bytes": 2304052,
+          "sha256": "b2b078ca509ff1278e04701a6c747871767814cad87acf838f9adfc501a4972c",
+          "source_title": "Rally time at angel stadium",
+          "source_url": "https://www.youtube.com/watch?v=N1w5CMFwZm4"
+        }
+      }
+    },
+    {
+      "abbr": "MIA",
+      "display_abbr": "MIA",
+      "zh": "邁阿密馬林魚",
+      "short": "馬林魚",
+      "tid": 1535,
+      "runtime_team_id": 288,
+      "runtime_team_id_hex": "0x120",
+      "col": 49,
+      "flag_chk": "FLAG_ATB.CHK",
+      "flag_idx": 14,
+      "signature": "LoanDepot Park 馬林魚全壘打汽笛 + 邁阿密球場節奏",
+      "wem_ids": {
+        "opening": 900010126,
+        "hr": 900010127,
+        "rally": 900010128,
+        "strikeout": 900010129,
+        "victory": 900010130
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIA/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIA/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIA/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIA/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/MIA/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -18.5,
+          "max_db": -2.5,
+          "wem_bytes": 2496052,
+          "sha256": "c37ceff40ff7734ddf75f3523f21e9b39176cbae9aaa4d92ecbf032d2204034c",
+          "source_title": "Fueled by every era, the Fightin’ Fish are back for 2026",
+          "source_url": "https://www.youtube.com/watch?v=pXvogpwdvNk"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -17.5,
+          "max_db": -6.3,
+          "wem_bytes": 1728052,
+          "sha256": "899cb7b82155ea6102952f0b96118b530e2e29fcea1dde05d9af421ada303a43",
+          "source_title": "Miami Marlins 2018 Home Run Siren",
+          "source_url": "https://www.youtube.com/watch?v=i4OO_7JoQKo"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -21.8,
+          "max_db": -4.6,
+          "wem_bytes": 2016052,
+          "sha256": "b07504b96d5dea78491f3177f91bc37f1cdae2f1a8f267ae4a33d175a31a6921",
+          "source_title": "Fueled by every era, the Fightin’ Fish are back for 2026",
+          "source_url": "https://www.youtube.com/watch?v=pXvogpwdvNk"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.0,
+          "max_db": -7.4,
+          "wem_bytes": 806452,
+          "sha256": "040cb85db4df1f62983cfa1eee8946ea20c4106817aa64cad352564960be92ff",
+          "source_title": "Miami Marlins 2018 Home Run Siren (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=i4OO_7JoQKo"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -18.5,
+          "max_db": -1.5,
+          "wem_bytes": 2304052,
+          "sha256": "84e829ec67aeff57061041542337b879fcbaf01a50cf6f5d70b500d71c0c0eec",
+          "source_title": "Fueled by every era, the Fightin’ Fish are back for 2026",
+          "source_url": "https://www.youtube.com/watch?v=pXvogpwdvNk"
+        }
+      }
+    },
+    {
+      "abbr": "WSH",
+      "display_abbr": "WSH",
+      "zh": "華盛頓國民",
+      "short": "國民",
+      "tid": 1536,
+      "runtime_team_id": 289,
+      "runtime_team_id_hex": "0x121",
+      "col": 50,
+      "flag_chk": "FLAG_JPN.CHK",
+      "flag_idx": 0,
+      "signature": "Nationals Park 國民全壘打汽笛 + 國民球場管風琴",
+      "wem_ids": {
+        "opening": 900010131,
+        "hr": 900010132,
+        "rally": 900010133,
+        "strikeout": 900010134,
+        "victory": 900010135
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/WSH/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/WSH/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/WSH/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/WSH/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/WSH/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -20.3,
+          "max_db": -2.9,
+          "wem_bytes": 2496052,
+          "sha256": "ae9f744407f2ba5c6511aaca73fbcff2b774fbb482c2ad1627c77ba36dbeebc3",
+          "source_title": "Washington Nationals Star Wars Day Organ Music",
+          "source_url": "https://www.youtube.com/watch?v=pdUwvqklgKg"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.8,
+          "max_db": -5.7,
+          "wem_bytes": 1728052,
+          "sha256": "8fc89706d1d361099f20fef7296349a52946ceb31d7d39532bfbec6230f78217",
+          "source_title": "Washington Nationals 2026 Home Run Horn",
+          "source_url": "https://www.youtube.com/watch?v=dFpNDWxP3uw"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -18.5,
+          "max_db": -1.5,
+          "wem_bytes": 2016052,
+          "sha256": "c991579d8c75ae76b009d45313bb1cea1db9bcf484088a7570a277a5404c9c15",
+          "source_title": "Washington Nationals Star Wars Day Organ Music",
+          "source_url": "https://www.youtube.com/watch?v=pdUwvqklgKg"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.8,
+          "max_db": -6.8,
+          "wem_bytes": 806452,
+          "sha256": "2a445a7a9734af9d4834ff72f64d6be5d5e4c654263bd0f3139275a17c40f740",
+          "source_title": "Washington Nationals 2026 Home Run Horn (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=dFpNDWxP3uw"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.3,
+          "max_db": -4.7,
+          "wem_bytes": 2304052,
+          "sha256": "5a79f0e4bf2a9844c2277ea49043af0c297c1e9636c7942272dc3f885b9e13d5",
+          "source_title": "Washington Nationals Star Wars Day Organ Music",
+          "source_url": "https://www.youtube.com/watch?v=pdUwvqklgKg"
+        }
+      }
+    },
+    {
+      "abbr": "OAK",
+      "display_abbr": "OAK",
+      "zh": "奧克蘭運動家",
+      "short": "運動家",
+      "tid": 1538,
+      "runtime_team_id": 290,
+      "runtime_team_id_hex": "0x122",
+      "col": 51,
+      "flag_chk": "FLAG_JPN.CHK",
+      "flag_idx": 1,
+      "signature": "Oakland Coliseum 運動家全壘打號角 + Let's Go Oakland 戰鼓",
+      "wem_ids": {
+        "opening": 900010136,
+        "hr": 900010137,
+        "rally": 900010138,
+        "strikeout": 900010139,
+        "victory": 900010140
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/OAK/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/OAK/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/OAK/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/OAK/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/OAK/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -19.7,
+          "max_db": -10.3,
+          "wem_bytes": 2496052,
+          "sha256": "a65ef9591b93ffefbc424fafce1d462748549bbe639db00f382ffaafdbe7f9ea",
+          "source_title": "Lets go Oakland",
+          "source_url": "https://www.youtube.com/watch?v=0qvtuaDWBIc"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -18.9,
+          "max_db": -4.4,
+          "wem_bytes": 1728052,
+          "sha256": "7425e79c22d9d027f8984f7a7d65e580c6b3019c8f57801a1a627039b6ab1c38",
+          "source_title": "Oakland Athletics 2017 Home Run Song",
+          "source_url": "https://www.youtube.com/watch?v=JZxz-22orIg"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.6,
+          "max_db": -10.1,
+          "wem_bytes": 2016052,
+          "sha256": "8aefa5d3e86dd54700c1fa39fff47e120ea46f259470b621c2fd6d59f07ab258",
+          "source_title": "Lets go Oakland",
+          "source_url": "https://www.youtube.com/watch?v=0qvtuaDWBIc"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.5,
+          "max_db": -3.6,
+          "wem_bytes": 806452,
+          "sha256": "3feda058f08c5e96e30479dbcdacb7ef4cf38f1b834c685584c27740cdf91e92",
+          "source_title": "Oakland Athletics 2017 Home Run Song (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=JZxz-22orIg"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -19.5,
+          "max_db": -10.4,
+          "wem_bytes": 2304052,
+          "sha256": "befbf9c2b3990ab436390de4877d6fb90dc6ceebcdee4bc6e0832593f8f303c7",
+          "source_title": "Lets go Oakland",
+          "source_url": "https://www.youtube.com/watch?v=0qvtuaDWBIc"
+        }
+      }
+    },
+    {
+      "abbr": "COL",
+      "display_abbr": "COL",
+      "zh": "科羅拉多洛磯",
+      "short": "洛磯",
+      "tid": 1540,
+      "runtime_team_id": 291,
+      "runtime_team_id_hex": "0x123",
+      "col": 52,
+      "flag_chk": "FLAG_JPN.CHK",
+      "flag_idx": 2,
+      "signature": "Coors Field 洛磯全壘打汽笛 + 科羅拉多開幕戰主場音效",
+      "wem_ids": {
+        "opening": 900010141,
+        "hr": 900010142,
+        "rally": 900010143,
+        "strikeout": 900010144,
+        "victory": 900010145
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/COL/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/COL/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/COL/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/COL/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/COL/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -20.2,
+          "max_db": -1.5,
+          "wem_bytes": 2496052,
+          "sha256": "1b0baec5a572eb07b3be6e70b9015a883b0fe9f022f5f484cdf212765f0bb5f8",
+          "source_title": "Sounds of Rockies Opening Day",
+          "source_url": "https://www.youtube.com/watch?v=ztrXiz8dH_E"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -17.8,
+          "max_db": -6.7,
+          "wem_bytes": 1728052,
+          "sha256": "9c5887672df1ebdf598fe2bb96df460b463b6ac026591e6b1e22760a1cd8bf93",
+          "source_title": "Colorado Rockies 2025 Home Run Horn",
+          "source_url": "https://www.youtube.com/watch?v=XcUZXrHLm1o"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -21.3,
+          "max_db": -1.5,
+          "wem_bytes": 2016052,
+          "sha256": "d6baf11b47e8dfdab5e76c9990dae5c8023b62ec46013c15c00e37c642306ea7",
+          "source_title": "Sounds of Rockies Opening Day",
+          "source_url": "https://www.youtube.com/watch?v=ztrXiz8dH_E"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -18.1,
+          "max_db": -6.4,
+          "wem_bytes": 806452,
+          "sha256": "2930840382e29b22cc15ce430a677f5dbb201b87b9401ebdaf7917d886e5a2d6",
+          "source_title": "Colorado Rockies 2025 Home Run Horn (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=XcUZXrHLm1o"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -20.1,
+          "max_db": -1.5,
+          "wem_bytes": 2304052,
+          "sha256": "c25633f3f169603425c03cd744540b336abb1747375f209280eff55b46d99135",
+          "source_title": "Sounds of Rockies Opening Day",
+          "source_url": "https://www.youtube.com/watch?v=ztrXiz8dH_E"
+        }
+      }
+    },
+    {
+      "abbr": "CHW",
+      "display_abbr": "CWS",
+      "zh": "芝加哥白襪",
+      "short": "白襪",
+      "tid": 1542,
+      "runtime_team_id": 292,
+      "runtime_team_id_hex": "0x124",
+      "col": 53,
+      "flag_chk": "FLAG_JPN.CHK",
+      "flag_idx": 3,
+      "signature": "Guaranteed Rate Field 白襪全壘打煙火汽笛 + 白襪球場管風琴",
+      "wem_ids": {
+        "opening": 900010146,
+        "hr": 900010147,
+        "rally": 900010148,
+        "strikeout": 900010149,
+        "victory": 900010150
+      },
+      "opening_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHW/opening.wem",
+      "hr_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHW/hr.wem",
+      "rally_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHW/rally.wem",
+      "strikeout_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHW/strikeout.wem",
+      "victory_wem": "/Volumes/威中Mac/實況野球2026/應援曲/MLB30隊特色音效/CHW/victory.wem",
+      "tracks": {
+        "opening": {
+          "dur": 13.0,
+          "mean_db": -21.7,
+          "max_db": -3.2,
+          "wem_bytes": 2496052,
+          "sha256": "2a75851c37ea2f1cd9268c04cddc96b61683b41b382bce41286484e4c07d91cc",
+          "source_title": "Chicago White Sox Fans Singing “Take Me Out to the Ball Game” Win-Fireworks May 24 2021 (30 seconds)",
+          "source_url": "https://www.youtube.com/watch?v=273T_2NrvuA"
+        },
+        "hr": {
+          "dur": 9.0,
+          "mean_db": -20.1,
+          "max_db": -5.2,
+          "wem_bytes": 1728052,
+          "sha256": "5b12a97cde7827a63ebfa7166d54e36530284ea48ebf28f99dacd358865e4601",
+          "source_title": "Chicago White Sox Fire Show At The Rate Field 2026",
+          "source_url": "https://www.youtube.com/watch?v=JNOzRawe7I8"
+        },
+        "rally": {
+          "dur": 10.5,
+          "mean_db": -19.9,
+          "max_db": -1.5,
+          "wem_bytes": 2016052,
+          "sha256": "e1fab7b29b37aba3a2543893521b4ed82ad193c119eb1c7354670dead8c87ab9",
+          "source_title": "Chicago White Sox Fans Singing “Take Me Out to the Ball Game” Win-Fireworks May 24 2021 (30 seconds)",
+          "source_url": "https://www.youtube.com/watch?v=273T_2NrvuA"
+        },
+        "strikeout": {
+          "dur": 4.2,
+          "mean_db": -19.5,
+          "max_db": -1.5,
+          "wem_bytes": 806452,
+          "sha256": "4e194c9d039f83b729944b862aba8fe35f23b94ad3913e19e5cf7d00665fa882",
+          "source_title": "Chicago White Sox Fire Show At The Rate Field 2026 (Strikeout Sting)",
+          "source_url": "https://www.youtube.com/watch?v=JNOzRawe7I8"
+        },
+        "victory": {
+          "dur": 12.0,
+          "mean_db": -20.0,
+          "max_db": -1.5,
+          "wem_bytes": 2304052,
+          "sha256": "06f4270d1b606c3ce8b0cc2f1b6a80a41fdaaece0003c46f70cfbba259a7b6ee",
+          "source_title": "Chicago White Sox Fans Singing “Take Me Out to the Ball Game” Win-Fireworks May 24 2021 (30 seconds)",
+          "source_url": "https://www.youtube.com/watch?v=273T_2NrvuA"
+        }
+      }
+    }
+  ]
+}
