@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 BL = "/Applications/Blender.app/Contents/MacOS/Blender"
-ATT = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/attendance"
+ATT = "/Volumes/威中Mac/實況野球2026/實況野球3D球場工具/mlb_3d_models/attendance"
 name, src, stem, spect, col = sys.argv[1:6]
 D = os.path.join(HERE, name.capitalize()); os.makedirs(D, exist_ok=True)
 

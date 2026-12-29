@@ -8,8 +8,8 @@ expand_stadiums_100.py — 實況野球 2026-2027 球場物理參數與 100% ASL
 import os
 import struct
 
-MAIN_PATH = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/repack_exefs/main"
-PCHTXT_PATH = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/CPBL_6Teams_Mod/exefs/cpbl_teams.pchtxt"
+MAIN_PATH = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/repack_exefs/main"
+PCHTXT_PATH = "/Volumes/威中Mac/實況野球2026/模式測試/mods/CPBL_6Teams_Mod/exefs/cpbl_teams.pchtxt"
 
 BEGIN_MARK = "# === STADIUM 100-SLOT EXPANSION BEGIN ==="
 END_MARK = "# === STADIUM 100-SLOT EXPANSION END ==="

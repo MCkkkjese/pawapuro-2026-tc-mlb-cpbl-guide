@@ -20,7 +20,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-BASE_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026"
+BASE_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026"
 WORK_DIR = os.path.join(BASE_DIR, "work")
 sys.path.insert(0, WORK_DIR)
 import font_patch
@@ -38,7 +38,7 @@ CLEAN_AUTO_JSON = os.path.join(WORK_DIR, "translations_clean_dialogue.json")
 WBC_TW_JSON = os.path.join(WORK_DIR, "wbc_taiwan_roster.json")
 REMAP_JSON = os.path.join(WORK_DIR, "tc_remap_full.json")
 
-HACPACK = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/tools/hacPack/hacpack"
+HACPACK = "/Volumes/威中Mac/實況野球2026/拆包遊戲/tools/hacPack/hacpack"
 HPKEYS = os.path.join(WORK_DIR, "hacpack.keys")
 ORIG_KEYS = "/Volumes/威中Mac/Switch模擬器相關/ProdKeys資料夾/ProdKeys.-v22.5.0龍神模擬器/prod.keys"
 NX_UNPACK = "/Applications/S2Arm.app/Contents/Resources/Engine/Binaries/Reader/nx_unpack"

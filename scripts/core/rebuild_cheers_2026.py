@@ -22,15 +22,15 @@ import zlib
 WORK_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, WORK_DIR)
 
+import expand_table_b
 import build_cheers
 import build_cheers_mod_ct
 import build_cheers_v2
-import expand_table_b
 import rdblib
 
 MAIN_PATH = "/Volumes/威中Mac/本地switch/games/2026-2027/image/mac/main.patched.bin"
-ORIG_MAIN = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/exefs/main"
-MOD_CDVD = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
+ORIG_MAIN = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/exefs/main"
+MOD_CDVD = "/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
 OUT_SND = os.path.join(MOD_CDVD, "sound")
 
 CPBL_RANGES = [
@@ -41,6 +41,17 @@ CPBL_RANGES = [
     ("味全龍",         655, 684),
     ("台鋼雄鷹",       684, 718),
 ]
+
+# 經反組譯 main.patched.bin 實證：
+#   - Row 3/7 (上壘安打)、Row 8 (出局/三振)、Row 9 (全壘打)、Row 13 (局間/換場)、Row 15 (得分)
+#     全部呼叫 vtable+0xc8 (0x2ABAC08)，在對手進攻時會誤取我方欄位。
+#   - Row 16 (勝利曲, 0x2AB9DE8/0x2AB9FE4) 的 w1 (col) 與 w0 (勝方) 相反：
+#     w24 >= w23 時傳入 w1=1 (敗方!)、w0=0 (勝方)，導致紅襪贏球時誤播中華隊勝利曲！
+# 因此 col 17..23 在 Row 3/7/8/9/13/15/16 一律還原原廠乾淨音效；僅保留 Row 12 (開場)！
+RESTORED_ORIGINAL_ROWS = frozenset((3, 7, 8, 9, 13, 15, 16))
+ACTIVE_SITUATIONAL_ROWS = {
+    r: k for r, k in expand_table_b.SITUATIONAL_ROWS.items() if r not in RESTORED_ORIGINAL_ROWS
+}
 
 
 def norm_name(s: str) -> str:
@@ -146,6 +157,11 @@ def main():
                 if tnm == "中信兄弟":
                     print(f"  [中信兄弟] {nm:6s} pid={pid} -> (無個人MP3，改播兄弟嗆司曲)")
 
+    # 每隊先放一人，確保各隊都有人在原生 94 槽（額外槽要借用該隊的 e2/e3 得點圈曲）
+    lead = {}
+    for e in cpbl_with_mp3:
+        lead.setdefault(e["team"], e)
+    cpbl_with_mp3 = list(lead.values()) + [e for e in cpbl_with_mp3 if e is not lead[e["team"]]]
     native_selected = ct_entries + cpbl_with_mp3
     assert len(native_selected) <= expand_table_b.TABLE_A_EXT_CNT, (
         f"Too many personal songs ({len(native_selected)}) for 120 TABLE_A_EXT slots!"
@@ -163,7 +179,13 @@ def main():
     ]
     team_chances = {"中華台北(WBC)": [("CT", p) for p in ct_chances_resolved]}
     all_chance_mp3s = list(ct_chances_resolved)
-    SKIP_CHANCE_TITLES = {"勝利卡農", "我的兄弟", "兄弟戰歌", "獅王點將錄", "王者之獅", "桃猿男兒"}
+    SKIP_CHANCE_TITLES = {
+        "勝利卡農", "我的兄弟", "兄弟戰歌",
+        "獅王點將錄", "王者之獅",
+        "桃猿男兒", "做伙勝利",
+        "Go Stronger",
+        "蓋世鷹雄",
+    }
     for tn, specs in build_cheers.TEAM_CHANCE_SPECS.items():
         lst = []
         for title, num in specs:
@@ -175,7 +197,11 @@ def main():
                 all_chance_mp3s.append(p)
         team_chances[tn] = lst
 
-    ext_sit_mp3s = expand_table_b.all_situational_mp3s()
+    ext_sit_mp3s = list(dict.fromkeys(
+        expand_table_b.TEAM_SITUATIONAL_SONGS[col][k]
+        for col in range(17, expand_table_b.NEW_COLS)
+        for k in ACTIVE_SITUATIONAL_ROWS.values()
+    ))
     uniq_mp3s = list(dict.fromkeys([p["mp3"] for p in native_selected] + all_chance_mp3s + ext_sit_mp3s))
     print(f"  唯一 MP3 總數: {len(uniq_mp3s)} 首")
 
@@ -302,9 +328,10 @@ def main():
         for soid in mutes:
             struct.pack_into("<I", bnk, sound_offs[soid] + 9, SILENT_WID)
 
-    # 只為 col 17..23（中職 6 隊 + 中華隊）複製 56 組獨立情境事件！
+    # 只為 col 17..23（中職 6 隊 + 中華隊）複製無誤判問題的獨立情境事件 (Row 12 開場)！
     new_event_map = expand_table_b.clone_hirc_events_for_expanded_cols(
-        bnk, orig_tb, events, actions, objs, sound_offs, ext_sit_mp3_to_wid, SILENT_WID
+        bnk, orig_tb, events, actions, objs, sound_offs, ext_sit_mp3_to_wid, SILENT_WID,
+        rows=ACTIVE_SITUATIONAL_ROWS,
     )
     extra_bat_wids = [bat_wids[i] for i in range(base_slots, len(native_selected))]
     extra_e1_ids = (
@@ -418,14 +445,14 @@ def main():
     for i, (pid, e1, e2, e3) in enumerate(padded_ta):
         struct.pack_into("<4I", data, expand_table_b.TABLE_A_EXT_VA + i * 16, pid, e1, e2, e3)
 
-    # 組裝 17 x 24 TABLE_B_EXT：col 0..16 全原廠；col 17..23 保留開場/上壘/勝利/局間獨立情境曲，
-    # 而 Row 8 (出局)、Row 9、Row 15 因引擎呼叫 vtable+0xc8 (守備方!) 會導致對手進攻時狂播我方得分歌／出局歌，一律還原原廠乾淨音效！
+    # 組裝 17 x 24 TABLE_B_EXT：col 0..16 全原廠；col 17..23 僅保留開場(12)獨立情境曲，
+    # Row 3/7/8/9/13/15 (vtable+0xc8) 與 Row 16 (0x2AB9DE8/0x2AB9FE4 勝敗相反) 一律還原原廠乾淨音效！
     for row in range(17):
         for col in range(17):
             eid = orig_tb[row * 17 + col]
             struct.pack_into("<I", data, expand_table_b.TABLE_B_EXT_VA + (row * 24 + col) * 4, eid)
         for col in range(17, 24):
-            if row in (8, 9, 15):
+            if row in RESTORED_ORIGINAL_ROWS:
                 eid = orig_tb[row * 17 + 16]
             else:
                 eid = new_event_map.get((row, col), orig_tb[row * 17 + 16])

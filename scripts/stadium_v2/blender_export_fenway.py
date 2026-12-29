@@ -2,7 +2,7 @@
 import bpy, bmesh, math, sys, os
 argv = sys.argv[sys.argv.index("--")+1:]
 src, out = argv[0], argv[1]
-sys.path.insert(0, "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models")
+sys.path.insert(0, "/Volumes/威中Mac/實況野球2026/實況野球3D球場工具/mlb_3d_models")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.wm.obj_import(filepath=src)
 meshes=[o for o in bpy.data.objects if o.type=="MESH"]
@@ -20,7 +20,7 @@ for v in m.data.vertices: v.co.z-=gz
 m.data.update()
 # reuse the old cleanup (removes roof over home plate, field-area faces, slivers)
 import importlib.util
-spec=importlib.util.spec_from_file_location("b26","/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/build_fenway_26slot.py")
+spec=importlib.util.spec_from_file_location("b26","/Volumes/威中Mac/實況野球2026/實況野球3D球場工具/mlb_3d_models/build_fenway_26slot.py")
 b26=importlib.util.module_from_spec(spec); spec.loader.exec_module(b26)
 b26.clean_geometry(m)
 bpy.ops.object.select_all(action="DESELECT"); m.select_set(True)

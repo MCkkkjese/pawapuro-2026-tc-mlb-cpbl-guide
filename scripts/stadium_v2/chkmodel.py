@@ -1,7 +1,7 @@
 """Parse a Pawapuro stadium CHK: SINF material table (all sub-materials), textures, GEOX meshes."""
 import sys, struct
-sys.path.insert(0,"/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work")
-sys.path.insert(0,"/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具")
+sys.path.insert(0,"/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work")
+sys.path.insert(0,"/Volumes/威中Mac/實況野球2026/實況野球3D球場工具")
 import chklib, geox_tool
 REC=0x2d8
 def parse(raw):

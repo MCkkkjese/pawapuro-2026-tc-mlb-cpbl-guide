@@ -24,8 +24,8 @@ import expand_table_b
 import rdblib
 
 MAIN_PATH = "/Volumes/威中Mac/本地switch/games/2026-2027/image/mac/main.patched.bin"
-MOD_RDI = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot/RES00.RDI"
-MOD_RDB = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot/RES10.RDB"
+MOD_RDI = "/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/cdvdroot/RES00.RDI"
+MOD_RDB = "/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/cdvdroot/RES10.RDB"
 
 TABLE_A_EXT_VA = 0x5313020
 TABLE_A_EXT_CNT = 120

@@ -1,0 +1,2 @@
+cd /Volumes/威中Mac/實況野球2026/libs/模式自訂/重做主程式_1228b; P="/Volumes/威中Mac/實況野球2026/拆包遊戲/tools/tex_venv/bin/python"
+"$P" patch_menu.py && "$P" bake.py && ./nav.sh && ./k.sh RIGHT w500 RIGHT w500 A w5500 UP w500 A w3500 && ./s.sh h0 640 && ./k.sh DOWN w600 && ./s.sh h1 640 && ./k.sh DOWN w400 A w2500 && ./s.sh h2 640 && ./k.sh B w2500 && ./s.sh h3 640; grep -aE "CRASH" host.log | cut -c1-200; "$P" mont.py m 2 h0 h1 h2 h3

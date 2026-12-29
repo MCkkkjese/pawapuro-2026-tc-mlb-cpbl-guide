@@ -25,7 +25,7 @@ import build_cheers
 import build_cpbl_mod
 import cpbl_rosters
 
-OUT_MOD = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/CPBL_CT_Cheers_Mod"
+OUT_MOD = "/Volumes/威中Mac/實況野球2026/模式測試/mods/CPBL_CT_Cheers_Mod"
 MP3_ROOT = build_cheers.MP3_ROOT
 CT_DIR = os.path.join(MP3_ROOT, "中華隊用曲")
 
@@ -60,7 +60,7 @@ CT_CHANCES = [
     os.path.join(CT_DIR, "026 制霸天下_0.mp3"),
     os.path.join(CT_DIR, "027 誰與爭鋒_0.mp3"),
     os.path.join(CT_DIR, "018 遍地開花_0.mp3"),
-    os.path.join(CT_DIR, "024 藍色風暴_0.mp3"),
+    os.path.join(TRIM_DIR, "022 Team Taiwan_4.mp3"),  # 1222：藍色風暴從中華隊移除，改成 Team Taiwan（富邦自己的不動）
 ]
 
 # 中信兄弟＆中華隊 6 大情境功能曲（經反組譯 exefs/main 100% 實證對應真實列號）：
@@ -211,7 +211,7 @@ def main():
         bnk = bytearray(f.read())
     events, actions, objs, sound_offs = build_cheers.parse_bnk_hirc(bnk)
 
-    with open("/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/exefs/main", "rb") as f:
+    with open("/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/exefs/main", "rb") as f:
         orig_main = f.read()
     orig_ta = [struct.unpack_from("<4I", orig_main, build_cheers.TABLE_A_FO + i * 16) for i in range(build_cheers.TABLE_A_CNT)]
     orig_tb = [struct.unpack_from("<I", orig_main, build_cheers.TABLE_B_FO + i * 4)[0] for i in range(build_cheers.TABLE_B_CNT)]

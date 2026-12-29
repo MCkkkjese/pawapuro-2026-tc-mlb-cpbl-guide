@@ -631,7 +631,7 @@ def get_all_team_display_and_stadium_patches() -> tuple[list[tuple[int, int, str
        同時跳過與日職 12 隊共用的短名稱 VA，確保日職 12 隊 100% 不受影響！
     2) 將 0x51bf79a..0x51bf99a (17 支 SEN_SCS 隊伍: 中職6 + MLB11) 的預設主場 ID (entry + 4) 全數改綁定真實日職頂級球場！
     """
-    with open("/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/exefs/main", "rb") as f:
+    with open("/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/exefs/main", "rb") as f:
         jp = f.read()
 
     RO_DELTA = 0x7B6
@@ -717,16 +717,16 @@ def get_all_team_display_and_stadium_patches() -> tuple[list[tuple[int, int, str
         0x05,  # [ 3] 中信兄弟     -> 阪神甲子園球場
         0x02,  # [ 4] 味全龍       -> 東京巨蛋
         0x09,  # [ 5] 台鋼雄鷹     -> 福岡 PayPay 巨蛋
-        0x02,  # [ 6] 洛杉磯道奇   -> 東京巨蛋
-        0x05,  # [ 7] 紐約洋基     -> 阪神甲子園球場
-        0x01,  # [ 8] 波士頓紅襪   -> 馬自達球場 (經典紅磚外野!)
-        0x25,  # [ 9] 休士頓太空人 -> Es Con Field 北海道 (開合式巨蛋!)
-        0x03,  # [10] 聖地牙哥教士 -> 橫濱球場 (海港露天球場!)
-        0x00,  # [11] 紐約大都會   -> 明治神宮球場
-        0x01,  # [12] 費城費城人   -> 馬自達球場
-        0x04,  # [13] 亞特蘭大勇士 -> 名古屋巨蛋
-        0x0C,  # [14] 巴爾的摩金鶯 -> 樂天生命球場宮城 (紅磚球場!)
-        0x05,  # [15] 芝加哥小熊   -> 阪神甲子園球場 (經典藤蔓古球場!)
+        0x1A,  # [ 6] 洛杉磯道奇   -> 道奇球場 (MATSUYAMA)
+        0x19,  # [ 7] 紐約洋基     -> 洋基球場 (KURASHIKI)
+        0x06,  # [ 8] 波士頓紅襪   -> 芬威球場 (KOBE)
+        0x17,  # [ 9] 休士頓太空人 -> 大金/美粒果球場 (MALL)
+        0x10,  # [10] 聖地牙哥教士 -> 沛可球場 (KASENJIKI)
+        0x11,  # [11] 紐約大都會   -> 花旗球場 (SCHOOL)
+        0x1D,  # [12] 費城費城人   -> 市民銀行球場 (PFONE2)
+        0x1C,  # [13] 亞特蘭大勇士 -> 儲億球場 (PFONE1)
+        0x0D,  # [14] 巴爾的摩金鶯 -> 金鶯公園 (SHIMIN)
+        0x23,  # [15] 芝加哥小熊   -> 瑞格利球場 (IRIS)
         0x0A,  # [16] 德州遊騎兵   -> 京瓷巨蛋大阪
     ]
     raw_patches = []

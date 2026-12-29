@@ -1,0 +1,25 @@
+﻿league,team_abbr,player_name,en_name,skin_code,fixed_head_id,beard_id,beard_color,hair_style,hair_color,eye_shape,eye_color,brow_shape,brow_color,glasses_id,glasses_col1,glasses_col2
+MLB,HOU,Cavan Biggio,Cavan Biggio,1,0,19,1,74,1,16,1,13,1,0,0,0
+MLB,HOU,CJ Alexander,CJ Alexander,1,0,19,6,39,6,16,4,3,6,0,0,0
+MLB,CLE,Nolan Jones,Nolan Jones,1,0,19,1,127,1,12,3,40,1,0,0,0
+MLB,CLE,Dayan Frias,Dayan Frias,3,0,12,0,127,1,16,0,6,1,0,0,0
+MLB,LAA,Cade Marlowe,Cade Marlowe,1,0,19,3,34,6,16,3,13,6,0,0,0
+MLB,LAA,Jeimer Candelario,Jeimer Candelario,3,0,40,0,105,1,18,0,4,1,0,0,0
+MLB,NYM,Ryan Clifford,Ryan Clifford,1,0,0,0,11,6,12,4,40,6,0,0,0
+MLB,NYM,Jihwan Bae,Jihwan Bae,0,0,0,0,39,1,3,0,19,1,0,0,0
+MLB,NYY,Yanquiel Fernández,Yanquiel Fernández,2,0,40,0,95,1,15,0,51,1,0,0,0
+MLB,NYY,Ernesto Martinez Jr.,Ernesto Martinez Jr.,2,0,12,0,95,1,16,0,51,1,0,0,0
+MLB,STL,Ramon Mendoza,Ramon Mendoza,3,0,40,0,93,1,16,0,6,1,0,0,0
+MLB,STL,Bligh Madris,Bligh Madris,5,0,0,0,39,1,16,1,34,1,0,0,0
+MLB,STL,Brody Moore,Brody Moore,1,0,40,4,33,1,16,4,40,1,0,0,0
+MLB,STL,Colton Ledbetter,Colton Ledbetter,5,0,19,6,34,1,16,3,13,1,0,0,0
+MLB,WSH,Trey Lipscomb,Trey Lipscomb,3,0,17,0,46,1,16,0,13,1,0,0,0
+MLB,WSH,Phillip Glasser,Phillip Glasser,1,0,19,1,97,1,16,1,34,1,0,0,0
+MLB,WSH,Robert Hassell III,Robert Hassell III,1,0,0,0,33,1,16,4,34,1,0,0,0
+MLB,SEA,Victor Labrada,Victor Labrada,3,0,40,0,93,1,14,3,4,1,0,0,0
+MLB,SEA,Alejo Lopez,Alejo Lopez,5,0,0,0,113,1,15,0,51,1,0,0,0
+MLB,CIN,Michael Chavis,Michael Chavis,1,0,40,1,39,1,12,4,40,1,0,0,0
+MLB,CIN,Garrett Hampson,Garrett Hampson,1,0,40,6,39,6,15,3,0,6,0,0,0
+MLB,CIN,Orlando Arcia,Orlando Arcia,3,0,12,0,113,1,14,0,20,1,0,0,0
+MLB,ATH,Joey Meneses,Joey Meneses,5,0,19,0,93,1,14,1,38,1,0,0,0
+MLB,MIA,Jonathon Long,Jonathon Long,5,0,40,0,127,1,16,0,38,1,0,0,0

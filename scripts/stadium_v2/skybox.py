@@ -73,7 +73,7 @@ def skyline_mask(a):
 def groups(night=False):
     """全部 15 座 MLB 球場統一使用芬威球場（Boston）的 360° 藍天＋清晰城市天際線（city view）包圍！"""
     res = []
-    fenway_day = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/sky_box_day"
+    fenway_day = "/Volumes/威中Mac/實況野球2026/實況野球3D球場工具/mlb_3d_models/Fenway_Park/Fenway_Park_2003/sky_box_day"
     if not os.path.isdir(fenway_day):
         fenway_day = os.path.join(stadiums.S["src"], "..", "..", "Fenway_Park", "Fenway_Park_2003", "sky_box_day")
     if os.path.exists(os.path.join(fenway_day, "xp.webp")):
@@ -104,23 +104,13 @@ def groups(night=False):
             H_full, W_full = 1024, 1024
             full = np.zeros((H_full, W_full, 4), np.uint8)
             v = np.linspace(0.0, 1.0, H_full, dtype=np.float32)[:, None]
-            # 上層清澈湛藍 [28, 66, 134] -> 下層柔和淡藍 [64, 110, 176]（經遊戲光照約 ×2.1 後呈現自然藍天！）
-            r = 28.0 + 36.0 * v
-            g = 66.0 + 44.0 * v
-            b = 134.0 + 42.0 * v
-
-            # 貼上 OOTP 原始真實天空雲朵（僅保留較亮雲層並染上清澈 MLB 藍天，不再用假 sine 波雲團）
-            day_full = np.array(
-                day.crop((0, int(day.height * 0.08), day.width, int(day.height * 0.48))).resize((W_full, H_full), Image.LANCZOS)
-            ).astype(np.float32)
-            # 以藍紅差判斷白雲：越白/灰亮的雲層權重越高
-            luma = 0.299 * day_full[:, :, 0] + 0.587 * day_full[:, :, 1] + 0.114 * day_full[:, :, 2]
-            sat = day_full[:, :, 2] - day_full[:, :, 0]
-            cloud_w = np.clip((luma - 145.0) / 85.0, 0.0, 1.0) * np.clip((55.0 - sat) / 45.0, 0.0, 1.0)
-            cloud_w *= np.clip(1.0 - np.abs(v - 0.30) / 0.28, 0.0, 1.0) * 0.55
-            r = r * (1.0 - cloud_w) + 126.0 * cloud_w
-            g = g * (1.0 - cloud_w) + 136.0 * cloud_w
-            b = b * (1.0 - cloud_w) + 150.0 * cloud_w
+            # 統一無縫 MLB 湛藍漸層天空（移除單面獨立雲層避免四角接縫與色塊感，與 I_STADIUM_BG_COLOR 一致）
+            r = 34.0 + 30.0 * v
+            g = 74.0 + 38.0 * v
+            b = 142.0 + 34.0 * v
+            r = np.broadcast_to(r, (H_full, W_full))
+            g = np.broadcast_to(g, (H_full, W_full))
+            b = np.broadcast_to(b, (H_full, W_full))
 
             full[:, :, 0] = np.clip(r, 0, 255).astype(np.uint8)
             full[:, :, 1] = np.clip(g, 0, 255).astype(np.uint8)

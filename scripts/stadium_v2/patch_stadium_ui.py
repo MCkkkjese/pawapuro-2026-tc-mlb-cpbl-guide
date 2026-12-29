@@ -16,8 +16,8 @@ import os, sys, struct, zlib, time, shutil
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 
-sys.path.insert(0, "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work")
-sys.path.insert(0, "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/libs")
+sys.path.insert(0, "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work")
+sys.path.insert(0, "/Volumes/威中Mac/實況野球2026/libs")
 import build_cpbl_mod, cpbl_assets, txlib, rdblib, etcpak
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,7 +25,7 @@ OVERVIEW = os.path.join(HERE, "verify", "精選16座總覽")
 FINAL_DIR = os.path.join(HERE, "verify", "1220_final")
 TOUR_DIR = os.path.join(HERE, "verify", "1220_tour")
 OUT = os.path.join(HERE, "verify", "ui_patch_out")
-MOD_CDVD = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
+MOD_CDVD = "/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
 FONT_PATH = "/System/Library/Fonts/STHeiti Medium.ttc"
 
 # (ST編號, 顯示名稱, 優先圖片清單)

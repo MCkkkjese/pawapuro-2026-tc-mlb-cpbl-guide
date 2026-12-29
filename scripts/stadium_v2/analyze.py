@@ -1,5 +1,5 @@
 import sys,collections
-sys.path.insert(0,"/Volumes/威中Mac/Switch模擬器相關/重做實況野球/球場工具v2")
+sys.path.insert(0,"/Volumes/威中Mac/實況野球2026/球場工具v2")
 import chkmodel, build_cpbl_mod
 rdi=build_cpbl_mod.RepackRdiIndex()
 KEEP=("p01_ground","sky","kumo","cloud","sora")

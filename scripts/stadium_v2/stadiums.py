@@ -3,7 +3,7 @@
 新增球場：複製一筆，改 stem（遊戲槽代碼，見 mlb_slot_map.txt）、spect（SPECT 檔名）、src（OOTP 模型資料夾）。"""
 import os
 
-MODELS = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具/mlb_3d_models"
+MODELS = "/Volumes/威中Mac/實況野球2026/實況野球3D球場工具/mlb_3d_models"
 
 CFG = {
     "fenway": dict(

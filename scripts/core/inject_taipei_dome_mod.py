@@ -19,7 +19,7 @@ for p in (WORK_DIR, TOOL_DIR):
 import geox_tool
 import rdblib
 
-MOD_CDVD = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/CPBL_6Teams_Mod/romfs/cdvdroot"
+MOD_CDVD = "/Volumes/威中Mac/實況野球2026/模式測試/mods/CPBL_6Teams_Mod/romfs/cdvdroot"
 SRC_DIR = os.path.join(WORK_DIR, "custom_stadiums", "TAIPEIDOME")
 
 FILE_MAP = [

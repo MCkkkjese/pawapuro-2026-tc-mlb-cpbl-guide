@@ -14,7 +14,7 @@ import subprocess
 import time
 import urllib.parse
 
-WORK_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work"
+WORK_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work"
 CHUNK_DIR = os.path.join(WORK_DIR, "phase4_chunks")
 DONE_DIR = os.path.join(WORK_DIR, "phase4_done")
 GTRANS_CACHE = os.path.join(WORK_DIR, "phase4_gtrans_done.json")

@@ -19,11 +19,11 @@ from array import array
 
 from PIL import ImageFont
 
-BASE_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026"
+BASE_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026"
 WORK_DIR = os.path.join(BASE_DIR, "work")
 REPACK_ROMFS = os.path.join(BASE_DIR, "repack_romfs", "cdvdroot")
 REPACK_MAIN = os.path.join(BASE_DIR, "repack_exefs", "main")
-MOD_OUT = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/CPBL_6Teams_Mod"
+MOD_OUT = "/Volumes/威中Mac/實況野球2026/模式測試/mods/CPBL_6Teams_Mod"
 
 sys.path.insert(0, WORK_DIR)
 import cpbl_rosters

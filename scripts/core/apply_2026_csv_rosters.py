@@ -33,7 +33,7 @@ import mlb_rosters
 import rdblib
 
 CSV_PATH = "/Users/wayne/Downloads/2026_cpbl_mlb_rosters.csv"
-MOD_DIR = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
+MOD_DIR = "/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
 MOD_RDI = os.path.join(MOD_DIR, "RES00.RDI")
 MOD_RDB = os.path.join(MOD_DIR, "RES10.RDB")
 

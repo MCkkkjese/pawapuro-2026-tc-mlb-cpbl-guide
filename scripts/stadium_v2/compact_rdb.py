@@ -1,8 +1,8 @@
 # 壓縮 mod 的 RES10.RDB：只保留 RDI 仍指向的資料（RDB 超過 8 GiB 遊戲會去找 RES20 而當機）
 import os, sys, struct, shutil, time
-sys.path.insert(0, "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/libs")
+sys.path.insert(0, "/Volumes/威中Mac/實況野球2026/libs")
 import rdblib
-D = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
+D = "/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
 HERE = os.path.dirname(os.path.abspath(__file__))
 rdi_p, rdb_p, new_p = (os.path.join(D, x) for x in ("RES00.RDI", "RES10.RDB", "RES10.RDB.new"))
 bk = os.path.join(HERE, "backup_mod_" + time.strftime("%Y%m%d_%H%M%S") + "_precompact"); os.makedirs(bk); shutil.copy2(rdi_p, bk)

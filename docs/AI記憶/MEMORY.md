@@ -1,0 +1,36 @@
+- [Switch 漢化規範](switch-tc-translation-requirements.md) — 單一 .nsp、只存外接硬碟、台灣術語、洋將用英文名、取字串防呆
+- [Switch 漢化進度](switch-tc-translation-status.md) — 實況野球2026 缺字 1,178 個變・；野球魂2021 32 秒 SIGBUS 閃退；檔案位置與架構
+- [實況野球2026 圖片改繁中流程](pawapuro2026-image-text-pipeline.md) — 現行 1224f；字不可比原字大；重做前要設 LIVE_RDI
+- [實況野球2026 中華隊應援曲](pawapuro2026-cheer-songs.md) — 編輯器音符版進度、MP3 換曲交接、現行 .nsp 與球場 mod 位置
+- [實況野球2026 MLB 球場 mod](pawapuro2026-stadium-mod.md) — 依 part 分區放槽、不可覆寫 dmy 貼圖；觀眾位置待解
+- [外派給 Gemini](delegate-to-gemini.md) — 複雜耗時工作交給 Mac 的 Gemini app 任務模式，我檢查後整合
+- [球場目標：15 座 MLB](stadium-goal-30-hd.md) — 台灣七座暫停；30 座目標已作廢
+- [實況野球2026 最新交接 1222](pawapuro2026-handoff-1222.md) — 動工前先讀；現行只有 15 座 MLB 球場，舊清單已過時
+- [實況野球修問題前先問](ask-before-fixing-pawapuro.md) — 他和另一個 AI 可能已有解法，先問再改
+- [實況野球2026 12-22 修改](pawapuro2026-changes-1222b.md) — 主程式 MD5、日職還原、打線表、鏡頭；1222c 八項修正已安裝、未實測
+- [實況野球不壓縮、用多個 mod](pawapuro-no-compress-multi-mod.md) — 不跑壓縮、不縮貼圖；日職球場保持原版
+- [實況野球每次改動要換版本號](pawapuro-title-version-stamp.md) — 安裝後最後一步跑 stamp_version.py，標題右下角顯示 MOD 版本
+- [實況野球譯文重做](pawapuro2026-retranslate.md) — 8.7 萬條已全部重翻並安裝（1223e），未進遊戲確認；改單句的方法在交接檔 §14
+- [實況野球2026 成績與名字](pawapuro2026-stats-names.md) — 1223d 起英文名顯示 J.Soto 格式；舊工具用全名找人會對不到
+
+- [實況野球2026 球場預覽與台灣七座](pawapuro2026-stadium-preview.md) — 留 8 座 MLB＋7 座台灣；台灣球場第四版只有洲際已裝（1223i），其餘未裝；新莊只有兩層看台
+- [The Show 26 球場](theshow26-stadium-extract.md) — 15 座 MLB 全部重建，現行 1224b，離線通過、未進遊戲確認
+- [不要搶滑鼠開遊戲](offline-check-no-game.md) — 離線檢查、給他看比對圖；先確認檢查程式能重現問題
+- [實況野球2026 1224c 球場](pawapuro2026-1224c-pending.md) — 已安裝；看台一律用 The Show 原始形狀，鏡頭被擋靠「單面.py」解決
+- [RES10 開頭不可覆寫](pawapuro-res10-header.md) — 一開就閃退（2002-3005）先查次方值是不是 9
+- [檢查程式別吃光記憶體](no-memory-heavy-checks.md) — 16 GB；單一行程、串流、設上限
+- [實況野球2026 鏡頭與休息室 1224g](pawapuro2026-camera-dugout.md) — 現行版本；看台分組 ±58°、休息室定位、重建與檢查流程
+- [實況野球2026 1224h 起的球場](pawapuro2026-1224h-stadiums.md) — 全解鎖、日夜全開、25 座自製 MLB；主程式與 RDI 要成對還原
+- [實況野球 31 人上限](pawapuro-roster-31-limit.md) — 現行 1224i；選 DH 制閃退的原因，改名單後要跑 fix_roster31.py
+- [實況野球2026 1224j](pawapuro2026-1224j-wip.md) — 前一版，已被 1225a 取代
+- [實況野球觀眾一直閃](pawapuro-crowd-flicker.md) — 未證實原因；已排除清單、陰影清單嫌疑、觀眾實際上限 9,184
+- [實況野球2026 1225a](pawapuro2026-1225a.md) — 前一版；安裝用 整排.py
+- [實況野球2026 1225b～1225e](pawapuro2026-1225b.md) — 1225e（球場檔仍是這版）；25 座都用芬威舊城市景，重建用 全做.sh
+- [實況野球直接修不要問](pawapuro-fix-without-asking.md) — 2026-12-25 起取代「修問題前先問」
+- [實況野球2026 1228b](pawapuro2026-1228b.md) — **現行版本**；夜間黑的真因是燈光圖 UV、打光.py、演出檔換位
+- [球場畫面先看圖再裝](show-before-install-pawapuro.md) — 每座切幾張給他確認才安裝；先自己挑錯
+- [實況野球2026 1228a](pawapuro2026-1228a.md) — 前一版；修兩個閃退、借用程式空位前要跑 jt.py、手機包重做法
+- [實況野球2026 1227e](pawapuro2026-1227c.md) — 前一版（檔名沿用 1227c）；四模式季賽、真人選秀、還原法；**手機版是另一份主程式，改版要另外重做再推送**
+- [實況野球2026 1227b](pawapuro2026-1227b.md) — 前一版，已被 1227c 取代
+- [實況野球2026 1227a](pawapuro2026-1227a.md) — 前一版；跟球鏡頭與休息室進出點的真正來源在主程式
+- [實況野球2026 專案資料夾](pawapuro2026-project-folder.md) — **先看這個**；已搬到 /Volumes/威中Mac/實況野球2026，入口 CLAUDE.md

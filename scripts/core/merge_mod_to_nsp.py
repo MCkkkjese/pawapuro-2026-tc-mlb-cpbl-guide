@@ -11,13 +11,13 @@ import struct
 import subprocess
 import sys
 
-BASE_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026"
+BASE_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026"
 WORK_DIR = os.path.join(BASE_DIR, "work")
 REPACK_EXEFS = os.path.join(BASE_DIR, "repack_exefs")
 REPACK_ROMFS = os.path.join(BASE_DIR, "repack_romfs")
-MOD_DIR = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/CPBL_6Teams_Mod"
+MOD_DIR = "/Volumes/威中Mac/實況野球2026/模式測試/mods/CPBL_6Teams_Mod"
 
-HACPACK = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/tools/hacPack/hacpack"
+HACPACK = "/Volumes/威中Mac/實況野球2026/拆包遊戲/tools/hacPack/hacpack"
 HPKEYS = os.path.join(WORK_DIR, "hacpack.keys")
 ORIG_KEYS = "/Volumes/威中Mac/Switch模擬器相關/ProdKeys資料夾/ProdKeys.-v22.5.0龍神模擬器/prod.keys"
 NX_UNPACK = "/Applications/S2Arm.app/Contents/Resources/Engine/Binaries/Reader/nx_unpack"
@@ -63,7 +63,7 @@ def patch_exefs_with_cpbl_names(out_exefs: str):
 
 
 def run_hacpack(exefs_dir: str, romfs_dir: str):
-    pkg_dir = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/tmp_pack"
+    pkg_dir = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/tmp_pack"
     ctl_in = os.path.join(pkg_dir, "ctl_in")
     nca_dir = os.path.join(pkg_dir, "nca")
     nsp_dir = os.path.join(pkg_dir, "nsp")

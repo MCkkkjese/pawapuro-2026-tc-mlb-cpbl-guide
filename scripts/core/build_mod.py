@@ -12,8 +12,8 @@ import os
 import struct
 import sys
 
-WORK_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work"
-MAIN_PATH = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/exefs/main"
+WORK_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work"
+MAIN_PATH = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/exefs/main"
 MOD_DIR = "/Volumes/威中Mac/Switch模擬器相關/漢化遊戲/實況野球2026-2027_繁中Mod"
 
 sys.path.insert(0, WORK_DIR)

@@ -5,8 +5,8 @@ import os
 import re
 import struct
 
-MAIN_PATH = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/exefs/main"
-OUT_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work"
+MAIN_PATH = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/exefs/main"
+OUT_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work"
 
 
 def parse_nso_and_dyn_hi(data: bytes):

@@ -28,11 +28,11 @@ import build_cpbl_mod
 import cpbl_rosters
 import rdblib
 
-SRC_SND = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/repack_romfs/cdvdroot/sound"
+SRC_SND = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/repack_romfs/cdvdroot/sound"
 MOD_OUT = build_cpbl_mod.MOD_OUT
 OUT_SND = os.path.join(MOD_OUT, "romfs", "cdvdroot", "sound")
 MP3_ROOT = "/Volumes/威中Mac/Switch模擬器相關/應援曲/MP3"
-WEM_CACHE = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work/wem_cache"
+WEM_CACHE = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work/wem_cache"
 
 TABLE_A_FO = 0x4C42AF6
 TABLE_A_CNT = 94
@@ -335,7 +335,7 @@ def main():
         bnk = bytearray(f.read())
     events, actions, objs, sound_offs = parse_bnk_hirc(bnk)
 
-    with open("/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/exefs/main", "rb") as f:
+    with open("/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/exefs/main", "rb") as f:
         orig_main = f.read()
 
     # 讀取原本 TABLE_A 94 組 (E1, E2, E3) 與 TABLE_B 289 組 EID

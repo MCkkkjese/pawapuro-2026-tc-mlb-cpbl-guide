@@ -88,3 +88,46 @@ def build(raw, groups, lift=0.05):
         corners = [pt(a0, d0, yf), pt(a1, d0, yf), pt(a1, d1, yb), pt(a0, d1, yb)]
         struct.pack_into("<12f", b, o, *[c for xyz in corners for c in xyz])
     return bytes(b), len(P)
+
+
+# ───────── 走道網（賣啤酒的人走的路線）2026-12-22 解出 ─────────
+# 座位表後面：檔頭 0x68 的 u32 = 走道段數 N，每段 88 bytes：
+#   +0 前端 xyz、+12 後端 xyz、+24 長度、+28 (人流值)、+32 u16[8] 前端連到誰、+48 u16[8] 後端連到誰（值 = 段號*2 + 端），
+#   +64 前端連結數、+65 後端連結數、之後為旗標（保留）
+def fix_aisles(raw, groups, lift=0.03):
+    b = bytearray(raw)
+    nb, ns, n3 = struct.unpack_from("<HHI", b, 0x64); t0 = B0 + nb * BS + ns * SS
+    F = np.frombuffer(bytes(b), "<f4", n3 * 22, t0).reshape(n3, 22).copy()
+    H = np.frombuffer(bytes(b), "<u2", n3 * 44, t0).reshape(n3, 44); C = np.frombuffer(bytes(b), "u1", n3 * 88, t0).reshape(n3, 88)
+    assert np.mean(abs(np.linalg.norm(F[:, 3:6] - F[:, :3], axis=1) - F[:, 6]) < .05) > .99, "走道表格式不符"
+    par = list(range(n3))
+    def fd(x):
+        while par[x] != x: x = par[x]
+        return x
+    for i in range(n3):
+        for c0, cb in ((16, 64), (24, 65)):
+            for k in range(C[i, cb]): par[fd(i)] = fd(int(H[i, c0 + k]) // 2)
+    comp = {}
+    for i in range(n3): comp.setdefault(fd(i), []).append(i)
+    T = np.concatenate([g["pos"] for g in groups if any(any(k in n.lower() for k in SEAT_KEYS) for n in g["names"])]).astype(np.float64)
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); ar = np.linalg.norm(n, axis=1) / 2; n = n / np.maximum(ar * 2, 1e-9)[:, None]; n *= np.sign(n[:, 1:2] + 1e-9)
+    e = np.stack([np.linalg.norm(T[:, 1] - T[:, 2], axis=1), np.linalg.norm(T[:, 2] - T[:, 0], axis=1), np.linalg.norm(T[:, 0] - T[:, 1], axis=1)], 1)
+    inr = 2 * ar / np.maximum(e.sum(1), 1e-9); ic = (T * e[:, :, None]).sum(1) / np.maximum(e.sum(1), 1e-9)[:, None]
+    ok = (n[:, 1] > .55) & (n[:, 1] < .995) & (np.hypot(ic[:, 0], ic[:, 2]) < 170)
+    need = 2.0
+    while (ok & (inr > need)).sum() < 25 and need > .6: need -= .2
+    q = np.nonzero(ok & (inr > need))[0]; use = np.zeros(len(q)); th = np.degrees(np.arctan2(ic[q, 0], -ic[q, 2]))
+    for seg in sorted(comp.values(), key=len, reverse=True):
+        P = F[seg][:, :6].reshape(-1, 3).astype(np.float64); c = (P.min(0) + P.max(0)) / 2
+        a = np.degrees(np.arctan2(c[0], -c[2])); j = np.argmin(abs((th - a + 180) % 360 - 180) + 9 * use); use[j] += 1; k = q[j]
+        out = np.array([c[0], c[2] + 40]); out /= max(np.linalg.norm(out), 1e-6); lat = np.array([-out[1], out[0]])
+        d = (P[:, [0, 2]] - c[[0, 2]]); u = d @ lat; v = d @ out; s = min(1.0, inr[k] * .92 * n[k, 1] / max(np.hypot(u, v).max(), 1e-6))
+        g = -np.array([n[k, 0], n[k, 2]]); g /= np.linalg.norm(g); gl = np.array([-g[1], g[0]])      # 上坡方向
+        xz = ic[k, [0, 2]] + (u * s)[:, None] * gl + (v * s)[:, None] * g
+        y = ic[k, 1] - ((xz[:, 0] - ic[k, 0]) * n[k, 0] + (xz[:, 1] - ic[k, 2]) * n[k, 2]) / n[k, 1] + lift
+        F[seg, :6] = np.stack([xz[:, 0], y, xz[:, 1]], 1).reshape(-1, 6)
+    F[:, 6] = np.linalg.norm(F[:, 3:6] - F[:, :3], axis=1)
+    for i in range(n3): b[t0 + i * 88:t0 + i * 88 + 28] = F[i, :7].astype("<f4").tobytes()
+    assert len(b) == len(raw)
+    print(f"  [走道] {n3} 段、{len(comp)} 塊 → {len(np.nonzero(use)[0])} 個看台斜面（內切半徑 ≥ {need:.1f}m）")
+    return bytes(b)

@@ -158,12 +158,14 @@ def clone_hirc_events_for_expanded_cols(
     sound_offs: dict,
     mp3_to_wid: dict[str, int],
     silent_wid: int,
+    rows: dict[int, str] | None = None,
 ) -> dict[tuple[int, int], int]:
     """
-    在 Music_Ouen.bnk 的 HIRC 區塊尾端，為 col 17..23 × 8 大情境列（56 組）
+    在 Music_Ouen.bnk 的 HIRC 區塊尾端，為 col 17..23 × 指定情境列
     複製完整的 (Sound_prim, Sound_mute, LayerCntr, PlayAction, Event) 物件。
     回傳 {(row, col): new_event_id}。
     """
+    active_rows = SITUATIONAL_ROWS if rows is None else rows
     # 定位 HIRC 區塊起點與大小
     pos = 0
     hirc_off = None
@@ -206,7 +208,7 @@ def clone_hirc_events_for_expanded_cols(
     added_objs = 0
     new_event_map: dict[tuple[int, int], int] = {}
 
-    for row, func_key in SITUATIONAL_ROWS.items():
+    for row, func_key in active_rows.items():
         tmpl_eid = orig_tb[row * 17 + 16]
         tmpl_acts = events[tmpl_eid]
         # 找出 play action (type 1027 -> LayerCntr type 9)
@@ -287,7 +289,7 @@ def clone_hirc_events_for_expanded_cols(
     bnk[hirc_end:hirc_end] = new_chunks
     struct.pack_into("<I", bnk, hirc_off + 4, hirc_sz + len(new_chunks))
     struct.pack_into("<I", bnk, hirc_off + 8, num_objs + added_objs)
-    print(f"  [HIRC 擴充] 成功複製 56 組獨立事件 (共新增 {added_objs} 個 Wwise 物件, +{len(new_chunks):,d} bytes)！")
+    print(f"  [HIRC 擴充] 成功複製 {len(new_event_map)} 組獨立事件 (共新增 {added_objs} 個 Wwise 物件, +{len(new_chunks):,d} bytes)！")
     return new_event_map
 
 

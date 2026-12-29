@@ -1,0 +1,21 @@
+請幫我查 24 位美國職棒球員最近（2025～2026）的公開大頭照外觀，填成 CSV，用在棒球遊戲的捏臉設定。請逐一搜尋 MLB 官方大頭照再填，不要憑印象猜。
+
+球員（隊,姓名）：
+HOU,Cavan Biggio; HOU,CJ Alexander; CLE,Nolan Jones; CLE,Dayan Frias; LAA,Cade Marlowe; LAA,Jeimer Candelario; NYM,Ryan Clifford; NYM,Jihwan Bae; NYY,Yanquiel Fernández; NYY,Ernesto Martinez Jr.; STL,Ramon Mendoza; STL,Bligh Madris; STL,Brody Moore; STL,Colton Ledbetter; WSH,Trey Lipscomb; WSH,Phillip Glasser; WSH,Robert Hassell III; SEA,Victor Labrada; SEA,Alejo Lopez; CIN,Michael Chavis; CIN,Garrett Hampson; CIN,Orlando Arcia; ATH,Joey Meneses; MIA,Jonathon Long
+
+欄位（只能填列出的代碼）：
+team,name,skin,hair_len,hair_color,beard,beard_color,eye_color,glasses,look_alike,confidence,source_url
+skin：0=亞裔膚色 1=白皙 2=深褐黑 3=古銅拉丁 5=小麥色
+hair_len：short / long / curly / bald
+hair_color、beard_color：0=黑 1=深棕 6=棕 3=淺棕金 4=紅
+beard：none / stubble（短鬚）/ goatee（山羊鬍）/ full（落腮鬍）/ mustache
+eye_color：0=黑褐 1=棕 3=綠 4=藍
+glasses：0 或 1
+look_alike：一位長相最接近的現役大聯盟一軍球員英文全名
+confidence：高/中/低（沒看到照片就填低）
+
+交出前自我檢查：
+1. 剛好 24 列，姓名和上面完全一致，沒有重複或遺漏。
+2. 每欄代碼都在允許範圍內；beard=none 時 beard_color 填 0。
+3. 查不到照片的不要編造，confidence 填低，source_url 留空。
+4. 最後只輸出一個 CSV 程式碼區塊，不要其他說明。

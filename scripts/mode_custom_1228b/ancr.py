@@ -1,0 +1,1 @@
+import mem,struct;b=mem.b();n=mem.u32(b+0x113367f0);print('次數',n,[hex((mem.u32(b+0x113367f8+8*(i%32))-(b&0xffffffff))&0xffffffff) for i in range(max(0,n-32),n)]);print(struct.unpack('<6f',mem.rd(b+0x112966fc,24)))

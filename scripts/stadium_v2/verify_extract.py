@@ -1,7 +1,7 @@
 """把產出的 CHK 反向拆回 OBJ+貼圖（完全按遊戲讀取規則：SINF 綁定、strip 索引、half UV、BC7 swizzle），供 Blender 離線渲染比對。"""
 import sys, os, struct, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work")
+sys.path.insert(0, "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work")
 import chkmodel, txlib, texture2ddecoder as td
 from PIL import Image
 src, outdir = sys.argv[1], sys.argv[2]

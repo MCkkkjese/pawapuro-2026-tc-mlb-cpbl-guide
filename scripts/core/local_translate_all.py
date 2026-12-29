@@ -9,7 +9,7 @@ import os
 import re
 import time
 
-TOOLS_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/tools"
+TOOLS_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/tools"
 os.environ["HF_HOME"] = os.path.join(TOOLS_DIR, "hf_cache")
 os.environ["TMPDIR"] = os.path.join(TOOLS_DIR, "tmp")
 
@@ -17,7 +17,7 @@ import ctranslate2
 import sentencepiece as spm
 from huggingface_hub import hf_hub_download, snapshot_download
 
-WORK_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work"
+WORK_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work"
 RODATA_JSON = os.path.join(WORK_DIR, "rodata_jp_all.json")
 TRANS_UI_JSON = os.path.join(WORK_DIR, "translations_zhtw.json")
 TRANS_RDB_JSON = os.path.join(WORK_DIR, "rdb_translations_zhtw.json")

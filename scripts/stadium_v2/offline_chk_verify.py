@@ -5,15 +5,15 @@ offline_chk_verify.py — 直接反讀最終要塞進遊戲的 D<STEM>.CHK / N<S
 用 Blender EEVEE 在電腦上離線模擬遊戲光照 (×2.1) 渲染 4 視角高清總覽圖，不用每次都開遊戲！
 
 用法：
-  /Volumes/威中Mac/Switch模擬器相關/拆包遊戲/tools/tex_venv/bin/python3 offline_chk_verify.py dodger fenway wrigley petco camden
+  /Volumes/威中Mac/實況野球2026/拆包遊戲/tools/tex_venv/bin/python3 offline_chk_verify.py dodger fenway wrigley petco camden
 """
 import os, sys, json, struct, subprocess, shutil
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORK = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work"
-LIBS = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/libs"
+WORK = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work"
+LIBS = "/Volumes/威中Mac/實況野球2026/libs"
 for p in (HERE, WORK, LIBS):
     if p not in sys.path:
         sys.path.insert(0, p)

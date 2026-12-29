@@ -14,7 +14,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-WORK_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work"
+WORK_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work"
 sys.path.insert(0, WORK_DIR)
 import rdblib
 

@@ -31,12 +31,12 @@ import pro_uniforms
 import rdblib
 import txlib
 
-REF_ROOT = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/官方球衣參考圖"
+REF_ROOT = "/Volumes/威中Mac/實況野球2026/官方球衣參考圖"
 MLB_PHOTO_DIR = os.path.join(REF_ROOT, "MLB")
 CPBL_PHOTO_DIR = os.path.join(REF_ROOT, "CPBL")
-LOGO_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work/team_logos"
-UNI_REF_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work/uni_ref"
-MOD_DIR = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
+LOGO_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work/team_logos"
+UNI_REF_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work/uni_ref"
+MOD_DIR = "/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
 MOD_RDI = os.path.join(MOD_DIR, "RES00.RDI")
 MOD_RDB = os.path.join(MOD_DIR, "RES10.RDB")
 PREVIEW_PNG = os.path.join(REF_ROOT, "36隊實寫3D球衣貼圖總覽.png")

@@ -33,3 +33,15 @@ save-backups/
 __pycache__/
 *.pyc
 .DS_Store
+
+# 額外排除編譯檔與執行期檔案
+*.img
+*.s2arm
+*.dylib
+*.so
+*.sock
+*.pid
+*.log
+*.tar*
+*.gz
+基底/

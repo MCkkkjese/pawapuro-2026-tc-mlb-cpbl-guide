@@ -19,8 +19,8 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORK = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work"
-OLD = "/Volumes/威中Mac/Switch模擬器相關/重做實況野球/實況野球3D球場工具"
+WORK = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work"
+OLD = "/Volumes/威中Mac/實況野球2026/實況野球3D球場工具"
 for p in (HERE, WORK, OLD, os.path.join(OLD, "mlb_3d_models")):
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -35,7 +35,7 @@ STAD = os.path.join(HERE, SC["dir"])
 OBJ = os.path.join(STAD, SC["obj"])
 MTL = OBJ[:-4] + ".mtl"
 OUT = os.path.join(STAD, "out")
-MOD_CDVD = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
+MOD_CDVD = "/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
 
 KEEP = ("p01_ground", "sky", "kumo", "cloud", "sora", "bench", "dugout",
         "backnet", "backfence", "kanaami0_1st_long_pawa", "kanaami0_3rd_long_pawa")   # 保留休息區與本後／一三壘護網圍欄
@@ -56,6 +56,8 @@ TEX_TPL = {
 
 def is_ground(name, avg_up):
     nl = name.lower()
+    if "field_grass2" in nl and stadiums.NAME == "fenway":
+        return False   # 芬威右外野牛棚區草皮：保留以免被紅土補地蓋掉
     if any(k in nl for k in ("panodog", "panonight", "panoday", "sky_box", "skybox")):
         return True
     if "foul_pole" in nl:
@@ -139,14 +141,16 @@ def load_groups():
                 img = fold.atlas(src, k)
                 pos, nor, uv = fold.fold_geometry(pos, nor, uv, k)
                 print(f"  fold {G['names'][:3]} aspect {asp:.1f} → {k} 列, {len(pos)} tris")
+        raw_img = img.copy()
         img = albedo_gain(img, pos, G["names"])
-        out.append(dict(key=key, names=G["names"], pos=pos, norm=nor, uv=uv, img=img, alpha=alpha))
+        out.append(dict(key=key, names=G["names"], pos=pos, norm=nor, uv=uv, img=img, raw_img=raw_img, alpha=alpha))
     # 內外野圍牆廣告看板（OOTP 模型沒有，自行生成）
     import wall_ads
     WG, nb = wall_ads.build_group(g) if SC["wall_ads"] else (None, 0)
     if WG is not None:
-        img = albedo_gain(wall_ads.atlas(), WG["pos"], ["wallads"])
-        out.append(dict(key="wallads", names=["wallads"], pos=WG["pos"], norm=WG["norm"], uv=WG["uv"], img=img, alpha=False))
+        _w_raw = wall_ads.atlas()
+        img = albedo_gain(_w_raw, WG["pos"], ["wallads"])
+        out.append(dict(key="wallads", names=["wallads"], pos=WG["pos"], norm=WG["norm"], uv=WG["uv"], img=img, raw_img=_w_raw, alpha=False))
         print(f"  wall ads: {nb} boards")
     import skybox
     # 動態量測本球場真實外野牆距離（第 96 百分位半徑 + 8m），讓 city view 真正貼合外圍！
@@ -162,45 +166,41 @@ def load_groups():
         print("  [skybox] dynamic R skip:", _e)
     out.extend(skybox.groups())
 
-    # 360° 全場紅土延伸補地裙邊（r=65m..190m, -180°..+180°, y=-0.02m）：
-    # 徹底用與球場一致的暖紅土填補全部外野不規則角落與界外區（含右外野標竿後方），零黑色空隙！
-    # 注意：三角形繞序朝上 (+Y) 且必須經過 albedo_gain() 壓暗，否則白天日光會沖成米白色！
-    try:
-        n_seg = 96
-        angs = np.linspace(math.radians(-180.0), math.radians(180.0), n_seg + 1)
-        r_in, r_out, y_sk = 65.0, 190.0, -0.02
-        sk_pos, sk_uv = [], []
-        for i in range(n_seg):
-            a0, a1 = angs[i], angs[i + 1]
-            p00 = [r_in * math.sin(a0), y_sk, -r_in * math.cos(a0)]
-            p01 = [r_out * math.sin(a0), y_sk, -r_out * math.cos(a0)]
-            p11 = [r_out * math.sin(a1), y_sk, -r_out * math.cos(a1)]
-            p10 = [r_in * math.sin(a1), y_sk, -r_in * math.cos(a1)]
-            sk_pos.append([p00, p11, p01]); sk_uv.append([[0.0, 0.0], [1.0, 4.0], [0.0, 4.0]])
-            sk_pos.append([p00, p10, p11]); sk_uv.append([[0.0, 0.0], [1.0, 0.0], [1.0, 4.0]])
-        sk_pos = np.array(sk_pos, np.float32)
-        _cn = np.cross(sk_pos[:, 1] - sk_pos[:, 0], sk_pos[:, 2] - sk_pos[:, 0])
-        assert float(_cn[:, 1].mean()) > 0.0, f"of_warning_skirt facing down! ny={_cn[:,1].mean()}"
-        sk_nor = np.tile(np.array([0.0, 1.0, 0.0], np.float32), (len(sk_pos), 3, 1))
-        sk_uv = np.array(sk_uv, np.float64)
-        # 與廣島鯉魚紅土完全對齊的暖紅土貼圖（使用廣島原廠紅土細節圖 × 有效反照率 [79, 59, 41]，不再經 albedo_gain 二次壓暗）
-        _ref_h = os.path.join(HERE, "ref_tex", "hiroshima_dirt_1024.png")
-        if os.path.exists(_ref_h):
-            from PIL import Image as _PILImg
-            _arr_h = np.array(_PILImg.open(_ref_h).convert("RGBA").resize((128, 128), _PILImg.LANCZOS), dtype=np.float32)
-            _g_h = _arr_h[:, :, 0]
-            _ratio_h = np.clip(_g_h / max(float(_g_h.mean()), 1.0), 0.72, 1.28)
-            sk_img = np.zeros((128, 128, 4), np.uint8)
-            sk_img[:, :, :3] = np.clip(_ratio_h[:, :, None] * np.array([60.0, 45.0, 31.5], np.float32)[None, None, :], 0, 255).astype(np.uint8)
-            sk_img[:, :, 3] = 255
-        else:
-            rng_sk = np.random.default_rng(77)
-            sk_img = np.zeros((128, 128, 4), np.uint8)
-            sk_img[:, :, :3] = np.clip(np.array([79, 59, 41], np.int16) + rng_sk.integers(-4, 5, size=(128, 128, 3)), 0, 255).astype(np.uint8)
-            sk_img[:, :, 3] = 255
-        out.append(dict(key="of_skirt", names=["of_warning_skirt"], pos=sk_pos, norm=sk_nor, uv=sk_uv, img=sk_img, alpha=False))
-    except Exception as _e:
-        print("  [of_skirt] skip:", _e)
+    # 場內紅土＋場外看台地板（水泥/黑/牛棚草），見 stand_floor.py（取代舊的 360° 全紅土裙邊）
+    import stand_floor
+    _sf = stand_floor.build(g, is_ground, stadiums.NAME)
+    out.append(dict(key="of_skirt", names=["of_warning_skirt"], alpha=False, **_sf))
+    # 芬威右外野牛棚草皮（field_grass2）：抬高到 y=+0.015m，避免被 of_warning_skirt (-0.02m) 覆蓋，
+    # 並對齊甲子園天然草皮單層有效反照率 [35.5, 40.1, 21.5]（夜間自動切換為 [72.7, 82.4, 44.2]）
+    if stadiums.NAME == "fenway" and "field_grass2" in g:
+        try:
+            _fg_idx = [i for i, x in enumerate(out) if any(n.lower() == "field_grass2" for n in x["names"])]
+            for _i in _fg_idx:
+                _bp = out[_i]
+                _p = _bp["pos"].copy()
+                _p[..., 1] = 0.08
+                _cn = np.cross(_p[:, 1] - _p[:, 0], _p[:, 2] - _p[:, 0])
+                _flip = _cn[:, 1] < 0
+                if np.any(_flip):
+                    _p[_flip] = _p[_flip][:, [0, 2, 1], :]
+                _bp["pos"] = _p
+                _bp["norm"] = np.tile(np.array([0.0, 1.0, 0.0], np.float32), (len(_p), 3, 1))
+                _bp["key"] = "of_bullpen_grass"
+                _bp["names"] = ["of_bullpen_grass"]
+                _ref_k = os.path.join(HERE, "ref_tex", "koshien_grass_512.png")
+                if os.path.exists(_ref_k):
+                    from PIL import Image as _PILImg
+                    _arr_k = np.array(_PILImg.open(_ref_k).convert("RGBA").resize((128, 128), _PILImg.LANCZOS), dtype=np.float32)
+                    _g_k = _arr_k[:, :, 0]
+                    _ratio_k = np.clip(_g_k / max(float(_g_k.mean()), 1.0), 0.72, 1.28)
+                    _bp_img = np.zeros((128, 128, 4), np.uint8)
+                    _bp_img[:, :, :3] = np.clip(_ratio_k[:, :, None] * np.array([35.5, 40.1, 21.5], np.float32)[None, None, :], 0, 255).astype(np.uint8)
+                    _bp_img[:, :, 3] = 255
+                    _bp["img"] = _bp_img
+                    _bp["raw_img"] = _bp_img
+                print(f"  [bullpen_grass] 保留芬威右外野牛棚草皮 ({len(_p)} tris, y=0.015m)")
+        except Exception as _e:
+            print("  [bullpen_grass] skip:", _e)
     # MLB 內野鑽石草皮（針對原版為黑土全紅土內野的 6 座球場：洋基/道奇/甲骨文/花旗/教士/金鶯）
     # 在投手丘周圍鋪上標準大聯盟內野草皮（保留投手丘圓形紅土 r=3.1m 與一二三壘跑壘道／內野守備紅土弧）
     ALL_DIRT_MLB = {"yankee", "dodger", "oracle", "citi", "petco", "camden"}
@@ -247,7 +247,7 @@ def load_groups():
                 _ratio_k = np.clip(_g_k / max(float(_g_k.mean()), 1.0), 0.72, 1.28)
                 stripe = ((np.arange(128) // 16) % 2).astype(np.float32)[:, None, None] * 4.5 - 2.25
                 ig_img = np.zeros((128, 128, 4), np.uint8)
-                ig_img[:, :, :3] = np.clip(_ratio_k[:, :, None] * np.array([38.0, 43.0, 23.0], np.float32)[None, None, :] + stripe, 0, 255).astype(np.uint8)
+                ig_img[:, :, :3] = np.clip(_ratio_k[:, :, None] * np.array([35.5, 40.1, 21.5], np.float32)[None, None, :] + stripe, 0, 255).astype(np.uint8)
                 ig_img[:, :, 3] = 255
             else:
                 rng_ig = np.random.default_rng(123)
@@ -260,30 +260,87 @@ def load_groups():
         except Exception as _e:
             print("  [infield_grass] skip:", _e)
 
-    # 優先序：外野補地裙邊、內野草皮、天空盒 cityview、透明看板文字（Image*）最優先，其次依面數
-    out.sort(key=lambda x: (0 if (x["key"] in ("of_skirt", "of_infield_grass") or x["key"].startswith("sky:") or (x["alpha"] and any("image" in n.lower() for n in x["names"]))) else 1, -len(x["pos"])))
+    # 芬威右外野牛棚後方看台貼地修正：將 seating_attendance3_blue/red 在牛棚區 (x>25, z<-95) 懸空的底緣 (y<2.2m) 延伸貼合至地面 y=0.00m，消除下方空洞缺口
+    if stadiums.NAME == "fenway":
+        _n_grounded = 0
+        for _grp in out:
+            if any(k in " ".join(_grp.get("names", [])).lower() for k in ("seating_attendance3_blue", "seating_attendance3_red")):
+                _p = _grp["pos"].copy()
+                _mask = (_p[..., 0] > 25.0) & (_p[..., 2] < -95.0) & (_p[..., 1] < 2.2) & (_p[..., 1] > 0.05)
+                if np.any(_mask):
+                    _p[..., 1] = np.where(_mask, 0.0, _p[..., 1])
+                    _grp["pos"] = _p
+                    _n_grounded += int(_mask.sum())
+        if _n_grounded:
+            print(f"  [rf_bullpen_seats] 已將右外野牛棚後方看台 {_n_grounded} 個懸空底緣頂點貼地 (y=0.00m)")
+
+    # 優先序：外野補地裙邊、牛棚草皮、內野草皮、天空盒 cityview、透明看板文字（Image*）最優先，其次依面數
+    out.sort(key=lambda x: (0 if (x["key"] in ("of_skirt", "of_bullpen_grass", "of_infield_grass") or x["key"].startswith("sky:") or (x["alpha"] and any("image" in n.lower() for n in x["names"]))) else 1, -len(x["pos"])))
     return out
 
 
 # 遊戲光照會把貼圖顏色乘上約 2~3 倍（朝上的面最亮，垂直牆較少）；黑色測試貼圖在畫面上仍接近黑 (23,37,72)，
 # 證明不是加白霧而是倍乘。OOTP 貼圖是「最終畫面色」，直接塞會整片泛白 → 依面朝向先壓暗。
-ALBEDO_GAIN_UP = 0.26     # 面法線大多朝上（看台、屋頂、走道）：壓暗避免慘白過曝
-ALBEDO_GAIN_SIDE = 0.46   # 其餘（牆面、立面）：沉穩高對比度
+ALBEDO_GAIN_UP = 0.26     # 白天：面法線大多朝上（看台、屋頂、走道）：壓暗避免慘白過曝
+ALBEDO_GAIN_SIDE = 0.46   # 白天：其餘（牆面、立面）：沉穩高對比度
+# 夜間（NKOBE.CHK 原廠地面巨觀圖比日間亮 1.55x~2.05x）：夜間照明較弱，需提高反照率避免整座球場過暗
+NIGHT_ALBEDO_GAIN_UP = 0.48
+NIGHT_ALBEDO_GAIN_SIDE = 0.78
 NO_GAIN_KEYS = ("image", "scoreboard", "led", "logo", "sign", "ad_")
 
 
-def albedo_gain(img, pos, names):
+def albedo_gain(img, pos, names, night=False):
     nl = " ".join(names).lower()
+    if night and "lights1_day" in nl:
+        # 夜間燈塔：讓投射燈泡區呈現明亮暖白燈光（取代白天壓暗成灰色的貼圖）
+        out = img.copy()
+        rgb = img[..., :3].astype(np.float32) * 1.35
+        lum = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+        bright = (lum > 180.0)[..., None]
+        glow = np.array([255.0, 252.0, 232.0], np.float32)
+        out[..., :3] = np.clip(np.where(bright, glow, rgb), 0, 255).astype(np.uint8)
+        return out
     if any(k in nl for k in NO_GAIN_KEYS):
         return img
     n = np.cross(pos[:, 1] - pos[:, 0], pos[:, 2] - pos[:, 0])
     a = np.linalg.norm(n, axis=1)
     up = float((np.abs(n[:, 1]) / np.maximum(a, 1e-9) * a).sum() / max(a.sum(), 1e-9))   # 面積加權 |ny|
-    g = ALBEDO_GAIN_UP if up > 0.6 else ALBEDO_GAIN_SIDE
+    if night:
+        g = NIGHT_ALBEDO_GAIN_UP if up > 0.6 else NIGHT_ALBEDO_GAIN_SIDE
+    else:
+        g = ALBEDO_GAIN_UP if up > 0.6 else ALBEDO_GAIN_SIDE
     if "score" in nl:
-        g = 0.85    # 計分板／大螢幕：重繪的新圖本身較暗，壓少一點
+        g = 0.95 if night else 0.85    # 計分板／大螢幕：重繪的新圖本身較暗，壓少一點
     out = img.copy()
     out[..., :3] = np.clip(img[..., :3].astype(np.float32) * g, 0, 255).astype(np.uint8)
+    return out
+
+
+def make_night_groups(groups, night_sky):
+    """為 N*.CHK 套用夜間校準亮度（牆面/看台/燈塔/天際線/紅土補地/牛棚草皮）。"""
+    out = []
+    for g in groups:
+        base_k = g["key"].split("@")[0]
+        if base_k in night_sky:
+            ni = night_sky[base_k].copy()
+            ni[..., :3] = np.clip(ni[..., :3].astype(np.float32) * 1.65, 0, 255).astype(np.uint8)
+            out.append(dict(g, img=ni))
+        elif base_k == "of_skirt":
+            si = g["img"].copy()
+            # 夜間紅土補地對齊 NKOBE 154.5/255 × [126.0, 94.5, 65.5] = [76.3, 57.2, 39.7]
+            si[..., :3] = np.clip(si[..., :3].astype(np.float32) * (76.3 / 44.6), 0, 255).astype(np.uint8)
+            _gr = g["img"][:128, 128:, :3].astype(np.float32) * (72.7 / 35.5)   # 分區貼圖的草那一格用夜間草皮倍率
+            si[:128, 128:, :3] = np.clip(_gr, 0, 255).astype(np.uint8)
+            out.append(dict(g, img=si))
+        elif base_k in ("of_bullpen_grass", "of_infield_grass"):
+            bi = g["img"].copy()
+            # 夜間牛棚/內野草皮對齊 NKOBE 154.5/255 × [120.0, 136.0, 73.0] = [72.7, 82.4, 44.2]
+            bi[..., :3] = np.clip(bi[..., :3].astype(np.float32) * (72.7 / 35.5), 0, 255).astype(np.uint8)
+            out.append(dict(g, img=bi))
+        elif "raw_img" in g:
+            out.append(dict(g, img=albedo_gain(g["raw_img"], g["pos"], g["names"], night=True)))
+        else:
+            out.append(g)
     return out
 
 
@@ -353,7 +410,43 @@ def tri_mesh(G):
     base = np.arange(T, dtype=np.int64) * 3
     front = np.stack([base, base + 1, base + 2], 1)
     back = np.stack([base, base + 2, base + 1], 1)
-    tris = np.concatenate([front, back])
+    # 轉播鏡頭防遮擋（本壘後方 z > 6m 或一／三壘側邊 |x| > 22m，且高度 y > 3.0m 的看台／屋頂／包廂／建築外殼）：
+    # 改成「僅朝向球場中心 (0, 2.0, -25.0) 的單面」，從球場內看完整保留全部建築，
+    # 但從本壘後方／側邊／高處轉播鏡頭看過去時，由硬體背面剔除自動隱形，不再擋鏡頭！
+    gkey = G.get("key", "")
+    gnames = " ".join(G.get("names", [])).lower()
+    is_special = (
+        gkey.startswith(("sky_", "of_bullpen_grass", "of_infield_grass"))
+        or ("foul_pole" in gnames)
+    )
+    if not is_special and T > 0:
+        tri_c = pos.mean(1)
+        cam_zone = (pos[:, :, 1].max(1) > 1.5) & ((tri_c[:, 2] > 2.0) | ((np.abs(tri_c[:, 0]) > 18.0) & (tri_c[:, 2] > -22.0)) | (np.abs(tri_c[:, 0]) > 22.0) | (tri_c[:, 2] < -90.0))
+        if np.any(cam_zone):
+            field_vec = np.array([0.0, 2.0, -25.0], np.float32) - tri_c
+            raw_fn = np.cross(pos[:, 1] - pos[:, 0], pos[:, 2] - pos[:, 0])
+            face_in = (raw_fn * field_vec).sum(axis=1) >= 0.0
+            # 水平踏面／走道一律朝上（否則從上方看會透到看台底下）；本壘正後方高處與屋頂維持原規則，不擋轉播鏡頭
+            _ny = raw_fn[:, 1] / np.maximum(np.linalg.norm(raw_fn, axis=1), 1e-9)
+            _lvl = (np.abs(_ny) > 0.7) & (tri_c[:, 1] < 14.0) & ~((tri_c[:, 2] > 2.0) & (np.abs(tri_c[:, 0]) < 35.0) & (tri_c[:, 1] > 6.0))
+            # 場內不同位置會看到兩面的牆（標竿旁轉角、休息區側牆）→ 保留雙面；本壘附近 3m 以上仍單面以免擋鏡頭
+            _pts = np.array([[0, 1.5, 0], [30, 1.5, -30], [-30, 1.5, -30], [0, 1.5, -90], [55, 1.5, -60], [-55, 1.5, -60], [0, 8, -45]], np.float32)
+            _un = raw_fn / np.maximum(np.linalg.norm(raw_fn, axis=1), 1e-9)[:, None]
+            _sd = np.stack([((q - tri_c) * _un).sum(1) for q in _pts], 1)
+            _both = (_sd.max(1) > 0.4) & (_sd.min(1) < -0.4) & ((tri_c[:, 1] < 3.0) | (tri_c[:, 2] < -22.0))
+            cam_zone = cam_zone & ~_both
+            cam_zone = cam_zone & ~_lvl   # 維持雙面：上看是地板、下看是天花板
+            f_sel = np.where(face_in[:, None], front, back)
+            cz_tris = f_sel[cam_zone]
+            other = ~cam_zone
+            if np.any(other):
+                tris = np.concatenate([front[other], back[other], cz_tris])
+            else:
+                tris = cz_tris
+        else:
+            tris = np.concatenate([front, back])
+    else:
+        tris = np.concatenate([front, back])
     n = len(tris)
     idx = np.empty((n, 6), np.int64)
     idx[:, 0:3] = tris
@@ -734,6 +827,19 @@ def build_chk(raw, groups, label, slot_filter=None):
         if dhit == 0:
             pool75.insert(0, td)
 
+    # 補地紅土／草皮要和內野同一套光照：綁原地面紅土的光照貼圖與光照 UV
+    GROUND_LM = None
+    _gm = [m for m in M["mats"] if m["mesh"] and "p01_ground" in m["mesh"]["name"].lower() and m["nsub"] == 1 and m["mesh"]["stride"] >= 60]
+    _gm.sort(key=lambda m: (not any(k in m["mesh"]["name"].lower() for k in DIRT_KEYS[3:9]), not any(k in m["mesh"]["name"].lower() for k in GRASS_KEYS), -m["mesh"]["v_cnt"]))
+    for m_ in _gm:
+        _ids = [x for x in struct.unpack_from("<16H", raw, m_["off"] + 12) if x != 0xFFFF]
+        _l = [x for x in _ids if T[x]["fmt"] == 73]; _s = [x for x in _ids if T[x]["fmt"] == 69]
+        if _l and _s:
+            _me = m_["mesh"]; _v = np.frombuffer(raw, np.uint8, count=_me["v_cnt"] * _me["stride"], offset=_me["v_off"]).reshape(-1, _me["stride"])
+            _p = _v[:, :12].copy().view("<f4").reshape(-1, 3); _r = np.hypot(_p[:, 0], _p[:, 2])
+            _u = np.frombuffer(_v[:, 28:32].tobytes(), "<f2").reshape(-1, 2).astype(np.float32)
+            GROUND_LM = (_l[0], _s[0], np.median(_u[_r > np.percentile(_r, 60)], 0)); print(f"  [{label}] 補地光照 ← {_me['name'][-30:]} uv={GROUND_LM[2]}")
+            break
     geo_new = {}
     for g, m, t in assign:
         me = m["mesh"]
@@ -741,6 +847,8 @@ def build_chk(raw, groups, label, slot_filter=None):
         v = np.frombuffer(raw, np.uint8, count=me["v_cnt"] * 60, offset=me["v_off"]).reshape(-1, 60)
         lmuv = np.frombuffer(v[:, 28:32].tobytes(), "<f2").reshape(-1, 2).astype(np.float32)
         g2 = dict(g, lm_uv=np.median(lmuv, 0))
+        is_gnd = GROUND_LM is not None and any(n_ in ("of_warning_skirt", "of_bullpen_grass", "infield_grass_diamond") for n_ in g["names"])
+        if is_gnd: g2["lm_uv"] = GROUND_LM[2]
         vb, ib, vc, ic, mn, mx = tri_mesh(g2)
         geo_new[me["slot_idx"]] = (me, vb, ib, vc, ic, mn, mx)
         # 貼圖：改尺寸＋重新編碼 BC7
@@ -774,6 +882,11 @@ def build_chk(raw, groups, label, slot_filter=None):
             elif f_ == 71:
                 struct.pack_into("<H", hdr, o + pi * 2, nrm_t["idx"] if n71 == 0 else spe_t["idx"]); n71 += 1
             else: break
+        if is_gnd:
+            for pi, x_ in enumerate(ids16):
+                if x_ == 0xFFFF: break
+                if M["tex"][x_]["fmt"] == 73: struct.pack_into("<H", hdr, o + pi * 2, GROUND_LM[0])
+                elif M["tex"][x_]["fmt"] == 69: struct.pack_into("<H", hdr, o + pi * 2, GROUND_LM[1])
         # 光照模式統一改成 lightmap（p00_soto 原本是 outside → 近景會泛白）
         struct.pack_into("<I", hdr, m["off"] + LIGHT_OFF, STD_LIGHT_VAL)
         if m.get("force_flags"):
@@ -812,6 +925,8 @@ def build_chk(raw, groups, label, slot_filter=None):
         si = me["slot_idx"]
         if si in geo_new:
             me, vb, ib, vc, ic, mn, mx = geo_new[si]
+            ex = len(me["vtx_counts"]) - 1 if me["stride"] == 60 else 0   # 多段網格：第 2 段以後縮成一個點
+            if ex > 0: vb = vb + vb[:60] * 3 * ex; ib = ib + b"\0" * 8 * ex
             blob = vb + ib
             blob += b"\0" * ((16 - len(blob) % 16) % 16)
             gpu[si] = bytearray(blob); sizes[si] = len(blob)
@@ -823,6 +938,10 @@ def build_chk(raw, groups, label, slot_filter=None):
             vo = ch.find(b"VTX0", ga); so = ch.find(b"STRP", vo)
             struct.pack_into("<I", hdr, cp + vo + 8, vc)
             struct.pack_into("<I", hdr, cp + so + 8, ic)
+            for k_ in range(1, ex + 1):
+                v_ = ch.find(b"VTX%d" % k_ if k_ < 10 else b"VTX", so); s_ = ch.find(b"STRP", v_); assert v_ > 0 and s_ > v_
+                struct.pack_into("<I", hdr, cp + v_ + 8, 3); struct.pack_into("<I", hdr, cp + s_ + 8, 4)
+                so = s_ + 4
             continue
         nl = me["name"].lower()
         # infield_dugout_*：神戶外野邊的設施（15m×11m 白色地面），位置剛好落在芬威界外區 → 不保留
@@ -925,7 +1044,7 @@ def build():
     nsunk = ndrop = 0
     for g in groups:
         p = g["pos"]
-        if g["key"] in ("of_skirt", "of_infield_grass") or g["key"].startswith("sky_") or len(p) == 0: continue
+        if g["key"].startswith(("of_skirt", "of_bullpen_grass", "of_infield_grass")) or g["key"].startswith("sky_") or len(p) == 0: continue
         n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]); a = np.linalg.norm(n, axis=1)
         flat = (np.abs(n[:, 1]) > 0.9 * np.maximum(a, 1e-9)) & (p[..., 1].max(1) < 0.3)
         # 內野（離本壘 40m 內）貼地平面＝場地 logo 貼花，貼圖會對錯成看板碎片（Target 本壘旁）→ 直接刪掉，地面由遊戲自己畫
@@ -938,6 +1057,10 @@ def build():
             for k_, v_ in list(g.items()):
                 if isinstance(v_, np.ndarray) and len(v_) == T0: g[k_] = v_[keep]
             p = g["pos"]; flat = flat[keep]; ndrop += int(inner.sum())
+        if flat.any():   # 牆外的平面改成抬高（蓋在看台地板上），只有場內的才壓低
+            import stand_floor
+            _c = p.mean(1); _o = flat & ~stand_floor.FIELD(_c[:, 0], _c[:, 2], 0.3) & (np.hypot(_c[:, 0], _c[:, 2]) > 45)
+            if _o.any(): p = p.copy(); p[_o, :, 1] += 0.12; g["pos"] = p; flat = flat & ~_o
         if flat.any():
             p = p.copy(); p[flat, :, 1] -= 0.08; g["pos"] = p; nsunk += int(flat.sum())
     print(f"  貼地平面壓低 8cm：{nsunk} 個三角形；內野貼地貼花刪除 {ndrop} 個")
@@ -958,11 +1081,15 @@ def build():
             continue
         _, raw = rdi.read_chk(n)
         gs = groups
-        if n.startswith("N"):   # 夜間：天際線換成 OOTP 夜景版（亮燈的窗戶）
-            gs = [dict(g, img=night_sky[g["key"].split("@")[0]]) if g["key"].split("@")[0] in night_sky else g for g in groups]
+        if n.startswith("N"):   # 夜間：天際線換成 OOTP 夜景版＋套用夜間照明反照率校準
+            gs = make_night_groups(groups, night_sky)
         body, rep = build_chk(raw, gs, n)
         open(os.path.join(OUT, n), "wb").write(body)
         reports[n] = rep
+    if os.environ.get("ONLY_DN"):
+        json.dump(reports, open(os.path.join(OUT, "slots.json"), "w"), ensure_ascii=False, indent=1)
+        print("build OK (ONLY_DN) →", OUT)
+        return
     import inject_ultra_stadium, inject_fenway_perfect
     try:
         _, g = rdi.read_chk(f"GDS{STEM}.CHK")
@@ -1019,6 +1146,7 @@ def build():
         sp2, nseat = spect_seats.build(sp, load_groups())
         assert len(sp2) == len(sp)
         print(f"  [{SPECT}] 看台座位 {nseat}")
+    sp2 = spect_seats.fix_aisles(sp2, load_groups())   # 賣啤酒路線貼回看台
     open(os.path.join(OUT, f"{SPECT}.CHK"), "wb").write(sp2)
     json.dump(reports, open(os.path.join(OUT, "slots.json"), "w"), ensure_ascii=False, indent=1)
     print("build OK →", OUT)

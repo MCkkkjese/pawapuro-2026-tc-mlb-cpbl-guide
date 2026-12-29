@@ -21,7 +21,7 @@ from PIL import ImageFont
 import font_patch
 
 WORK = os.path.dirname(os.path.abspath(__file__))
-OPENCC_DICT = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/tools/tex_venv/lib/python3.13/site-packages/opencc/dictionary/JPVariants.txt"
+OPENCC_DICT = "/Volumes/威中Mac/實況野球2026/拆包遊戲/tools/tex_venv/lib/python3.13/site-packages/opencc/dictionary/JPVariants.txt"
 PINGFANG = "/System/Library/AssetsV2/com_apple_MobileAsset_Font8/86ba2c91f017a3749571a82f2c6d890ac7ffb2fb.asset/AssetData/PingFang.ttc"
 PF_INDEX_MEDIUM = 6   # PingFang TC Medium
 

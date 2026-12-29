@@ -1,0 +1,2 @@
+cd /Volumes/威中Mac/實況野球2026/libs/模式自訂/重做主程式_1228b
+./k.sh UP w400 UP w600 A w2500 A w2000 R w1500 DOWN w500 DOWN w500 DOWN w800 A w2500 B w2000 UP w800 A w4000 LEFT w400 A w4000 A w3500 A w3500 A w3000

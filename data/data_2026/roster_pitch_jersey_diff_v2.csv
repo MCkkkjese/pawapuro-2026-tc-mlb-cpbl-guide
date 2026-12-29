@@ -1,0 +1,270 @@
+﻿league,team,player_name,en_name,changed_fields,old_jersey,new_jersey,csv_role,old_p_role,new_p_role,old_pitches,new_pitches
+CPBL,樂天桃猿,舒治浩,SHU Chih Hao,pitches,1,1,主力牛棚 (RP),RP,RP,SL:3/CU:3/CH:3/FS:3,SL:3/CU:2/CH:2/FS:2
+CPBL,樂天桃猿,賴胤豪,LAI Yin Hao,pitches,63,63,牛棚替補／支援 (RP),RP,RP,SL:3/CU:3/FS:3/CH:3,SL:3/CU:2/FS:2/CH:2
+CPBL,樂天桃猿,莊承翰,LEE Hsun Chieh,jersey,21,95,一軍先發主力,RP,RP,SL:3/CH:2,SL:3/CH:2
+CPBL,富邦悍將,邦力多,FAN Kuo Chen,jersey,0,46,一軍先發主力,野手,野手,,
+CPBL,富邦悍將,江國豪,CHIANG Kuo Hao,pitches,12,12,主力先發 (SP),SP,SP,SL:3/CU:3/CH:3/FC,SL:3/CU:2/CH:2/FC
+CPBL,富邦悍將,李東洺,LI Tung Ming,pitches,66,66,主力先發 (SP),SP,SP,SL:5/CU:4/FS:3/FC,SL:5/CU:4/FS:4/FC
+CPBL,富邦悍將,魔力藍,Shawn MORIMANDO,pitches,44,44,主力先發 (SP),SP,SP,ST:5/CU:4/CH:3/FC,ST:5/CU:4/CH:4/FC
+CPBL,富邦悍將,鈴木駿輔,SUZUKI Shunsuke,pitches,69,69,主力先發 (SP),SP,SP,SL:5/CU:4/FS:3/CH:3,SL:5/CU:4/FS:4/CH:3
+CPBL,富邦悍將,張瑞麟,CHANG Jui Ling,pitches,72,72,牛棚替補／支援 (RP),RP,RP,SL:3/CH:3/FC,SL:3/CH:2/FC
+CPBL,富邦悍將,廖任磊,LIAO Jen Lei,pitches,13,13,主力牛棚 (RP),RP,RP,SL:4/CU:4/CH:3/FC,SL:4/CU:3/CH:3/FC
+CPBL,富邦悍將,賴鴻誠,LAI Hung Cheng,pitches,32,32,主力牛棚 (RP),RP,RP,SL:3/FS:3/SI:3/FC/CH:3,SL:3/FS:2/SI:2/FC/CH:2
+CPBL,富邦悍將,張奕,CHANG Yi,pitches,19,19,主力牛棚 (RP),RP,RP,SL:4/CU:4/FS:3/FC,SL:4/CU:3/FS:3/FC
+CPBL,富邦悍將,王偉軒,WANG Wei Syuan,pitches,37,37,牛棚替補／支援 (RP),RP,RP,SL:3/CU:3/CH:3/FC,SL:3/CU:2/CH:2/FC
+CPBL,統一7-ELEVEn獅,布雷克,Brock DYKXHOORN,pitches,50,50,主力先發 (SP),SP,SP,SL:5/CU:4/FS:3/SI:3,SL:5/CU:4/FS:4
+CPBL,統一7-ELEVEn獅,林詔恩,LIN Shao En,pitches,74,74,主力先發 (SP),SP,SP,SL:5/CU:4/CH:3,SL:5/CU:4/CH:4
+CPBL,統一7-ELEVEn獅,獅帝芬,Jackson STEPHENS,pitches,42,42,主力先發 (SP),SP,SP,SL:5/CU:4/CH:3/SI:3/FC,SL:5/CU:4/CH:4/SI:4/FC
+CPBL,統一7-ELEVEn獅,喬登,Jordan BALAZOVIC,pitches,87,87,主力先發 (SP),SP,SP,SL:5/CU:4/FS:3/CH:3,SL:5/CU:4/FS:4/CH:3
+CPBL,統一7-ELEVEn獅,邱浩鈞,CHIU Hao Chun,pitches,37,37,主力牛棚 (RP),RP,RP,SL:4/CU:4/FS:3,SL:4/CU:3/FS:3
+CPBL,統一7-ELEVEn獅,王鏡銘,WANG Ching Ming,pitches,41,41,牛棚替補／支援 (RP),RP,RP,SL:3/FS:3/FC,SL:3/FS:2/FC
+CPBL,統一7-ELEVEn獅,吳承諭,WU Cheng Yu,pitches,57,57,主力牛棚 (RP),RP,RP,SL:3/FS:3,SL:3/FS:2
+CPBL,統一7-ELEVEn獅,李其峰,LEE Chi Feng,pitches,30,30,主力牛棚 (RP),RP,RP,SL:3/CU:3/CH:3,SL:3/CU:2/CH:2
+CPBL,統一7-ELEVEn獅,髙塩將樹,TAKASHIO Masaki,pitches,28,28,主力牛棚 (RP),RP,RP,SL:4/CU:4/FS:3/CH:3,SL:4/CU:3/FS:3/CH:2
+CPBL,統一7-ELEVEn獅,鄭澔,CHENG Hao,pitches,33,33,主力牛棚 (RP),RP,RP,CU:3/FS:3,CU:3/FS:2
+CPBL,統一7-ELEVEn獅,辛俊昇,XIN Jun Sheng,pitches,69,69,牛棚替補／支援 (RP),RP,RP,SL:3/FS:3/CH:3,SL:3/FS:2/CH:2
+CPBL,中信兄弟,鄭浩均,CHENG Hao Chun,pitches,33,33,主力先發 (SP),SP,SP,SL:5/CU:4/FS:3/FC/ST:3,SL:5/CU:4/FS:4/FC/ST:3
+CPBL,中信兄弟,羅戈,Nivaldo RODRIGUEZ,pitches,32,32,主力先發 (SP),SP,SP,SL:5/CU:4/CH:3/SI:3/FS:3,SL:5/CU:4/CH:4/FS:3
+CPBL,中信兄弟,勝騎士,Mario SANCHEZ,pitches,30,30,主力先發 (SP),SP,SP,SL:5/CU:4/CH:3/FC/FS:3,SL:5/CU:4/CH:4/FC/FS:3
+CPBL,中信兄弟,伍立辰,WU Li Chen,pitches,83,83,主力先發 (SP),SP,SP,SL:3/CU:3/CH:3/FC,SL:3/CU:2/CH:2/FC
+CPBL,中信兄弟,菲力士,Felix PENA,pitches,34,34,主力先發 (SP),SP,SP,SL:3/CU:3/CH:3,SL:3/CU:2/CH:2
+CPBL,中信兄弟,陳琥,CHEN Hu,pitches,62,62,主力牛棚 (RP),RP,RP,SL:4/CU:4/CH:3/FC,SL:4/CU:3/CH:3/FC
+CPBL,中信兄弟,蔡齊哲,TSAI Chi Che,pitches,50,50,主力牛棚 (RP),RP,RP,SL:3/CU:3/FS:3/CH:3,SL:3/CU:2/FS:2/CH:2
+CPBL,中信兄弟,江忠城,CHIANG Chung Chen,pitches,20,20,主力牛棚 (RP),RP,RP,SL:3/FS:3/CH:3,SL:3/FS:2/CH:2
+CPBL,中信兄弟,李振昌,LEE Chen Chang,"pitcher_role,pitches",21,21,主力終結者 (CP),RP,CL,SL:4/CH:4,SL:4/CH:3
+CPBL,中信兄弟,謝榮豪,HSIEH Jung Hao,pitches,79,79,牛棚替補／支援 (RP),RP,RP,SL:3/FS:3/CH:3,SL:3/FS:2/CH:2
+CPBL,中信兄弟,呂彥青,LU Yen Ching,pitches,58,58,主力牛棚 (RP),RP,RP,SL:4/CU:4/CH:3,SL:4/CU:3/CH:3
+CPBL,中信兄弟,魏碩成,WEI Shuo Cheng,pitches,14,14,牛棚替補／支援 (RP),RP,RP,SL:3/CU:3/FS:3,SL:3/CU:2/FS:2
+CPBL,味全龍,伍鐸,Bryan WOODALL,pitches,52,52,主力先發 (SP),SP,SP,SL:5/CU:4/CH:3/SI:3/FC,SL:5/CU:4/CH:4/SI:4/FC
+CPBL,味全龍,鋼龍,Andrew GAGNON,pitches,37,37,主力先發 (SP),SP,SP,SL:5/CU:4/CH:3/SI:3,SL:5/CU:4/CH:4/SI:4
+CPBL,味全龍,梅賽鍶,Cristopher MERCEDES,pitches,95,95,主力先發 (SP),SP,SP,SL:5/CU:4/CH:3/SI:3,SL:5/CU:4/CH:4/SI:4
+CPBL,味全龍,蔣銲,John GANT,pitches,33,33,主力先發 (SP),SP,SP,SL:5/CU:4/CH:3/FC,SL:5/CU:4/CH:4/FC
+CPBL,味全龍,陳禹勳,CHEN Yu Hsun,pitches,5,5,牛棚替補／支援 (RP),RP,RP,SL:3/FS:3,SL:3/FS:2
+CPBL,味全龍,林子昱,LIN Tzu Yu,pitches,71,71,主力牛棚 (RP),RP,RP,SL:4/CU:4/CH:3/SI:3/FC,SL:4/CU:3/CH:3/SI:3/FC
+CPBL,味全龍,呂偉晟,LU Wei Cheng,pitches,39,39,主力牛棚 (RP),RP,RP,SL:3/CU:3/FS:3/SI:3,SL:3/CU:2/FS:2/SI:2
+CPBL,味全龍,陳冠偉,CHEN Kuan Wei,pitches,59,59,主力牛棚 (RP),RP,RP,SL:4/FS:4/FC/CH:3,SL:4/FS:3/FC/CH:2
+CPBL,味全龍,林凱威,LIN Kai Wei,"pitcher_role,pitches",99,99,主力終結者 (CP),RP,CL,SL:4/FS:4/FC/CH:3,SL:4/FS:3/FC/CH:2
+CPBL,味全龍,林鋅杰,LIN Hsin Jie,pitches,77,77,主力牛棚 (RP),RP,RP,SL:3/CU:3/FS:3,SL:3/CU:2/FS:2
+CPBL,味全龍,李超,LI Chao,pitches,0,0,主力牛棚 (RP),RP,RP,SL:3/CU:3/FS:3,SL:3/CU:2/FS:2
+CPBL,台鋼雄鷹,坎南,David BUCHANAN,pitches,98,98,主力先發 (SP),SP,SP,SL:5/CU:4/CH:3/SI:3/FC,SL:5/CU:4/CH:4/SI:4/FC
+CPBL,台鋼雄鷹,許峻暘,HSU Chun Yang,pitches,84,84,主力牛棚 (RP),RP,RP,SL:3/CU:3/CH:3,SL:3/CU:2/CH:2
+CPBL,台鋼雄鷹,陳柏清,CHEN Po Ching,pitches,66,66,主力牛棚 (RP),RP,RP,SL:4/CU:4/CH:3/FC/FS:3,SL:4/CU:3/CH:3/FC/FS:2
+CPBL,台鋼雄鷹,陳宇宏,CHEN Yu Hung,pitches,17,17,主力牛棚 (RP),RP,RP,SL:3/CU:3/CH:3,SL:3/CU:2/CH:2
+CPBL,台鋼雄鷹,李欣穎,LEE Hsin Yin,pitches,18,18,主力牛棚 (RP),RP,RP,SL:3/CU:3/FS:3/SI:3/CH:3,SL:3/CU:2/FS:2/SI:2/CH:2
+CPBL,台鋼雄鷹,伍祐城,WU Yu Cheng,pitches,55,55,牛棚替補／支援 (RP),RP,RP,SL:3/CU:3/CH:3/FC,SL:3/CU:2/CH:2/FC
+CPBL,台鋼雄鷹,黃群,Huang Qun,pitches,46,46,主力牛棚 (RP),RP,RP,SL:4/CU:4/CH:3/SI:3/FC,SL:4/CU:3/CH:3/SI:3/FC
+MLB,LAD,Blake Snell,Blake Snell,pitches,7,7,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3,SL:4/CU:4/CH:3
+MLB,LAD,Emmet Sheehan,Emmet Sheehan,pitches,80,80,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3,SL:4/CU:4/CH:3
+MLB,LAD,Justin Wrobleski,Justin Wrobleski,pitches,70,70,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/FC/ST:4,SL:6/CU:6/CH:5/SI:5/FC/ST:5
+MLB,LAD,Kris Bubic,Kris Bubic,pitches,34,34,先發輪替／長中繼 (SP/RP),SP,SP,ST:4/CH:3/SI:3/SL:3,ST:4/CH:4/SI:3/SL:3
+MLB,LAD,Roki Sasaki,Roki Sasaki,pitches,11,11,主力先發 (SP),SP,SP,SL:4/FS:3,SL:4/FS:4
+MLB,LAD,Blake Treinen,Blake Treinen,pitches,49,49,主力牛棚 (RP),RP,RP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,LAD,Tarik Skubal,Tarik Skubal,pitches,29,29,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4,SL:6/CU:6/CH:5/SI:5
+MLB,LAD,Tyler Glasnow,Tyler Glasnow,pitches,31,31,主力先發 (SP),SP,SP,SL:4/CU:3/SI:3,SL:4/CU:4/SI:3
+MLB,LAD,Yoshinobu Yamamoto,Yoshinobu Yamamoto,pitches,18,18,主力先發 (SP),SP,SP,SL:6/CU:5/FS:4/SI:4/FC,SL:6/CU:6/FS:5/SI:5/FC
+MLB,NYY,Brendan Beck,Brendan Beck,pitcher_role,89,89,40人邊緣／小聯盟支援,SP,RP,SL:3/CU:3/FS:3/SI:3/FC,SL:3/CU:3/FS:3/SI:3/FC
+MLB,NYY,Cam Schlittler,Cam Schlittler,pitches,31,31,主力先發 (SP),SP,SP,SL:6/CU:5/SI:4/FC,SL:6/CU:6/SI:5/FC
+MLB,NYY,Carlos Rodon,Carlos Rodón,pitches,55,55,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4,SL:6/CU:6/CH:5/SI:5
+MLB,NYY,Gerrit Cole,Gerrit Cole,pitches,45,45,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/FC,SL:6/CU:6/CH:5/SI:5/FC
+MLB,NYY,Max Fried,Max Fried,pitches,54,54,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC/SL:4,ST:6/CU:6/CH:5/SI:5/FC/SL:5
+MLB,NYY,Ryan Weathers,Ryan Weathers,pitches,40,40,主力先發 (SP),SP,SP,ST:6/CH:5/SI:4/SL:4,ST:6/CH:6/SI:5/SL:5
+MLB,BOS,Brayan Bello,Brayan Bello,pitches,66,66,先發輪替／長中繼 (SP/RP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC,ST:4/CU:4/CH:3/SI:3/FC
+MLB,BOS,Garrett Crochet,Garrett Crochet,pitches,35,35,傷兵主力 (SP),SP,SP,ST:3/CH:3/SI:3/FC/FS:3,ST:3/CH:3/SI:3/FC/FS:2
+MLB,BOS,Jake Bennett,Jake Bennett,pitches,64,64,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC,ST:6/CU:6/CH:5/SI:5/FC
+MLB,BOS,Patrick Sandoval,Patrick Sandoval,pitches,43,43,主力先發 (SP),SP,SP,SL:3/CU:3/CH:3/SI:3/ST:3,SL:3/CU:3/CH:3/SI:3/ST:2
+MLB,BOS,Payton Tolle,Payton Tolle,pitches,70,70,主力先發 (SP),SP,SP,CU:6/CH:5/SI:4/FC,CU:6/CH:6/SI:5/FC
+MLB,BOS,Alec Gamboa,Alec Gamboa,pitches,68,68,牛棚替補／支援 (RP),RP,RP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,BOS,Greg Weissert,Greg Weissert,pitches,57,57,主力牛棚 (RP),RP,RP,ST:4/CU:3/CH:3/SI:3/SL:3,ST:4/CU:4/CH:3/SI:3/SL:3
+MLB,BOS,Joe La Sorsa,Joe La Sorsa,pitches,60,60,40人邊緣／小聯盟支援,RP,RP,ST:3/CH:3/SI:3,ST:3/SI:3
+MLB,BOS,Johan Oviedo,Johan Oviedo,"pitcher_role,pitches",29,29,40人邊緣／小聯盟支援,SP,RP,SL:4/CU:3/SI:3,SL:4/CU:4/SI:3
+MLB,HOU,Brandon Walter,Brandon Walter,pitches,60,60,傷兵／2026未出賽,SP,SP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,HOU,Cristian Javier,Cristian Javier,pitches,53,53,主力先發 (SP),SP,SP,ST:3/CU:3/CH:3/SI:3/FC/SL:3,ST:3/CU:3/CH:3/SI:3/FC/SL:2
+MLB,HOU,Hunter Brown,Hunter Brown,pitches,58,58,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/FC/SV:4,SL:6/CU:6/CH:5/SI:5/FC/SV:5
+MLB,HOU,Jason Alexander,Jason Alexander,"pitcher_role,pitches",54,54,40人邊緣／小聯盟支援,SP,RP,ST:3/CH:3/SI:3/FC/SL:3,ST:3/CH:3/SI:3/FC/SL:2
+MLB,HOU,Kai-Wei Teng,Kai-Wei Teng,pitches,17,17,先發輪替／長中繼 (SP/RP),SP,SP,ST:3/CU:3/CH:3/SI:3/SL:3,ST:3/CU:3/CH:3/SI:3/SL:2
+MLB,HOU,AJ Blubaugh,AJ Blubaugh,pitches,69,69,主力牛棚 (RP),RP,RP,ST:4/CU:3/CH:3/FC,ST:4/CU:4/CH:3/FC
+MLB,HOU,Alimber Santa,Alimber Santa,pitches,72,72,牛棚替補／支援 (RP),RP,RP,ST:3/SI:3/SL:3,ST:3/SI:3/SL:2
+MLB,HOU,Bryan Abreu,Bryan Abreu,pitches,52,52,主力牛棚 (RP),RP,RP,SL:4/CH:3/FC,SL:4/CH:4/FC
+MLB,SD,Casey Mize,Casey Mize,pitches,32,32,主力先發 (SP),SP,SP,SL:4/FS:3/SI:3/SV:3,SL:4/FS:4/SI:3/SV:3
+MLB,SD,Griffin Canning,Griffin Canning,pitches,17,17,先發輪替／長中繼 (SP/RP),SP,SP,SL:3/CU:3/CH:3/SI:3/FC/ST:3,SL:3/CU:3/CH:3/SI:3/FC/ST:2
+MLB,SD,JP Sears,JP Sears,pitches,39,39,傷兵主力 (SP),SP,SP,ST:3/CH:3/SI:3/FC/SL:3,ST:3/CH:3/SI:3/FC/SL:2
+MLB,SD,JP Sears,JP Sears,pitches,39,39,傷兵主力 (SP),SP,SP,ST:3/CH:3/SI:3/FC/SL:3,ST:3/CH:3/SI:3/FC/SL:2
+MLB,SD,Bradgley Rodriguez,Bradgley Rodriguez,pitcher_role,72,72,先發輪替／長中繼 (SP/RP),RP,SP,SL:5/CH:5/SI:4,SL:5/CH:5/SI:4
+MLB,SD,David Morgan,David Morgan,pitches,66,66,傷兵主力 (RP),RP,RP,SL:4/CU:3/SI:3,SL:4/CU:4/SI:3
+MLB,NYM,Christian Scott,Christian Scott,pitches,45,45,主力先發 (SP),SP,SP,ST:4/CU:3/FS:3/SI:3/FC/SL:3,ST:4/CU:4/FS:3/SI:3/FC/SL:3
+MLB,NYM,Justin Hagenman,Justin Hagenman,pitcher_role,47,47,40人邊緣／小聯盟支援,SP,RP,SL:3/CH:3/FC,SL:3/CH:3/FC
+MLB,NYM,Kodai Senga,Kodai Senga,pitches,34,34,先發輪替／長中繼 (SP/RP),SP,SP,ST:3/CU:3/SI:3/FC/SL:3,ST:3/CU:3/FS:3/SI:3/FC/SL:2
+MLB,NYM,Nolan McLean,Nolan McLean,pitches,26,26,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC/SL:4,ST:6/CU:6/CH:5/SI:5/FC/SL:5
+MLB,NYM,Austin Warren,Austin Warren,pitches,44,44,主力牛棚 (RP),RP,RP,ST:4/CU:3/CH:3/SI:3/FC,ST:4/CU:4/CH:3/SI:3/FC
+MLB,NYM,Daniel Duarte,Daniel Duarte,pitches,54,54,牛棚替補／支援 (RP),RP,RP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,PHI,Aaron Nola,Aaron Nola,pitches,27,27,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/FC,SL:4/CU:4/CH:3/SI:3/FC
+MLB,PHI,Alan Rangel,Alan Rangel,pitcher_role,57,57,40人邊緣／小聯盟支援,SP,RP,SL:3/CU:3/CH:3,SL:3/CU:3/CH:3
+MLB,PHI,Andrew Painter,Andrew Painter,pitches,24,24,主力先發 (SP),SP,SP,SL:3/CU:3/CH:3/SI:3/ST:3,SL:3/CU:3/CH:3/SI:3/ST:2
+MLB,PHI,Cristopher Sanchez,Cristopher Sánchez,pitches,61,61,主力先發 (SP),SP,SP,SL:6/CH:5/SI:4,SL:6/CH:6/SI:5
+MLB,PHI,Jesus Luzardo,Jesús Luzardo,pitches,44,44,主力先發 (SP),SP,SP,ST:6/CH:5/SI:4,ST:6/CH:6/SI:5
+MLB,PHI,Alex McFarlane,Alex McFarlane,pitches,71,71,牛棚替補／支援 (RP),RP,RP,SL:3/SI:3/ST:3,SL:3/SI:3/ST:2
+MLB,PHI,Brad Keller,Brad Keller,pitches,40,40,主力牛棚 (RP),RP,RP,SL:4/CH:3/SI:3/ST:3,SL:4/CH:4/SI:3/ST:3
+MLB,PHI,Brooks Raley,Brooks Raley,pitches,30,30,主力牛棚 (RP),RP,RP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,PHI,Chase Shugart,Chase Shugart,pitches,55,55,主力牛棚 (RP),RP,RP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,ATL,Bryce Elder,Bryce Elder,pitches,55,55,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/FC,SL:4/CU:4/CH:3/SI:3/FC
+MLB,ATL,Chris Sale,Chris Sale,pitches,51,51,主力先發 (SP),SP,SP,SL:6/CH:5/SI:4,SL:6/CH:6/SI:5
+MLB,ATL,Grant Holmes,Grant Holmes,pitches,66,66,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/FC,SL:6/CU:6/CH:5/SI:5/FC
+MLB,ATL,Brent Suter,Brent Suter,"pitcher_role,pitches",39,39,先發輪替／長中繼 (SP/RP),RP,SP,SL:4/CH:3/SI:3,SL:4/CH:4/SI:3
+MLB,ATL,Duncan Davitt,Duncan Davitt,pitches,0,0,40人邊緣／小聯盟支援,RP,RP,ST:3/CU:3/CH:3/SI:3/SL:3,ST:3/CU:3/CH:3/SI:3/SL:2
+MLB,ATL,Martin Perez,Martín Pérez,pitches,33,33,主力先發 (SP),SP,SP,CU:6/CH:5/SI:4/FC,CU:6/CH:6/SI:5/FC
+MLB,BAL,Brandon Young,Brandon Young,pitches,63,63,主力先發 (SP),SP,SP,SL:6/CU:5/FS:4/SI:4,SL:6/CU:6/FS:5/SI:5
+MLB,BAL,Cade Povich,Cade Povich,pitches,37,37,傷兵主力 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,BAL,Albert Suarez,Albert Suárez,"pitcher_role,pitches",49,49,傷兵主力 (SP),RP,SP,SV:4/CU:3/CH:3/FC,SV:4/CU:4/CH:3/FC
+MLB,BAL,Chris Bassitt,Chris Bassitt,pitches,40,40,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC/SL:3,ST:4/CU:4/CH:3/SI:3/FC/SL:3
+MLB,BAL,Alex Hoppe,Alex Hoppe,pitches,26,26,主力牛棚 (RP),RP,RP,SL:4/CH:3/SI:3,SL:4/CH:4/SI:3
+MLB,BAL,Andrew Kittredge,Andrew Kittredge,"pitcher_role,pitches",39,39,主力終結者 (CP),RP,CL,SL:4/SI:3,SL:4/SI:4
+MLB,BAL,Anthony Nunez,Anthony Nunez,pitches,66,66,主力牛棚 (RP),RP,RP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,BAL,Kyle Bradish,Kyle Bradish,pitches,38,38,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,BAL,Anthony Nunez,Anthony Nunez,pitches,66,66,主力牛棚 (RP),RP,RP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,CHC,Aaron Civale,Aaron Civale,pitches,38,38,主力先發 (SP),SP,SP,SL:4/CU:3/FS:3/SI:3/FC,SL:4/CU:4/FS:3/SI:3/FC
+MLB,CHC,Braxton Garrett,Braxton Garrett,pitches,60,60,40人邊緣／小聯盟支援,SP,SP,SL:3/CH:3/SI:3/ST:3,SL:3/CH:3/SI:3/ST:2
+MLB,CHC,Cade Horton,Cade Horton,pitches,22,22,40人邊緣／小聯盟支援,SP,SP,ST:6/CU:5/CH:4/SI:4,ST:6/CU:6/CH:5/SI:5
+MLB,CHC,Clay Holmes,Clay Holmes,pitches,25,25,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC/SL:4,ST:6/CU:6/CH:5/SI:5/FC/SL:5
+MLB,CHC,Colin Rea,Colin Rea,pitches,53,53,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/FC/ST:3,SL:4/CU:4/CH:3/SI:3/FC/ST:3
+MLB,CHC,David Peterson,David Peterson,pitches,19,19,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,CHC,Caleb Thielbar,Caleb Thielbar,pitches,24,24,主力牛棚 (RP),RP,RP,SL:3/CU:3/ST:3,SL:3/CU:3/ST:2
+MLB,CHC,Javier Assad,Javier Assad,pitches,72,72,先發輪替／長中繼 (SP/RP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC/SL:4,ST:6/CU:6/CH:5/SI:5/FC/SL:5
+MLB,TEX,Cal Quantrill,Cal Quantrill,pitches,44,44,主力先發 (SP),SP,SP,SL:6/CU:5/FS:4/SI:4/FC,SL:6/CU:6/FS:5/SI:5/FC
+MLB,TEX,Cody Bradford,Cody Bradford,pitches,61,61,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,TEX,Jacob deGrom,Jacob deGrom,pitches,48,48,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,TEX,Kumar Rocker,Kumar Rocker,pitches,80,80,主力先發 (SP),SP,SP,SL:4/CH:3/SI:3/FC/FS:3,SL:4/CH:4/SI:3/FC/FS:3
+MLB,TEX,Chase Silseth,Chase Silseth,pitches,63,63,主力牛棚 (RP),RP,RP,ST:4/FS:3/SI:3,ST:4/FS:4/SI:3
+MLB,MIN,Bailey Ober,Bailey Ober,pitches,17,17,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/ST:3,SL:4/CU:4/CH:3/SI:3/ST:3
+MLB,SEA,Andres Munoz,Andrés Muñoz,pitches,75,75,主力終結者 (CP),CL,CL,SL:4/CH:3/SI:3,SL:4/CH:4/SI:3
+MLB,CLE,Daniel Espino,Daniel Espino,pitcher_role,41,41,牛棚替補／支援 (RP),SP,RP,SL:3/CU:3,SL:3/CU:3
+MLB,STL,Andre Pallante,Andre Pallante,pitches,53,53,主力先發 (SP),SP,SP,SL:4/CU:3/FS:3/SI:3,SL:4/CU:4/FS:3/SI:3
+MLB,STL,Hunter Dobbins,Hunter Dobbins,pitches,40,40,主力先發 (SP),SP,SP,SL:4/CU:3/FS:3/SI:3/ST:3,SL:4/CU:4/FS:3/SI:3/ST:3
+MLB,KC,Michael Wacha,Michael Wacha,pitches,52,52,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/FC,SL:6/CU:6/CH:5/SI:5/FC
+MLB,DET,Drew Anderson,Drew Anderson,pitches,38,38,先發輪替／長中繼 (SP/RP),SP,SP,SL:6/CU:5/CH:4/SI:4,SL:6/CU:6/CH:5/SI:5
+MLB,DET,Framber Valdez,Framber Valdez,pitches,59,59,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,PIT,Braxton Ashcraft,Braxton Ashcraft,pitches,35,35,主力先發 (SP),SP,SP,SL:6/CU:5/FS:4/SI:4,SL:6/CU:6/FS:5/SI:5
+MLB,PIT,Bubba Chandler,Bubba Chandler,pitches,36,36,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/ST:3,SL:4/CU:4/CH:3/SI:3/ST:3
+MLB,PIT,Carmen Mlodzinski,Carmen Mlodzinski,pitches,50,50,先發輪替／長中繼 (SP/RP),SP,SP,ST:4/CU:3/FS:3/SI:3/FC/SL:3,ST:4/CU:4/FS:3/SI:3/FC/SL:3
+MLB,PIT,Jared Jones,Jared Jones,pitches,17,17,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3,SL:4/CU:4/CH:3
+MLB,LAA,Blake Weiman,Blake Weiman,pitches,68,68,牛棚替補／支援 (RP),RP,RP,ST:3/CH:3/SI:3/SL:3,ST:3/CH:3/SI:3/SL:2
+MLB,MIA,Adam Mazur,Adam Mazur,pitches,60,60,傷兵／2026未出賽,SP,SP,SL:3/CU:3/CH:3/SI:3/ST:3,SL:3/CU:3/CH:3/SI:3/ST:2
+MLB,TB,Drew Rasmussen,Drew Rasmussen,pitches,57,57,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC,ST:6/CU:6/CH:5/SI:5/FC
+MLB,STL,Kyle Leahy,Kyle Leahy,pitches,62,62,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/ST:4,SL:6/CU:6/CH:5/SI:5/ST:5
+MLB,KC,Noah Cameron,Noah Cameron,pitches,65,65,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/FC,SL:4/CU:4/CH:3/SI:3/FC
+MLB,KC,Alec Marsh,Alec Marsh,"pitcher_role,pitches",48,48,傷兵主力 (SP),RP,SP,SL:3/KC:3/CH:3,SL:3/CU:3/CH:3/SI:3/ST:2
+MLB,LAA,Brett Kerry,Brett Kerry,pitches,71,71,40人邊緣／小聯盟支援,RP,RP,SL:3/CU:3/CH:3/ST:3,SL:3/CU:3/CH:3/ST:2
+MLB,TOR,Braydon Fisher,Braydon Fisher,"pitcher_role,pitches",63,63,先發輪替／長中繼 (SP/RP),RP,SP,SL:4/CU:3/SI:3/FC,SL:4/CU:4/SI:3/FC
+MLB,MIL,Brandon Woodruff,Brandon Woodruff,pitches,53,53,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC,ST:4/CU:4/CH:3/SI:3/FC
+MLB,MIL,Colton Gordon,Colton Gordon,"pitcher_role,pitches",36,36,40人邊緣／小聯盟支援,SP,RP,ST:3/CU:3/CH:3/SI:3/SL:3,ST:3/CU:3/CH:3/SI:3/SL:2
+MLB,MIL,Antonio Senzatela,Antonio Senzatela,pitches,49,49,主力牛棚 (RP),RP,RP,SL:4/CU:3/CH:3/SI:3/FC,SL:4/CU:4/CH:3/SI:3/FC
+MLB,MIL,Brian Fitzpatrick,Brian Fitzpatrick,pitches,35,35,40人邊緣／小聯盟支援,RP,RP,SL:3/CH:3/SI:3/ST:3,SL:3/CH:3/SI:3/ST:2
+MLB,AZ,Brandon Pfaadt,Brandon Pfaadt,pitches,32,32,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC,ST:4/CU:4/CH:3/SI:3/FC
+MLB,AZ,Andrew Saalfrank,Andrew Saalfrank,pitches,27,27,傷兵／2026未出賽,RP,RP,CU:4/SI:3,CU:4/SI:4
+MLB,MIN,Connor Prielipp,Connor Prielipp,pitches,61,61,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,MIN,Andrew Morris,Andrew Morris,pitches,78,78,主力牛棚 (RP),RP,RP,ST:4/CU:3/CH:3/SI:3/FC,ST:4/CU:4/CH:3/SI:3/FC
+MLB,SEA,Bryan Woo,Bryan Woo,pitches,22,22,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/ST:3,SL:4/CU:4/CH:3/SI:3/ST:3
+MLB,CLE,Foster Griffin,Foster Griffin,pitches,22,22,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC/FS:4,ST:6/CU:6/CH:5/SI:5/FC/FS:5
+MLB,CLE,Gavin Williams,Gavin Williams,pitches,32,32,主力先發 (SP),SP,SP,ST:4/CU:3/SI:3/FC,ST:4/CU:4/SI:3/FC
+MLB,CLE,Joey Cantillo,Joey Cantillo,pitches,54,54,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/FC,SL:6/CU:6/CH:5/FC
+MLB,TOR,CJ Van Eyk,CJ Van Eyk,pitcher_role,58,58,40人邊緣／小聯盟支援,SP,RP,ST:3/CU:3/CH:3/SI:3/FC,ST:3/CU:3/CH:3/SI:3/FC
+MLB,TOR,Chase Lee,Chase Lee,pitches,52,52,40人邊緣／小聯盟支援,RP,RP,ST:4/CH:3/SI:3,ST:4/CH:4/SI:3
+MLB,TOR,Jake Bloss,Jake Bloss,"pitcher_role,pitches",28,28,傷兵／2026未出賽,RP,SP,SL:3/KC:3/CH:3,SL:3/CU:3/CH:3/SI:3/ST:2
+MLB,TB,Freddy Peralta,Freddy Peralta,pitches,51,51,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/SL:3,ST:4/CU:4/CH:3/SL:3
+MLB,TB,Griffin Jax,Griffin Jax,pitches,22,22,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC,ST:6/CU:6/CH:5/SI:5/FC
+MLB,TB,Ian Seymour,Ian Seymour,pitches,61,61,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC/SL:3,ST:4/CU:4/CH:3/SI:3/FC/SL:3
+MLB,TB,Casey Legumina,Casey Legumina,"pitcher_role,pitches",67,67,先發輪替／長中繼 (SP/RP),RP,SP,SL:4/CH:3/SI:3/ST:3,SL:4/CH:4/SI:3/ST:3
+MLB,TB,Cole Sulser,Cole Sulser,pitches,71,71,主力牛棚 (RP),RP,RP,ST:4/CH:3/FC,ST:4/CH:4/FC
+MLB,STL,Matthew Liberatore,Matthew Liberatore,pitches,32,32,主力先發 (SP),SP,SP,SL:3/CU:3/CH:3/SI:3/FC/ST:3,SL:3/CU:3/CH:3/SI:3/FC/ST:2
+MLB,STL,Michael McGreevy,Michael McGreevy,pitches,36,36,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC/SL:3,ST:4/CU:4/CH:3/SI:3/FC/SL:3
+MLB,STL,Quinn Mathews,Quinn Mathews,pitches,60,60,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,STL,George Soriano,George Soriano,pitches,65,65,主力牛棚 (RP),RP,RP,SL:4/CH:3/SI:3/ST:3,SL:4/CH:4/SI:3/ST:3
+MLB,SF,Dylan Smith,Dylan Smith,pitches,66,66,主力牛棚 (RP),RP,RP,ST:4/CU:3/FS:3/SI:3,ST:4/CU:4/FS:3/SI:3
+MLB,SF,Adrian Houser,Adrian Houser,pitches,12,12,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,SF,Anthony Molina,Anthony Molina,pitches,45,45,先發輪替／長中繼 (SP/RP),SP,SP,SL:3/CU:3/CH:3/SI:3/SV:3,SL:3/CU:3/CH:3/SI:3/SV:2
+MLB,SF,JT Brubaker,JT Brubaker,pitches,34,34,主力牛棚 (RP),RP,RP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,SF,Jason Foley,Jason Foley,"pitcher_role,pitches",64,64,傷兵主力 (CP),RP,CL,SL:4/FS:3/SI:3,SL:4/FS:4/SI:3
+MLB,SF,Blade Tidwell,Blade Tidwell,pitches,46,46,先發輪替／長中繼 (SP/RP),SP,SP,ST:4/CU:3/CH:3/SI:3/SL:3,ST:4/CU:4/CH:3/SI:3/SL:3
+MLB,SF,Carson Whisenhunt,Carson Whisenhunt,pitches,88,88,主力先發 (SP),SP,SP,SL:3/CH:3/SI:3/SV:3,SL:3/CH:3/SI:3/SV:2
+MLB,KC,Beck Way,Beck Way,pitches,44,44,牛棚替補／支援 (RP),RP,RP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,CIN,Andrew Abbott,Andrew Abbott,pitches,41,41,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/FC,ST:4/CU:4/CH:3/FC
+MLB,CIN,Brady Singer,Brady Singer,pitches,51,51,主力先發 (SP),SP,SP,SL:3/SI:3/FC/ST:3,SL:3/SI:3/FC/ST:2
+MLB,CIN,Chase Burns,Chase Burns,pitches,26,26,主力先發 (SP),SP,SP,SL:6/CH:5/SI:4,SL:6/CH:6/SI:5
+MLB,CIN,Chase Petty,Chase Petty,pitches,61,61,牛棚替補／支援 (RP),RP,RP,ST:3/CH:3/SI:3/SL:3,ST:3/CH:3/SI:3/SL:2
+MLB,DET,Jack Flaherty,Jack Flaherty,pitches,9,9,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3
+MLB,DET,Jackson Jobe,Jackson Jobe,pitches,21,21,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/FC,SL:4/CU:4/CH:3/SI:3/FC
+MLB,PIT,Antwone Kelly,Antwone Kelly,pitches,62,62,40人邊緣／小聯盟支援,RP,RP,ST:3/CH:3/SI:3/SL:3,ST:3/CH:3/SI:3/SL:2
+MLB,PIT,Brandon Eisert,Brandon Eisert,pitcher_role,14,14,先發輪替／長中繼 (SP/RP),RP,SP,SL:3/CH:3/SI:3,SL:3/CH:3/SI:3
+MLB,PIT,Camilo Doval,Camilo Doval,pitches,75,75,主力牛棚 (RP),RP,RP,SL:4/CH:3/SI:3/FC,SL:4/CH:4/SI:3/FC
+MLB,MIA,Eury Perez,Eury Pérez,pitches,39,39,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/ST:3,SL:4/CU:4/CH:3/SI:3/ST:3
+MLB,MIA,Janson Junk,Janson Junk,pitches,26,26,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/ST:3,SL:4/CU:4/CH:3/SI:3/ST:3
+MLB,MIA,Max Meyer,Max Meyer,pitches,23,23,主力先發 (SP),SP,SP,ST:6/CH:5/SI:4/SL:4,ST:6/CH:6/SI:5/SL:5
+MLB,MIA,Andrew Nardi,Andrew Nardi,pitches,43,43,牛棚替補／支援 (RP),RP,RP,ST:3/CH:3/SI:3/SL:3,ST:3/CH:3/SI:3/SL:2
+MLB,MIA,Bradley Blalock,Bradley Blalock,pitches,31,31,40人邊緣／小聯盟支援,RP,RP,SL:3/CU:3/FS:3/SI:3/FC/ST:3,SL:3/CU:3/FS:3/SI:3/FC/ST:2
+MLB,MIA,Cade Gibson,Cade Gibson,pitches,58,58,主力牛棚 (RP),RP,RP,ST:3/CU:3/CH:3/SI:3/SL:3,ST:3/CU:3/CH:3/SI:3/SL:2
+MLB,SEA,Bryce Miller,Bryce Miller,pitches,50,50,主力先發 (SP),SP,SP,SL:4/CU:3/FS:3/SI:3/FC/ST:3,SL:4/CU:4/FS:3/SI:3/FC/ST:3
+MLB,MIL,Dustin May,Dustin May,pitches,21,21,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC,ST:4/CU:4/CH:3/SI:3/FC
+MLB,MIL,Jacob Misiorowski,Jacob Misiorowski,pitches,32,32,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/FC,SL:6/CU:6/CH:5/SI:5/FC
+MLB,MIL,Kyle Harrison,Kyle Harrison,pitches,52,52,主力先發 (SP),SP,SP,SV:4/CH:3/SI:3,SV:4/CH:4/SI:3
+MLB,AZ,Eduardo Rodriguez,Eduardo Rodriguez,pitches,57,57,主力先發 (SP),SP,SP,CU:6/CH:5/SI:4/FC,CU:6/CH:6/SI:5/FC
+MLB,AZ,Merrill Kelly,Merrill Kelly,pitches,29,29,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/FC,SL:4/CU:4/CH:3/SI:3/FC
+MLB,MIN,Dean Kremer,Dean Kremer,pitches,13,13,主力先發 (SP),SP,SP,SL:4/CU:3/FS:3/SI:3/FC/SV:3,SL:4/CU:4/FS:3/SI:3/FC/SV:3
+MLB,MIN,Joe Ryan,Joe Ryan,pitches,41,41,主力先發 (SP),SP,SP,ST:4/CU:3/FS:3/SI:3/SL:3,ST:4/CU:4/FS:3/SI:3/SL:3
+MLB,MIN,Anthony Banda,Anthony Banda,pitches,43,43,主力牛棚 (RP),RP,RP,SL:4/CH:3/SI:3,SL:4/CH:4/SI:3
+MLB,MIN,Mick Abel,Mick Abel,pitches,20,20,40人邊緣／小聯盟支援,SP,SP,SL:3/CU:3/CH:3/SI:3/ST:3,SL:3/CU:3/CH:3/SI:3/ST:2
+MLB,SEA,Emerson Hancock,Emerson Hancock,pitches,26,26,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC,ST:6/CU:6/CH:5/SI:5/FC
+MLB,SEA,George Kirby,George Kirby,pitches,68,68,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC/FS:3,ST:4/CU:4/CH:3/SI:3/FC/FS:3
+MLB,SEA,Cole Wilcox,Cole Wilcox,pitches,43,43,牛棚替補／支援 (RP),RP,RP,ST:4/CH:3/SI:3/SL:3,ST:4/CH:4/SI:3/SL:3
+MLB,SEA,Logan Evans,Logan Evans,pitches,23,23,傷兵主力 (SP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC,ST:4/CU:4/CH:3/SI:3/FC
+MLB,SEA,Cooper Criswell,Cooper Criswell,pitches,88,88,主力牛棚 (RP),RP,RP,ST:4/CH:3/SI:3/FC/SV:3,ST:4/CH:4/SI:3/FC/SV:3
+MLB,SEA,Eduard Bazardo,Eduard Bazardo,pitches,83,83,主力牛棚 (RP),RP,RP,ST:4/FS:3/SI:3,ST:4/FS:4/SI:3
+MLB,SEA,Jose A. Ferrer,José A. Ferrer,pitches,45,45,主力牛棚 (RP),RP,RP,SL:4/CH:3/SI:3,SL:4/CH:4/SI:3
+MLB,CLE,Parker Messick,Parker Messick,pitches,77,77,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/FC,SL:6/CU:6/CH:5/SI:5/FC
+MLB,TOR,Dylan Cease,Dylan Cease,pitches,84,84,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/ST:4,SL:6/CU:6/CH:5/SI:5/ST:5
+MLB,TOR,Jameson Taillon,Jameson Taillon,pitches,56,56,主力先發 (SP),SP,SP,ST:3/CU:3/CH:3/SI:3/FC/SL:3,ST:3/CU:3/CH:3/SI:3/FC/SL:2
+MLB,TOR,Jose Berrios,José Berríos,pitches,17,17,傷兵主力 (SP),SP,SP,SV:4/CH:3/SI:3/FC,SV:4/CH:4/SI:3/FC
+MLB,TB,Edwin Uceta,Edwin Uceta,pitches,63,63,傷兵主力 (RP),RP,RP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,SF,Hayden Birdsong,Hayden Birdsong,pitches,60,60,傷兵主力 (SP),SP,SP,SL:3/CU:3/CH:3/SV:3,SL:3/CU:3/CH:3/SV:2
+MLB,SF,Landen Roupp,Landen Roupp,pitches,65,65,主力先發 (SP),SP,SP,CU:4/CH:3/SI:3/FC,CU:4/CH:4/SI:3/FC
+MLB,SF,Logan Webb,Logan Webb,pitches,62,62,主力先發 (SP),SP,SP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,CIN,Nick Lodolo,Nick Lodolo,pitches,40,40,主力先發 (SP),SP,SP,CU:4/CH:3/SI:3,CU:4/CH:4/SI:3
+MLB,DET,Justin Verlander,Justin Verlander,pitches,35,35,傷兵主力 (SP),SP,SP,SL:4/CU:3/CH:3/ST:3,SL:4/CU:4/CH:3/ST:3
+MLB,DET,Keider Montero,Keider Montero,pitches,54,54,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4,SL:6/CU:6/CH:5/SI:5
+MLB,DET,Reese Olson,Reese Olson,pitches,45,45,傷兵／2026未出賽,SP,SP,SL:4/CU:3/CH:3/SI:3/ST:3,SL:4/CU:4/CH:3/SI:3/ST:3
+MLB,PIT,Hunter Barco,Hunter Barco,pitches,45,45,40人邊緣／小聯盟支援,RP,RP,SL:3/CH:3/SI:3/ST:3,SL:3/CH:3/SI:3/ST:2
+MLB,LAA,Reid Detmers,Reid Detmers,pitches,48,48,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4,SL:6/CU:6/CH:5/SI:5
+MLB,LAA,Jose Fermin,José Fermin,pitches,65,65,主力牛棚 (RP),RP,RP,SL:4/CH:3/SI:3,SL:4/CH:4/SI:3
+MLB,MIA,Ryan Gusto,Ryan Gusto,pitches,65,65,主力先發 (SP),SP,SP,ST:4/CU:3/CH:3/SI:3/FC/SL:3,ST:4/CU:4/CH:3/SI:3/FC/SL:3
+MLB,STL,Justin Bruihl,Justin Bruihl,pitches,47,47,主力牛棚 (RP),RP,RP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,LAA,Mitch Farris,Mitch Farris,pitches,70,70,牛棚替補／支援 (RP),RP,RP,SL:4/CH:3/FC,SL:4/CH:4/FC
+MLB,MIA,Calvin Faucher,Calvin Faucher,pitches,53,53,主力牛棚 (RP),RP,RP,ST:4/CU:3/SI:3/FC/SL:3,ST:4/CU:4/SI:3/FC/SL:3
+MLB,PIT,Isaac Mattson,Isaac Mattson,pitches,72,72,主力牛棚 (RP),RP,RP,ST:3/CH:3/SL:3,ST:3/CH:3/SL:2
+MLB,TB,Garrett Cleavinger,Garrett Cleavinger,pitches,60,60,主力牛棚 (RP),RP,RP,SL:3/SI:3/ST:3,SL:3/SI:3/ST:2
+MLB,WSH,Andrew Alvarez,Andrew Alvarez,pitches,54,54,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4,SL:6/CU:6/CH:5/SI:5
+MLB,WSH,Brad Lord,Brad Lord,"pitcher_role,pitches",41,41,先發輪替／長中繼 (SP/RP),RP,SP,SL:4/CH:3/SI:3/ST:3,SL:4/CH:4/SI:3/ST:3
+MLB,WSH,Cade Cavalli,Cade Cavalli,pitches,24,24,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/FC,ST:6/CU:6/CH:5/SI:5/FC
+MLB,WSH,Connelly Early,Connelly Early,pitches,19,19,主力先發 (SP),SP,SP,ST:6/CU:5/CH:4/SI:4/SL:4,ST:6/CU:6/CH:5/SI:5/SL:5
+MLB,WSH,Josiah Gray,Josiah Gray,pitches,40,40,40人邊緣／小聯盟支援,RP,RP,SL:3/CU:3/CH:3/ST:3,SL:3/CU:3/CH:3/ST:2
+MLB,ATH,Brady Basso,Brady Basso,pitches,66,66,先發輪替／長中繼 (SP/RP),SP,SP,SL:3/CU:3/CH:3/SI:3/FC/ST:3,SL:3/CU:3/CH:3/SI:3/FC/ST:2
+MLB,ATH,Gage Jump,Gage Jump,pitches,61,61,主力先發 (SP),SP,SP,SL:3/CU:3/CH:3/SI:3/ST:3,SL:3/CU:3/CH:3/SI:3/ST:2
+MLB,ATH,Gunnar Hoglund,Gunnar Hoglund,pitches,53,53,傷兵／2026未出賽,SP,SP,ST:3/CH:3/SI:3/SL:3,ST:3/CH:3/SI:3/SL:2
+MLB,ATH,J.T. Ginn,J.T. Ginn,pitches,35,35,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/FC,SL:4/CU:4/CH:3/SI:3/FC
+MLB,ATH,Jack Perkins,Jack Perkins,pitches,50,50,主力先發 (SP),SP,SP,ST:3/CU:3/CH:3/SI:3/FC/SL:3,ST:3/CU:3/CH:3/SI:3/FC/SL:2
+MLB,ATH,Elvis Alvarado,Elvis Alvarado,pitches,37,37,主力牛棚 (RP),RP,RP,SL:4/FS:3/SI:3,SL:4/FS:4/SI:3
+MLB,ATH,Jose Suarez,José Suarez,pitches,54,54,主力牛棚 (RP),RP,RP,SL:3/CH:3/SI:3/FC/ST:3,SL:3/CH:3/SI:3/FC/ST:2
+MLB,COL,Chase Dollander,Chase Dollander,pitches,32,32,傷兵主力 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/ST:3,SL:4/CU:4/CH:3/SI:3/ST:3
+MLB,COL,Gabriel Hughes,Gabriel Hughes,pitches,43,43,主力先發 (SP),SP,SP,ST:3/CU:3/CH:3/SI:3/SL:3,ST:3/CU:3/CH:3/SI:3/SL:2
+MLB,COL,Blas Castano,Blas Castaño,pitches,63,63,牛棚替補／支援 (RP),RP,RP,ST:4/CU:3/CH:3/SI:3/FC,ST:4/CU:4/CH:3/SI:3/FC
+MLB,COL,Michael Lorenzen,Michael Lorenzen,pitches,24,24,主力先發 (SP),SP,SP,ST:3/CU:3/CH:3/SI:3/FC/SL:3,ST:3/CU:3/CH:3/SI:3/FC/SL:2
+MLB,COL,Jimmy Herget,Jimmy Herget,pitches,44,44,主力牛棚 (RP),RP,RP,ST:3/CH:3/SI:3/FC/SL:3,ST:3/CH:3/SI:3/FC/SL:2
+MLB,COL,Jordan Romano,Jordan Romano,pitches,68,68,主力終結者 (CP),CL,CL,SL:3/FS:3/ST:3,SL:3/FS:3/ST:2
+MLB,CWS,Bryan Hudson,Bryan Hudson,"pitcher_role,pitches",60,60,先發輪替／長中繼 (SP/RP),RP,SP,ST:4/SI:3/FC,ST:4/SI:4/FC
+MLB,CWS,Chris Murphy,Chris Murphy,pitches,38,38,牛棚替補／支援 (RP),RP,RP,SL:3/CU:3/CH:3/SI:3/ST:3,SL:3/CU:3/CH:3/SI:3/ST:2
+MLB,CWS,Anthony Kay,Anthony Kay,pitches,18,18,主力先發 (SP),SP,SP,ST:4/CH:3/SI:3/FC/SL:3,ST:4/CH:4/SI:3/FC/SL:3
+MLB,CWS,Drew Thorpe,Drew Thorpe,"pitcher_role,pitches",33,33,傷兵／2026未出賽,RP,SP,SL:3/KC:3/CH:3,SL:3/CH:3/FC/ST:2
+MLB,CWS,Davis Martin,Davis Martin,pitches,65,65,主力先發 (SP),SP,SP,SL:4/CU:3/CH:3/SI:3/FC,SL:4/CU:4/CH:3/SI:3/FC
+MLB,CWS,Erick Fedde,Erick Fedde,pitches,47,47,主力先發 (SP),SP,SP,ST:4/CH:3/SI:3/FC,ST:4/CH:4/SI:3/FC
+MLB,CWS,Grant Taylor,Grant Taylor,pitcher_role,31,31,主力終結者 (CP),RP,CL,SL:5/CU:5/SI:4/FC,SL:5/CU:5/SI:4/FC
+MLB,CWS,Sean Burke,Sean Burke,pitches,59,59,主力先發 (SP),SP,SP,SL:6/CU:5/CH:4/SI:4/FC,SL:6/CU:6/CH:5/SI:5/FC
+MLB,CWS,Huascar Brazoban,Huascar Brazobán,pitcher_role,50,50,先發輪替／長中繼 (SP/RP),RP,SP,SL:5/CH:5/SI:4/FC,SL:5/CH:5/SI:4/FC
+MLB,COL,Pierson Ohl,Pierson Ohl,pitches,40,40,傷兵／2026未出賽,SP,SP,CU:3/CH:3/FC/KN:3,CU:3/CH:3/FC/KN:2
+MLB,CWS,Shane Smith,Shane Smith,pitches,64,64,40人邊緣／小聯盟支援,SP,SP,SL:4/CU:3/CH:3/SI:3,SL:4/CU:4/CH:3/SI:3

@@ -1,0 +1,24 @@
+HOU,Cavan Biggio,1,long,1,stubble,1,1,0,Christian Yelich,624415
+HOU,CJ Alexander,1,long,6,stubble,6,4,0,Gunnar Henderson,680769
+CLE,Nolan Jones,1,short,1,stubble,1,3,0,Cody Bellinger,666134
+CLE,Dayan Frias,3,short,0,goatee,0,0,0,Ozzie Albies,682679
+LAA,Cade Marlowe,1,short,6,stubble,3,3,0,Jarred Kelenic,687799
+LAA,Jeimer Candelario,3,short,0,full,0,0,0,Teoscar Hernández,600869
+NYM,Ryan Clifford,1,long,6,none,0,4,0,Jackson Holliday,691775
+NYM,Jihwan Bae,0,long,0,none,0,0,0,Jung Hoo Lee,678225
+NYY,Yanquiel Fernández,2,short,0,full,0,0,0,Yordan Alvarez,692585
+NYY,Ernesto Martinez Jr.,2,short,0,goatee,0,0,0,Luis Robert Jr.,667803
+STL,Ramon Mendoza,3,short,0,full,0,0,0,Isaac Paredes,680636
+STL,Bligh Madris,5,short,0,none,0,1,0,Isiah Kiner-Falefa,676632
+STL,Brody Moore,1,curly,1,full,4,4,0,Cal Raleigh,690914
+STL,Colton Ledbetter,5,short,1,stubble,6,3,0,Riley Greene,807742
+WSH,Trey Lipscomb,3,short,0,goatee,0,0,0,Carlos Correa,702358
+WSH,Phillip Glasser,1,short,1,stubble,1,1,0,Matt Olson,701298
+WSH,Robert Hassell III,1,curly,1,none,0,4,0,Pete Crow-Armstrong,690987
+SEA,Victor Labrada,3,short,0,full,0,3,0,Gleyber Torres,700032
+SEA,Alejo Lopez,5,short,0,none,0,0,0,Luis Urías,664670
+CIN,Michael Chavis,1,long,1,full,1,4,0,Brandon Marsh,656308
+CIN,Garrett Hampson,1,short,6,full,6,3,0,Alex Bregman,641658
+CIN,Orlando Arcia,3,short,0,goatee,0,0,0,Willy Adames,606115
+ATH,Joey Meneses,5,short,0,stubble,0,1,0,Luis Arraez,608841
+MIA,Jonathon Long,5,short,0,full,0,0,0,Lars Nootbaar,675085

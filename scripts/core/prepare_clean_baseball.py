@@ -11,7 +11,7 @@ import json
 import os
 import re
 
-WORK_DIR = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/work"
+WORK_DIR = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/work"
 RODATA_JSON = os.path.join(WORK_DIR, "rodata_jp_all.json")
 RDB_V2_JSON = os.path.join(WORK_DIR, "rdb_strings_map_v2.json")
 TRANS_UI_JSON = os.path.join(WORK_DIR, "translations_zhtw.json")

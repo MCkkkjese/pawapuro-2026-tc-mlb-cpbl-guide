@@ -30,7 +30,7 @@ import cpbl_assets
 import rdblib
 import txlib
 
-MOD_DIR = "/Volumes/威中Mac/本地switch/games/2026-2027/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
+MOD_DIR = "/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/cdvdroot"
 MOD_RDI = os.path.join(MOD_DIR, "RES00.RDI")
 MOD_RDB = os.path.join(MOD_DIR, "RES10.RDB")
 REF_DIR = os.path.join(HERE, "ref_tex")
@@ -47,14 +47,25 @@ DIRT_KEYS = (
     "08_mound_pawa", "09_mound", "12_mound",
 )
 
-# 原廠校準目標色（保留甲子園草皮與廣島鯉魚紅土的精準色相比例，明度配合大聯盟球場白天強日照微壓 15% 避免過曝）
+# 原廠校準目標色（保留甲子園草皮與廣島鯉魚紅土的精準色相比例）
+# 日間（D*.CHK）：配合白天強日照微壓 15% 避免過曝
 KOSHIEN_MACRO_RGB = np.array([64.0, 72.5, 39.0], dtype=np.float32)
 HIROSHIMA_MACRO_RGB = np.array([81.5, 61.0, 42.5], dtype=np.float32)
 DETAIL_TARGET_MEAN = 140.0
 
-# 對應單層注入貼圖（of_warning_skirt / infield_grass_diamond）的有效表面反照率
-KOSHIEN_EFF_RGB = np.array([38.0, 43.0, 23.0], dtype=np.float32)
-HIROSHIMA_EFF_RGB = np.array([60.0, 45.0, 31.5], dtype=np.float32)
+# 對應單層注入貼圖（of_warning_skirt / of_bullpen_grass / infield_grass_diamond）的日間有效表面反照率
+# 與 2 層地面著色器 t12 * t18 / 255.0 精準對齊：
+#   紅土: 140.0/255 * [81.5, 61.0, 42.5] = [44.7, 33.5, 23.3]
+#   草皮: 140.0/255 * [64.0, 72.5, 39.0] = [35.1, 39.8, 21.4]
+KOSHIEN_EFF_RGB = np.array([35.5, 40.1, 21.5], dtype=np.float32)
+HIROSHIMA_EFF_RGB = np.array([44.6, 33.4, 23.2], dtype=np.float32)
+
+# 夜間（N*.CHK）：對齊 Konami 原廠 NKOBE.CHK 夜間亮度倍率（草皮 ~1.9x、紅土 ~1.55x、細節圖 154.5）
+KOSHIEN_MACRO_RGB_NIGHT = np.array([120.0, 136.0, 73.0], dtype=np.float32)
+HIROSHIMA_MACRO_RGB_NIGHT = np.array([126.0, 94.5, 65.5], dtype=np.float32)
+DETAIL_TARGET_MEAN_NIGHT = 154.5
+KOSHIEN_EFF_RGB_NIGHT = np.array([72.7, 82.4, 44.2], dtype=np.float32)
+HIROSHIMA_EFF_RGB_NIGHT = np.array([76.3, 57.2, 39.7], dtype=np.float32)
 
 # 只處理保留的 15 座 MLB 球場（避免浪費時間與 RDB 空間）
 MLB_15_STEMS = {
@@ -70,11 +81,12 @@ def load_ref_textures():
     return k_im, h_im
 
 
-def make_detail_img(ref_im: Image.Image, size: int) -> np.ndarray:
+def make_detail_img(ref_im: Image.Image, size: int, night: bool = False) -> np.ndarray:
     im = ref_im.resize((size, size), Image.LANCZOS) if ref_im.size != (size, size) else ref_im
     arr = np.array(im, dtype=np.float32)
     cur_mean = max(float(arr[:, :, 0].mean()), 1.0)
-    scale = DETAIL_TARGET_MEAN / cur_mean
+    target = DETAIL_TARGET_MEAN_NIGHT if night else DETAIL_TARGET_MEAN
+    scale = target / cur_mean
     arr[:, :, :3] = np.clip(arr[:, :, :3] * scale, 0, 255)
     arr[:, :, 3] = 255
     return np.ascontiguousarray(arr.astype(np.uint8))
@@ -95,9 +107,11 @@ def make_tinted_surface(ref_im: Image.Image, target_rgb: np.ndarray, size: int, 
     return out
 
 
-def recolor_macro_map(arr: np.ndarray) -> np.ndarray:
+def recolor_macro_map(arr: np.ndarray, night: bool = False) -> np.ndarray:
     """將 mat+18 全場色彩圖的草皮區轉為甲子園原廠色、紅土／黑土區轉為廣島鯉魚原廠紅土色，
     同時 100% 保留該球場原本的割草條紋、投手丘明暗、白線與紫外線 UV 邊界。"""
+    k_rgb = KOSHIEN_MACRO_RGB_NIGHT if night else KOSHIEN_MACRO_RGB
+    h_rgb = HIROSHIMA_MACRO_RGB_NIGHT if night else HIROSHIMA_MACRO_RGB
     rgb = arr[:, :, :3].astype(np.float32)
     r, g, b = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
     lum = 0.299 * r + 0.587 * g + 0.114 * b
@@ -120,13 +134,13 @@ def recolor_macro_map(arr: np.ndarray) -> np.ndarray:
         med_g = float(np.median(lum[is_grass]))
         if med_g > 1.0:
             ratio_g = np.clip(lum[is_grass] / med_g, 0.72, 1.28)
-            out_rgb[is_grass] = ratio_g[:, None] * KOSHIEN_MACRO_RGB[None, :]
+            out_rgb[is_grass] = ratio_g[:, None] * k_rgb[None, :]
 
     if np.any(is_dirt):
         med_d = float(np.median(lum[is_dirt]))
         if med_d > 1.0:
             ratio_d = np.clip(lum[is_dirt] / med_d, 0.70, 1.32)
-            out_rgb[is_dirt] = ratio_d[:, None] * HIROSHIMA_MACRO_RGB[None, :]
+            out_rgb[is_dirt] = ratio_d[:, None] * h_rgb[None, :]
 
     out[:, :, :3] = np.clip(out_rgb, 0, 255).astype(np.uint8)
     return out
@@ -149,31 +163,33 @@ def main():
     surface_cache = {}
     enc_cache = {}
 
-    def get_detail_encoded(kind: str, t: dict, orig_body: bytes) -> bytes:
+    def get_detail_encoded(kind: str, t: dict, orig_body: bytes, night: bool = False) -> bytes:
         c = t["chunk"]
         mips = struct.unpack_from("<I", orig_body, c + 0x90)[0]
         offs = struct.unpack_from(f"<{min(mips, 16)}I", orig_body, c + 0x98) if 1 <= mips <= 16 else (0,)
-        ck = (kind, t["w"], t["h"], t["blob"], t["bh"], mips, offs)
+        ck = (kind, night, t["w"], t["h"], t["blob"], t["bh"], mips, offs)
         if ck not in enc_cache:
-            if (kind, t["w"]) not in detail_cache:
-                detail_cache[(kind, t["w"])] = make_detail_img(k_im if kind == "g" else h_im, t["w"])
-            enc = cpbl_assets.encode_bc7_swizzle(detail_cache[(kind, t["w"])], t, orig_body=orig_body)
+            if (kind, night, t["w"]) not in detail_cache:
+                detail_cache[(kind, night, t["w"])] = make_detail_img(k_im if kind == "g" else h_im, t["w"], night=night)
+            enc = cpbl_assets.encode_bc7_swizzle(detail_cache[(kind, night, t["w"])], t, orig_body=orig_body)
             assert len(enc) == t["blob"]
             enc_cache[ck] = enc
         return enc_cache[ck]
 
-    def get_surface_encoded(kind: str, t: dict, orig_body: bytes) -> bytes:
+    def get_surface_encoded(kind: str, t: dict, orig_body: bytes, night: bool = False) -> bytes:
         c = t["chunk"]
         mips = struct.unpack_from("<I", orig_body, c + 0x90)[0]
         offs = struct.unpack_from(f"<{min(mips, 16)}I", orig_body, c + 0x98) if 1 <= mips <= 16 else (0,)
-        ck = ("surf_" + kind, t["w"], t["h"], t["blob"], t["bh"], mips, offs)
+        ck = ("surf_" + kind, night, t["w"], t["h"], t["blob"], t["bh"], mips, offs)
         if ck not in enc_cache:
-            if (kind, t["w"]) not in surface_cache:
+            if (kind, night, t["w"]) not in surface_cache:
                 if kind == "skirt":
-                    surface_cache[(kind, t["w"])] = make_tinted_surface(h_im, HIROSHIMA_EFF_RGB, t["w"], stripes=False)
+                    rgb = HIROSHIMA_EFF_RGB_NIGHT if night else HIROSHIMA_EFF_RGB
+                    surface_cache[(kind, night, t["w"])] = make_tinted_surface(h_im, rgb, t["w"], stripes=False)
                 else:
-                    surface_cache[(kind, t["w"])] = make_tinted_surface(k_im, KOSHIEN_EFF_RGB, t["w"], stripes=True)
-            enc = cpbl_assets.encode_bc7_swizzle(surface_cache[(kind, t["w"])], t, orig_body=orig_body)
+                    rgb = KOSHIEN_EFF_RGB_NIGHT if night else KOSHIEN_EFF_RGB
+                    surface_cache[(kind, night, t["w"])] = make_tinted_surface(k_im, rgb, t["w"], stripes=True)
+            enc = cpbl_assets.encode_bc7_swizzle(surface_cache[(kind, night, t["w"])], t, orig_body=orig_body)
             assert len(enc) == t["blob"]
             enc_cache[ck] = enc
         return enc_cache[ck]
@@ -189,10 +205,17 @@ def main():
     names_base = entries_off + fcnt * 9 + t2cnt * 8
     n2i = {rdi_dec[names_base + no : rdi_dec.index(b"\x00", names_base + no)].decode("ascii", "ignore"): i for i, no in enumerate(name_offs)}
 
+    only_stems = None
+    if "--only" in sys.argv:
+        only_stems = {s.strip().upper() for s in sys.argv[sys.argv.index("--only") + 1].split(",") if s.strip()}
+
     targets = []
     for nm, idx in sorted(n2i.items()):
         if (nm.startswith("D") or nm.startswith("N")) and nm.endswith(".CHK") and len(nm) <= 14:
-            if nm[1:-4] not in MLB_15_STEMS:
+            stem = nm[1:-4]
+            if stem not in MLB_15_STEMS:
+                continue
+            if only_stems is not None and stem not in only_stems:
                 continue
             gsec, dec_sz, flg = struct.unpack_from("<IIB", rdi_dec, entries_off + idx * 9)
             if gsec >= rdblib.RES10_SECTOR_BASE and flg in (0x00, 0x20) and dec_sz > 2_000_000:
@@ -264,6 +287,7 @@ def main():
                     break
 
         orig_bytes_snap = bytes(buf)
+        is_night = nm.startswith("N")
         g_upd = d_upd = m18_upd = skirt_upd = ig_upd = rebound = 0
 
         # 1. 更新草皮 mat+12（甲子園原廠灰階草葉細節）
@@ -273,7 +297,7 @@ def main():
                 sz = sizes[t["slot"]]
                 t_full = dict(t, blob=sz, bh=struct.unpack_from("<I", orig_bytes_snap, t["chunk"] + 0xDC)[0])
                 so = slot_offs[t["slot"]]
-                buf[so : so + sz] = get_detail_encoded("g", t_full, orig_bytes_snap)
+                buf[so : so + sz] = get_detail_encoded("g", t_full, orig_bytes_snap, night=is_night)
                 g_upd += 1
 
         # 2. 更新紅土 mat+12（廣島鯉魚原廠灰階紅土細節）並統一 bbox/mound/soil 槽位
@@ -282,30 +306,32 @@ def main():
             sz = sizes[td_t["slot"]]
             t_full = dict(td_t, blob=sz, bh=struct.unpack_from("<I", orig_bytes_snap, td_t["chunk"] + 0xDC)[0])
             so = slot_offs[td_t["slot"]]
-            buf[so : so + sz] = get_detail_encoded("d", t_full, orig_bytes_snap)
+            buf[so : so + sz] = get_detail_encoded("d", t_full, orig_bytes_snap, night=is_night)
             d_upd += 1
             for moff, tidx, _ in dirt_mats:
                 if tidx != primary_dirt:
                     struct.pack_into("<H", buf, moff + 12, primary_dirt)
                     rebound += 1
 
-        # 3. 更新全場色彩層 mat+18（草皮→甲子園色、紅土/黑土→廣島紅土色）
+        # 3. 更新全場色彩層 mat+18（草皮→甲子園色、紅土/黑土→廣島紅土色；夜間使用 NKOBE 原廠倍率）
         for mt in sorted(macro_tidxs):
             t = t_by_idx[mt]
             sz = sizes[t["slot"]]
             so = slot_offs[t["slot"]]
             arr = decode_bc7_tex(orig_bytes_snap, t, so, sz)
-            new_arr = recolor_macro_map(arr)
+            new_arr = recolor_macro_map(arr, night=is_night)
             t_full = dict(t, blob=sz, bh=struct.unpack_from("<I", orig_bytes_snap, t["chunk"] + 0xDC)[0])
             buf[so : so + sz] = cpbl_assets.encode_bc7_swizzle(new_arr, t_full, orig_body=orig_bytes_snap)
             m18_upd += 1
 
-        # 4. 同步更新已注入的 of_warning_skirt（外野不規則紅土）與 infield_grass_diamond（6 座內野草皮）
+        # 4. 同步更新已注入的 of_warning_skirt（外野不規則紅土）與 infield_grass_diamond / of_bullpen_grass
         seen_inj = set()
         for m in M["mats"]:
             me = m.get("mesh")
             if not me or "p01_ground" in me["name"].lower():
                 continue
+            if "--legacy-skirt" not in sys.argv:
+                break   # 2026-12-22：stand_floor 的地板貼圖已自帶日/夜正確顏色；此步驟會把磚牆誤認成紅土
             t12 = struct.unpack_from("<H", orig_bytes_snap, m["off"] + 12)[0]
             if t12 in seen_inj:
                 continue
@@ -320,16 +346,17 @@ def main():
             sd = arr[:, :, :3].std(axis=(0, 1))
             if sd.max() < 12.0:
                 t_full = dict(t, blob=sz, bh=struct.unpack_from("<I", orig_bytes_snap, t["chunk"] + 0xDC)[0])
-                # 舊版 (~[49, 36, 26]) 或前版 (~[79, 59, 41]) of_warning_skirt
                 is_old_skirt = abs(mn[0] - 49.0) < 6.0 and abs(mn[1] - 35.5) < 6.0 and abs(mn[2] - 26.2) < 6.0
                 is_prev_skirt = abs(mn[0] - 79.0) < 6.0 and abs(mn[1] - 59.2) < 6.0 and abs(mn[2] - 41.1) < 6.0
+                is_mid_skirt = abs(mn[0] - 60.0) < 6.0 and abs(mn[1] - 45.0) < 6.0 and abs(mn[2] - 31.5) < 6.0
                 is_old_ig = abs(mn[0] - 31.7) < 6.0 and abs(mn[1] - 42.1) < 6.0 and abs(mn[2] - 26.0) < 6.0
                 is_prev_ig = abs(mn[0] - 49.0) < 6.0 and abs(mn[1] - 55.4) < 6.0 and abs(mn[2] - 29.8) < 6.0
-                if is_old_skirt or is_prev_skirt:
-                    buf[so : so + sz] = get_surface_encoded("skirt", t_full, orig_bytes_snap)
+                is_mid_ig = abs(mn[0] - 38.0) < 6.0 and abs(mn[1] - 43.0) < 6.0 and abs(mn[2] - 23.0) < 6.0
+                if is_old_skirt or is_prev_skirt or is_mid_skirt:
+                    buf[so : so + sz] = get_surface_encoded("skirt", t_full, orig_bytes_snap, night=is_night)
                     skirt_upd += 1
-                elif is_old_ig or is_prev_ig:
-                    buf[so : so + sz] = get_surface_encoded("ig", t_full, orig_bytes_snap)
+                elif is_old_ig or is_prev_ig or is_mid_ig:
+                    buf[so : so + sz] = get_surface_encoded("ig", t_full, orig_bytes_snap, night=is_night)
                     ig_upd += 1
 
         if g_upd or d_upd or m18_upd or skirt_upd or ig_upd or rebound:

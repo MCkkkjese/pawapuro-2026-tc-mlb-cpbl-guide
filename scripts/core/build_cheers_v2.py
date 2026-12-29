@@ -238,7 +238,7 @@ def main():
         if struct.unpack_from("<I", bnk, so + 4)[0] == 0x00040001:
             struct.pack_into("<I", bnk, so + 4, 0x00010001)
 
-    with open("/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/exefs/main", "rb") as f:
+    with open("/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/exefs/main", "rb") as f:
         orig_main = f.read()
     orig_ta = [struct.unpack_from("<4I", orig_main, build_cheers.TABLE_A_FO + i * 16) for i in range(build_cheers.TABLE_A_CNT)]
     orig_tb = [struct.unpack_from("<I", orig_main, build_cheers.TABLE_B_FO + i * 4)[0] for i in range(build_cheers.TABLE_B_CNT)]

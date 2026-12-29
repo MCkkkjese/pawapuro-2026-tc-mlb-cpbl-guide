@@ -5,7 +5,7 @@ import struct
 import zlib
 from array import array
 
-ROMFS_STD = "/Volumes/威中Mac/Switch模擬器相關/拆包遊戲/pawapuro2026/romfs.std"
+ROMFS_STD = "/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/romfs.std"
 RDI_OFF = 0x1C36EE400
 RDI_SIZE = 469504
 RDB0_OFF = 0x200
