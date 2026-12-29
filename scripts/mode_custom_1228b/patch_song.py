@@ -15,6 +15,8 @@ EVENTS_JSON = "/Volumes/威中Mac/實況野球2026/工作區/mlb_audio_stage/mlb
 
 TABLE_B_OLD_VA = 0x5CAF410
 TABLE_B_54_VA = 0x5A56000  # .data 8KB 全零空位 (0x5A56000..0x5A58000)，單一 4KB 頁內 (3,672 B)
+TABLE_A_OLD_VA = 0x5313020
+TABLE_A_150_VA = 0x5A57000  # .data 空位 (0x5A57000..0x5A57960, 150*16 = 2,400 B)，前 116 格原樣保留中職/中華隊 + 30 格 MLB 球星
 NEW_COLS = 54
 ROW_STRIDE = NEW_COLS * 4  # 216 = 0xD8
 
@@ -113,6 +115,30 @@ def _build_table_b_54() -> bytes:
     return bytes(out)
 
 
+def _build_table_a_150() -> bytes:
+    """150 格 TABLE_A_EXT @ 0x5A57000 (2,400 B)：前 116 格中職/中華隊 100% 原封不動 + 30 格 MLB 頭號球星"""
+    with open(BASE_BIN, "rb") as f:
+        f.seek(TABLE_A_OLD_VA)
+        old_ta = f.read(120 * 16)
+    entries = []
+    for i in range(120):
+        rec = struct.unpack_from("<4I", old_ta, i * 16)
+        if rec[0] != 0:
+            entries.append(rec)
+    assert len(entries) == 116, f"Expected 116 CPBL/CT TABLE_A entries, got {len(entries)}"
+
+    ev_data = json.load(open(EVENTS_JSON, "r", encoding="utf-8"))
+    for st in ev_data.get("stars", []):
+        eid = st["event_id"]
+        entries.append((st["pid"], eid, eid, eid))
+    assert len(entries) <= 150
+    while len(entries) < 150:
+        entries.append((0, 0, 0, 0))
+    out = b"".join(struct.pack("<4I", *e) for e in entries)
+    assert len(out) == 150 * 16 == 2400
+    return out
+
+
 def _build_router() -> bytes:
     """
     無分支葉函式 @ 0x2E68C28 (188 bytes, 0x2E68C28..0x2E68CE4，零 inline data、零 x18)：
@@ -185,6 +211,19 @@ def patches():
     # 7. 放寬全音訊區 20 處上限檢查 cmp wN, #0x17 -> cmp wN, #0x35 (53)
     for cmp_va, rn in CMP_UPPER_SITES:
         P.append((cmp_va, asm(cmp_va, f"cmp w{rn}, #0x35")))
+
+    # 8. 擴充 TABLE_A_EXT 至 150 格 @ 0x5A57000（前 116 格中職/中華隊原樣保留 + 30 格 MLB 頭號球星）
+    P.extend([
+        (TABLE_A_150_VA, _build_table_a_150()),
+        (0x2E67CE8, _enc_adrp(0x2E67CE8, TABLE_A_150_VA, 8)),
+        (0x2E67CEC, _enc_add_imm12(8, 8, 0x10)),
+        (0x2E67D10, asm(0x2E67D10, "cmp x23, #0x97")),  # 150 + 1 = 151 (0x97)
+        (0x2E67D50, _enc_adrp(0x2E67D50, TABLE_A_150_VA, 8)),
+        (0x2E67D54, _enc_add_imm12(8, 8, 0x0)),
+        (0x2E68EF4, _enc_adrp(0x2E68EF4, TABLE_A_150_VA, 9)),
+        (0x2E68EF8, _enc_add_imm12(9, 9, 0x0)),
+        (0x2E68F04, asm(0x2E68F04, "cmp x8, #0x960")),  # 150 * 16 = 0x960
+    ])
 
     return P
 

@@ -1,7 +1,7 @@
 import os,shutil,subprocess,sys,time
 sys.path.insert(0,'.');import rfs
 W='/Volumes/威中Mac/實況野球2026/拆包遊戲/pawapuro2026/';G='/Volumes/威中Mac/本地switch/games/2026-2027/'
-S='/Volumes/威中Mac/實況野球2026/打包暫存_1229a/';M='/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/'
+S='/Volumes/威中Mac/實況野球2026/打包暫存_1229b/';M='/Volumes/威中Mac/實況野球2026/模式測試/mods/S2Arm_Stadium_Mod/romfs/'
 H='/Volumes/威中Mac/實況野球2026/拆包遊戲/tools/hacPack/hacpack';K=W+'work/hacpack.keys'
 t0=time.time();log=lambda *a:print(round(time.time()-t0),*a,flush=True)
 assert not os.path.exists(S);R=S+'romfs/';A=rfs.ls(G+'image/mac/romfs.std');f=open(G+'image/mac/romfs.std','rb')

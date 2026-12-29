@@ -1,0 +1,205 @@
+# Gemini 2025-2026 真實髮型核對結果（2026-12-29）
+# 總計 189 人：保留髒辮/編髮 21 人、中長捲髮(非髒辮) 16 人、改回普通短髮 152 人
+
+[KEEP_DREADS (21)]
+# 103 (6)
+AZ:Juan Burgos
+SD:Fernando Tatis Jr.
+CWS:Luisangel Acuña
+WSH:James Wood
+WSH:CJ Abrams
+PHI:Felix Reyes
+# 105 (5)
+ATL:Michael Harris II
+HOU:Alimber Santa
+LAA:José Fermin
+NYM:Francisco Lindor
+NYM:Jefry Yan
+# 84 (1)
+CWS:Huascar Brazobán
+# 95 (9)
+中信兄弟:José DE PAULA
+AZ:Geraldo Perdomo
+MIL:Abner Uribe
+MIL:Akil Baddoo
+BAL:Félix Bautista
+BAL:Christian Franklin
+CHC:Justin Dean
+CIN:Elly De La Cruz
+ATH:Lawrence Butler
+
+[MEDIUM_LONG_WAVY_NOT_DREADS -> 88 (16)]
+HOU:Bryan King
+PIT:Jared Jones
+PIT:Lake Bachar
+MIN:Austin Martin
+MIN:Kody Funderburk
+BOS:Justin Slaten
+CLE:Gabriel Arias
+CHC:Edward Cabrera
+ATH:Darell Hernaiz
+MIA:Eury Pérez
+ATL:Grant Holmes
+CLE:Hunter Gaddis
+LAD:Tyler Glasnow
+SEA:Brendan Donovan
+PHI:Alec Bohm
+PHI:Aaron Nola
+
+[FIX_TO_BUZZ_SHORT (11/93/113) (54)]
+LAA:Yoán Moncada
+SF:Reiver Sanmartin
+WSH:Eddy Yean
+SEA:Eduard Bazardo
+AZ:Gabriel Moreno
+AZ:Jonathan Loáisiga
+ATL:Martín Pérez
+ATL:Didier Fuentes
+HOU:Cam Smith
+HOU:Bryan Abreu
+PIT:Yohan Ramírez
+PIT:Camilo Doval
+PIT:Johnathan Rodríguez
+KC:Salvador Perez
+KC:Maikel Garcia
+MIL:Jackson Chourio
+MIL:Luis Lara
+MIL:Jeferson Quero
+MIN:Royce Lewis
+MIN:Victor Caratini
+MIN:Yoendrys Gómez
+LAD:Teoscar Hernández
+LAD:Eliezer Alfonzo
+COL:Willi Castro
+NYM:Devin Williams
+NYM:Dedniel Núñez
+NYM:Ronny Mauricio
+NYM:Shawn Ross
+NYY:Heliot Ramos
+NYY:José Caballero
+SD:Jeremiah Estrada
+SD:Miguel Andujar
+SD:Luis Campusano
+STL:Victor Scott II
+ATH:Denzel Clarke
+PHI:José Alvarado
+TOR:José Soriano
+BOS:Aroldis Chapman
+LAD:Mookie Betts
+CWS:Jordan Hicks
+CWS:Prelander Berroa
+WSH:Nasim Nuñez
+TB:Richie Palacios
+MIA:Sandy Alcantara
+AZ:Nolan Arenado
+PHI:Bryce Harper
+HOU:Yordan Alvarez
+HOU:Ronel Blanco
+CLE:Blake Perkins
+KC:Tyler Tolbert
+TOR:Vladimir Guerrero Jr.
+TOR:Charles McAdoo
+TEX:Kumar Rocker
+CIN:Luis Mey
+
+[FIX_TO_CLASSIC_SHORT (39/97) (50)]
+富邦悍將:SHIH Tzu Lin
+樂天桃猿:TU Yu Feng
+AZ:Jose Fernandez
+SD:Rodolfo Durán
+SD:Jhony Brito
+STL:Iván Herrera
+STL:George Soriano
+SF:Anthony Molina
+SF:Joel Peguero
+CHC:Miguel Amaya
+CWS:José Urquidy
+CWS:Junior Perez
+WSH:José Tena
+PHI:Jhoan Duran
+CIN:Juan Brito
+CIN:Leo Balcazar
+ATH:Elvis Alvarado
+ATH:Luis Medina
+ATH:Yunior Tur
+MIA:Otto Lopez
+MIA:Leo Jiménez
+味全龍:Marcelo MARTINEZ
+樂天桃猿:QIU Bang
+統一7-ELEVEn獅:TAI Po Cheng
+統一7-ELEVEn獅:CHUAN Shao Kai
+AZ:Jorge Barrosa
+AZ:Gerardo Carrillo
+PIT:Wilber Dotel
+KC:Carlos Duran
+TOR:Anthony Santander
+TEX:Elias Díaz
+MIN:Emmanuel Rodriguez
+BOS:Willson Contreras
+BOS:Ranger Suarez
+COL:Juan Mejia
+COL:Welinton Herrera
+NYM:Francisco Alvarez
+SD:Freddy Fermin
+STL:Pedro Pagés
+STL:Leo Bernal
+SF:Victor Bericoto
+WSH:Jorbit Vivas
+SEA:Josh Naylor
+CIN:Jose Franco
+MIA:Brian Navarreto
+KC:Luinder Avila
+NYM:Luis Robert Jr.
+STL:Luis Gastelum
+CHC:Seiya Suzuki
+WSH:Andrew Alvarez
+
+[FIX_TO_WESTERN_SHORT (74/127) (48)]
+MIL:Chad Patrick
+AZ:Merrill Kelly
+AZ:Jordan Lawlar
+AZ:Adrian Del Castillo
+ATL:Chris Sale
+HOU:Hunter Brown
+MIL:Garrett Mitchell
+BOS:Nate Eaton
+NYM:Robert Stock
+SD:Kyle Hart
+STL:Brycen Mautz
+CWS:Randal Grichuk
+CIN:Nick Lodolo
+MIA:Michael Petersen
+HOU:Bennett Sousa
+MIL:Jacob Misiorowski
+MIL:Garrett Stallings
+SEA:Brennen Davis
+CIN:Sal Stewart
+ATL:Jim Jarvis
+HOU:Steven Okert
+CLE:Tanner Bibee
+PIT:Carmen Mlodzinski
+PIT:Rafael Flores Jr.
+TB:Bryan Baker
+TB:Ryan Vilade
+KC:Daniel Lynch IV
+KC:Ben Kudrna
+TOR:Addison Barger
+TOR:Willie MacIver
+BAL:Brandon Young
+TEX:Gavin Collyer
+TEX:Cam Cauley
+LAA:Logan Porter
+NYM:Tylor Megill
+NYY:Ryan McMahon
+SF:Harrison Bader
+CWS:Mike Vasil
+WSH:Riley Cornelio
+SEA:Bryce Miller
+SEA:Gabe Speier
+SEA:Carlos Vargas
+PHI:Colby Thomas
+CIN:Rhett Lowder
+台鋼雄鷹:Eric STOUT
+CLE:Foster Griffin
+MIL:Sal Frelick
+CIN:Dane Myers
